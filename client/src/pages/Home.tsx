@@ -60,7 +60,7 @@ export default function Home() {
                   Меня зовут Марина Ковалевская. Мой профессиональный путь построен на стыке двух миров: глубокой личной психологии и динамичного мира бизнеса. Это позволяет мне видеть вашу ситуацию объемно — и как личную историю, и как часть большой жизненной системы.
                 </p>
                 <div className="space-y-6 mt-10">
-                  <div className="glass-panel p-8 rounded-3xl border-primary/10 bg-white/10 shadow-none">
+                  <div className="glass-panel p-8 rounded-3xl border-primary/10 bg-white/40 shadow-none">
                     <h4 className="text-primary font-display text-xl mb-3 font-semibold">Почему мой опыт работает на вас?</h4>
                     <p className="mb-4 text-foreground/90">
                       <strong>Я — кризисный психолог.</strong> Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
@@ -98,7 +98,7 @@ export default function Home() {
                     desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
                   }
                 ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-8 rounded-3xl border-primary/5 bg-white/10 hover:border-primary/20 transition-colors shadow-none">
+                  <div key={i} className="glass-panel p-8 rounded-3xl border-primary/5 bg-white/40 hover:border-primary/20 transition-colors shadow-none">
                     <h3 className="text-xl font-display font-semibold mb-3 text-primary">{principle.title}</h3>
                     <p className="text-foreground/80 font-light leading-relaxed">{principle.desc}</p>
                   </div>
