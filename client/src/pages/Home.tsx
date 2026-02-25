@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Brain, Heart, Shield, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImage from "@assets/photo_6020685512471328511_x_1772012520524.jpeg";
+import avatarImg from "@assets/photo_5258190085696459896_y_1772021882350.jpg";
 
 export default function Home() {
   return (
@@ -15,14 +16,21 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="max-w-4xl"
+              className="max-w-4xl flex flex-col items-center"
             >
               <span className="inline-block py-1 px-4 rounded-full bg-primary/20 text-primary font-medium text-xs mb-8 tracking-[0.2em] uppercase border border-primary/30">
                 Дипломированный психолог
               </span>
-              <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] mb-10 text-balance">
-                Марина Ковалевская
-              </h1>
+              
+              <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
+                <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-2xl relative z-10">
+                  <img src={avatarImg} alt="Марина Ковалевская" className="w-full h-full object-cover" />
+                </div>
+                <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance text-left">
+                  Марина Ковалевская
+                </h1>
+              </div>
+
               <p className="text-xl lg:text-2xl text-muted-foreground mb-12 leading-relaxed max-w-2xl mx-auto text-balance font-light">
                 Профессиональная психологическая поддержка. Помощь в преодолении тревоги, стресса и поиске гармонии в жизни.
               </p>
