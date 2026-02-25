@@ -3,16 +3,15 @@ import { Link } from "wouter";
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-border mt-24">
+    <footer className="glass-panel border-t border-border mt-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-6">
-              <Leaf className="w-6 h-6 text-primary" />
               <span className="font-display font-semibold text-xl text-foreground">Марина Ковалевская</span>
             </Link>
             <p className="text-muted-foreground max-w-sm mb-6 text-balance">
-              Providing a safe, confidential space for healing, growth, and self-discovery through evidence-based psychological practices.
+              Безопасное пространство для вашей души. Профессиональная психологическая поддержка и самопознание.
             </p>
           </div>
           
@@ -21,15 +20,15 @@ export function Footer() {
             <ul className="space-y-4 text-muted-foreground">
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-primary/70" />
-                <span>+1 (555) 123-4567</span>
+                <span>+7 (999) 000-00-00</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-primary/70" />
-                <span>contact@elenarostova.com</span>
+                <span>info@kovalevskaya.ru</span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-primary/70 mt-1" />
-                <span>124 Therapy Lane, Suite 200<br/>Wellness City, WC 10020</span>
+                <span>г. Москва, ул. Психологии, д. 1</span>
               </li>
             </ul>
           </div>
@@ -38,13 +37,13 @@ export function Footer() {
             <h4 className="font-display font-semibold text-lg mb-6">Ссылки</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Обо мне</Link>
+                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Главная</Link>
               </li>
               <li>
-                <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Services & Fees</Link>
+                <Link href="/blog" className="text-muted-foreground hover:text-primary transition-colors">Блог</Link>
               </li>
               <li>
-                <Link href="/book" className="text-muted-foreground hover:text-primary transition-colors">Записаться</Link>
+                <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Услуги</Link>
               </li>
             </ul>
           </div>
@@ -52,7 +51,7 @@ export function Footer() {
         
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Dr. Elena Rostova, Ph.D. All rights reserved.
+            &copy; {new Date().getFullYear()}
           </p>
           <div className="flex gap-4 text-sm text-muted-foreground">
             <span className="cursor-pointer hover:text-primary">Privacy Policy</span>
