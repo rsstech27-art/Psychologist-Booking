@@ -1,4 +1,4 @@
-import { useBookings, useUpdateBooking } from "@/hooks/use-bookings";
+import { useBookings, useUpdateBookingStatus } from "@/hooks/use-bookings";
 import { useServices } from "@/hooks/use-services";
 import { useQuery } from "@tanstack/react-query";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
@@ -19,10 +19,10 @@ export default function Admin() {
   
   const { data: bookings, isLoading: isLoadingBookings } = useBookings();
   const { data: services } = useServices();
-  const { mutate: updateBooking } = useUpdateBooking();
+  const { mutate: updateBookingStatus } = useUpdateBookingStatus();
 
   const handleStatusChange = (id: number, status: "confirmed" | "rejected") => {
-    updateBooking({ id, status });
+    updateBookingStatus({ id, status });
   };
 
   const getDayBookings = (date: Date) => {
