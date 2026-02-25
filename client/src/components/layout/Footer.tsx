@@ -22,10 +22,6 @@ export function Footer() {
                 <Phone className="w-4 h-4 text-primary/70" />
                 <span>+7 (914) 547 2112</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-primary/70" />
-                <span>info@kovalevskaya.ru</span>
-              </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-primary/70 mt-1" />
                 <span>г. Хабаровск, ул. Пушкина, д.40, каб. 10</span>
