@@ -55,11 +55,6 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
     font-family: var(--font-sans);
-    background-image: url("@assets/d78a5c5377966e166f619e2f98a29d52_1772015648211.jpg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
