@@ -9,9 +9,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-6">
               <Leaf className="w-6 h-6 text-primary" />
-              <span className="font-display font-semibold text-xl text-foreground">
-                Dr. Elena Rostova
-              </span>
+              <span className="font-display font-semibold text-xl text-foreground">Марина Ковалевская</span>
             </Link>
             <p className="text-muted-foreground max-w-sm mb-6 text-balance">
               Providing a safe, confidential space for healing, growth, and self-discovery through evidence-based psychological practices.
