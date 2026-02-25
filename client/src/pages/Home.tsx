@@ -9,16 +9,6 @@ export default function Home() {
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
       {/* Hero Section */}
       <section className="relative pt-24 pb-32 lg:pt-36 lg:pb-40 overflow-hidden">
-        {/* Фоновое изображение как на референсе */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroImage} 
-            alt="Reference background" 
-            className="w-full h-full object-cover opacity-30 grayscale blur-[2px]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
-        </div>
-        
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center">
             <motion.div 
