@@ -1,13 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
+@font-face {
+  font-family: 'ArodoraPro';
+  src: url('/fonts/ArodoraPro-LightItalic.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --font-sans: 'Montserrat', sans-serif;
-    --font-display: 'Playfair Display', serif;
+    --font-sans: 'ArodoraPro', 'Montserrat', sans-serif;
+    --font-display: 'ArodoraPro', 'Playfair Display', serif;
 
     /* Референс: Нежные пудровые и персиковые тона (Теплый шелк) */
     --background: 20 40% 98%; /* Светло-пудровый */
