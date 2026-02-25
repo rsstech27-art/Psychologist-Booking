@@ -38,7 +38,7 @@ export function Footer() {
             <h4 className="font-display font-semibold text-lg mb-6">Ссылки</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">About Me</Link>
+                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Обо мне</Link>
               </li>
               <li>
                 <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Services & Fees</Link>
