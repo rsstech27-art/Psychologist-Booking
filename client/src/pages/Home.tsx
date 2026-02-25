@@ -57,6 +57,66 @@ export default function Home() {
       {/* Values/Approach Section */}
       <section className="py-32 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-start mb-32">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <h2 className="text-4xl md:text-5xl font-display font-semibold">Обо мне</h2>
+              <div className="prose prose-invert prose-lg text-muted-foreground font-light leading-relaxed">
+                <p>
+                  Меня зовут Марина Ковалевская. Мой профессиональный путь построен на стыке двух миров: глубокой личной психологии и динамичного мира бизнеса. Это позволяет мне видеть вашу ситуацию объемно — и как личную историю, и как часть большой жизненной системы.
+                </p>
+                <div className="space-y-6 mt-10">
+                  <div className="glass-panel p-8 rounded-3xl border-primary/20">
+                    <h4 className="text-primary font-display text-xl mb-3">Почему мой опыт работает на вас?</h4>
+                    <p className="mb-4">
+                      <strong>Я — кризисный психолог.</strong> Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
+                    </p>
+                    <p className="mb-4">
+                      <strong>Я — бизнес-психолог и корпоративный эксперт.</strong> Я понимаю специфику высокого темпа жизни, цену ошибки и груз ответственности руководителя. Я помогаю справляться с трудоголизмом и финансовыми блоками, не теряя человечности.
+                    </p>
+                    <p>
+                      <strong>Я — практик интегративного подхода.</strong> Я не верю, что один метод подходит всем. В моем арсенале десятки техник. Это значит, что для работы с «страхом темноты» и для «увеличения дохода в бизнесе» мы выберем разные, но максимально эффективные для вас инструменты.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <h2 className="text-4xl md:text-5xl font-display font-semibold">Мои принципы</h2>
+              <div className="grid gap-6">
+                {[
+                  {
+                    title: "Конфиденциальность и безопасность",
+                    desc: "Ваша история остается только между нами."
+                  },
+                  {
+                    title: "Отсутствие оценки",
+                    desc: "Вы можете прийти с любым чувством — виной, стыдом или злостью. Здесь вас поймут, а не осудят."
+                  },
+                  {
+                    title: "Фокус на ресурсе",
+                    desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
+                  }
+                ].map((principle, i) => (
+                  <div key={i} className="glass-panel p-8 rounded-3xl border-white/5 hover:border-primary/30 transition-colors">
+                    <h3 className="text-xl font-display font-medium mb-3 text-primary">{principle.title}</h3>
+                    <p className="text-muted-foreground font-light">{principle.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-4xl md:text-5xl font-display font-semibold mb-8">Мой подход к терапии</h2>
             <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
