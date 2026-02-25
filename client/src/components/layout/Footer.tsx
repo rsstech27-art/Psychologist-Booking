@@ -35,7 +35,7 @@ export function Footer() {
           </div>
           
           <div>
-            <h4 className="font-display font-semibold text-lg mb-6">Quick Links</h4>
+            <h4 className="font-display font-semibold text-lg mb-6">Ссылки</h4>
             <ul className="space-y-3">
               <li>
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">About Me</Link>
