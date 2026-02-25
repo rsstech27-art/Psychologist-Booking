@@ -30,14 +30,15 @@ export default function Home() {
                     className="w-full h-full object-cover" 
                   />
                 </div>
-                <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance text-left">
-                  Марина Ковалевская
-                </h1>
+                <div className="flex flex-col text-left">
+                  <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance mb-6">
+                    Марина Ковалевская
+                  </h1>
+                  <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl text-balance font-light">
+                    Профессиональная психологическая поддержка. Помощь в преодолении тревоги, стресса и поиске гармонии в жизни.
+                  </p>
+                </div>
               </div>
-
-              <p className="text-xl lg:text-2xl text-muted-foreground mb-12 leading-relaxed max-w-2xl mx-auto text-balance font-light">
-                Профессиональная психологическая поддержка. Помощь в преодолении тревоги, стресса и поиске гармонии в жизни.
-              </p>
               
               <div className="flex flex-col sm:flex-row gap-6 justify-center">
                 <Link href="/book">
