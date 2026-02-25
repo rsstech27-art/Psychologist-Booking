@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format, parseISO, set } from "date-fns";
+import { format, set } from "date-fns";
 import { ru } from "date-fns/locale";
-import { CalendarIcon, Loader2, CheckCircle2, Clock } from "lucide-react";
+import { CalendarIcon, Loader2, CheckCircle2, Clock, MapPin, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 
@@ -18,6 +18,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
+  FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -34,16 +35,19 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Card } from "@/components/ui/card";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 import { useServices } from "@/hooks/use-services";
 import { useCreateBooking } from "@/hooks/use-bookings";
-import { api } from "@shared/routes";
 
 const bookingFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
   email: z.string().email("Введите корректный email"),
   phone: z.string().min(10, "Введите корректный номер телефона"),
   serviceId: z.coerce.number().min(1, "Выберите услугу"),
+  sessionType: z.enum(["online", "offline"], {
+    required_error: "Выберите тип сессии",
+  }),
   date: z.date({
     required_error: "Выберите дату приема.",
   }),
@@ -62,6 +66,9 @@ export default function Book() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const { data: services, isLoading: isLoadingServices } = useServices();
+  const { data: settings } = useQuery({
+    queryKey: ["/api/settings"],
+  });
   const { mutate: createBooking, isPending } = useCreateBooking();
 
   const form = useForm<BookingFormValues>({
@@ -71,12 +78,15 @@ export default function Book() {
       email: "",
       phone: "",
       serviceId: initialServiceId ? parseInt(initialServiceId) : undefined,
+      sessionType: "online",
       time: "",
       message: "",
     },
   });
 
   const selectedDate = form.watch("date");
+  const selectedServiceId = form.watch("serviceId");
+  const selectedService = services?.find(s => s.id === selectedServiceId);
 
   const { data: availableSlots, isLoading: isLoadingSlots } = useQuery({
     queryKey: ["/api/bookings/available", selectedDate?.toISOString().split('T')[0]],
@@ -136,7 +146,7 @@ export default function Book() {
         <div className="text-center mb-16 animate-fade-in-up">
           <h1 className="text-5xl font-display font-semibold mb-6">Записаться на прием</h1>
           <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
-            Заполните форму ниже. Система автоматически предложит свободные временные слоты.
+            Заполните форму ниже. Мы подберем удобный формат и время для встречи.
           </p>
         </div>
 
@@ -196,7 +206,12 @@ export default function Book() {
                     <FormItem>
                       <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Вид консультации</FormLabel>
                       <Select 
-                        onValueChange={(val) => field.onChange(parseInt(val))} 
+                        onValueChange={(val) => {
+                          field.onChange(parseInt(val));
+                          const service = services?.find(s => s.id === parseInt(val));
+                          if (service?.type === "online") form.setValue("sessionType", "online");
+                          if (service?.type === "offline") form.setValue("sessionType", "offline");
+                        }} 
                         defaultValue={field.value?.toString()}
                         disabled={isLoadingServices}
                       >
@@ -218,6 +233,49 @@ export default function Book() {
                   )}
                 />
 
+                <FormField
+                  control={form.control}
+                  name="sessionType"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Формат встречи</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex gap-4"
+                          disabled={selectedService?.type !== "both" && !!selectedService}
+                        >
+                          <FormItem className="flex items-center space-x-3 space-y-0 bg-white/5 p-3 rounded-xl border border-white/10 flex-1">
+                            <FormControl>
+                              <RadioGroupItem value="online" />
+                            </FormControl>
+                            <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
+                              <Globe className="w-4 h-4 text-primary" /> Онлайн
+                            </FormLabel>
+                          </FormItem>
+                          <FormItem className="flex items-center space-x-3 space-y-0 bg-white/5 p-3 rounded-xl border border-white/10 flex-1">
+                            <FormControl>
+                              <RadioGroupItem value="offline" />
+                            </FormControl>
+                            <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
+                              <MapPin className="w-4 h-4 text-primary" /> Офлайн
+                            </FormLabel>
+                          </FormItem>
+                        </RadioGroup>
+                      </FormControl>
+                      {field.value === "offline" && settings?.officeAddress && (
+                        <FormDescription className="text-primary/70 text-xs flex items-center gap-1">
+                          <MapPin className="w-3 h-3" /> {settings.officeAddress}
+                        </FormDescription>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
                   name="date"
@@ -249,7 +307,7 @@ export default function Book() {
                             selected={field.value}
                             onSelect={(date) => {
                               field.onChange(date);
-                              form.setValue("time", ""); // Reset time when date changes
+                              form.setValue("time", "");
                             }}
                             disabled={(date) =>
                               date < new Date() || date < new Date("1900-01-01")
@@ -264,45 +322,56 @@ export default function Book() {
                     </FormItem>
                   )}
                 />
-              </div>
 
-              {selectedDate && (
-                <FormField
-                  control={form.control}
-                  name="time"
-                  render={({ field }) => (
-                    <FormItem className="animate-fade-in-up">
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Доступное время</FormLabel>
-                      {isLoadingSlots ? (
-                        <div className="flex items-center gap-2 text-muted-foreground mt-2">
-                          <Loader2 className="h-4 w-4 animate-spin" /> Загрузка слотов...
-                        </div>
-                      ) : availableSlots && availableSlots.length > 0 ? (
-                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mt-4">
-                          {availableSlots.map((slot) => (
-                            <Button
-                              key={slot}
-                              type="button"
-                              variant={field.value === slot ? "default" : "outline"}
-                              className={cn(
-                                "rounded-xl h-12 font-medium transition-all",
-                                field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-white/10 hover:border-primary/50"
-                              )}
-                              onClick={() => field.onChange(slot)}
-                            >
-                              <Clock className="w-4 h-4 mr-2 opacity-50" />
-                              {slot}
-                            </Button>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-destructive mt-2 font-light">На выбранную дату нет доступных слотов для записи.</p>
-                      )}
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
+                {selectedDate && (
+                  <FormField
+                    control={form.control}
+                    name="time"
+                    render={({ field }) => (
+                      <FormItem className="animate-fade-in-up">
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3 block">Доступное время</FormLabel>
+                        {isLoadingSlots ? (
+                          <div className="flex items-center gap-2 text-muted-foreground h-14">
+                            <Loader2 className="h-4 w-4 animate-spin" /> Загрузка...
+                          </div>
+                        ) : availableSlots && availableSlots.length > 0 ? (
+                          <div className="grid grid-cols-3 gap-2">
+                            {availableSlots.slice(0, 6).map((slot) => (
+                              <Button
+                                key={slot}
+                                type="button"
+                                variant={field.value === slot ? "default" : "outline"}
+                                className={cn(
+                                  "rounded-xl h-12 font-medium transition-all text-sm",
+                                  field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-white/10 hover:border-primary/50"
+                                )}
+                                onClick={() => field.onChange(slot)}
+                              >
+                                {slot}
+                              </Button>
+                            ))}
+                            {availableSlots.length > 6 && (
+                              <Select onValueChange={field.onChange} value={availableSlots.includes(field.value) && availableSlots.indexOf(field.value) >= 6 ? field.value : ""}>
+                                <SelectTrigger className="rounded-xl h-12 bg-white/5 border-white/10">
+                                  <SelectValue placeholder="Еще..." />
+                                </SelectTrigger>
+                                <SelectContent className="glass-panel border-white/20">
+                                  {availableSlots.slice(6).map((slot) => (
+                                    <SelectItem key={slot} value={slot}>{slot}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            )}
+                          </div>
+                        ) : (
+                          <p className="text-destructive text-sm font-light h-14 flex items-center">Нет свободных слотов.</p>
+                        )}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
+              </div>
 
               <FormField
                 control={form.control}

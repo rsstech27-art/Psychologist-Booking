@@ -3,7 +3,7 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { format, addMinutes, isBefore, startOfDay, endOfDay, parse } from "date-fns";
+import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
 
@@ -38,9 +38,6 @@ export async function registerRoutes(
     }
 
     const slots: string[] = [];
-    const [startH, startM] = dayConfig.start.split(":").map(Number);
-    const [endH, endM] = dayConfig.end.split(":").map(Number);
-    
     let currentSlot = parse(dayConfig.start, "HH:mm", date);
     const endTime = parse(dayConfig.end, "HH:mm", date);
     
@@ -76,7 +73,6 @@ export async function registerRoutes(
       });
       const input = bodySchema.parse(req.body);
       
-      // Validation: check if slot is still available
       const settings = await storage.getSettings();
       const bookingDate = new Date(input.date);
       const dayName = format(bookingDate, "eeee").toLowerCase();
@@ -87,7 +83,6 @@ export async function registerRoutes(
         return res.status(400).json({ message: "Этот день не является рабочим" });
       }
 
-      const slotTime = format(bookingDate, "HH:mm");
       const existingBookings = await storage.getBookings();
       const conflict = existingBookings.some(b => 
         format(new Date(b.date), "yyyy-MM-dd HH:mm") === format(bookingDate, "yyyy-MM-dd HH:mm") && 
@@ -127,7 +122,6 @@ export async function registerRoutes(
     }
   });
 
-  // Seed data
   await seedDatabase();
 
   return httpServer;
@@ -141,18 +135,21 @@ async function seedDatabase() {
       description: "Персональная сессия для работы с вашими запросами, тревогой или кризисными ситуациями.",
       durationMinutes: 60,
       price: 5000,
+      type: "both"
     });
     await storage.createService({
       name: "Семейная консультация",
       description: "Работа с парами для разрешения конфликтов и улучшения взаимопонимания.",
       durationMinutes: 90,
       price: 8000,
+      type: "offline"
     });
     await storage.createService({
       name: "Онлайн сессия",
       description: "Удобный формат консультации из любой точки мира через Zoom или Skype.",
       durationMinutes: 60,
       price: 4500,
+      type: "online"
     });
   }
 
@@ -161,6 +158,7 @@ async function seedDatabase() {
     await db.insert(therapistSettings).values({
       sessionDuration: 50,
       breakDuration: 10,
+      officeAddress: "ул. Пушкина, д. 10, офис 42",
       workingHours: {
         monday: { start: "09:00", end: "18:00", active: true },
         tuesday: { start: "09:00", end: "18:00", active: true },
