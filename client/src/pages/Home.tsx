@@ -44,46 +44,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Values/Approach Section */}
+      {/* Biography and Principles Section */}
       <section className="py-32 relative">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-start mb-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+          <div className="flex flex-col gap-24 items-start">
+            {/* Biography Block */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="space-y-8"
+              className="space-y-8 w-full"
             >
-              <h2 className="text-4xl md:text-5xl font-display font-semibold text-foreground">Обо мне</h2>
+              <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Обо мне</h2>
               <div className="prose prose-lg text-foreground font-light leading-relaxed">
-                <p className="text-foreground/90">
+                <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">
                   Меня зовут Марина Ковалевская. Мой профессиональный путь построен на стыке двух миров: глубокой личной психологии и динамичного мира бизнеса. Это позволяет мне видеть вашу ситуацию объемно — и как личную историю, и как часть большой жизненной системы.
                 </p>
-                <div className="space-y-6 mt-10">
-                  <div className="glass-panel p-8 rounded-3xl border-primary/10 bg-white/40 shadow-none">
-                    <h4 className="text-primary font-display text-xl mb-3 font-semibold">Почему мой опыт работает на вас?</h4>
-                    <p className="mb-4 text-foreground/90">
-                      <strong>Я — кризисный психолог.</strong> Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
-                    </p>
-                    <p className="mb-4 text-foreground/90">
-                      <strong>Я — бизнес-психолог и корпоративный эксперт.</strong> Я понимаю специфику высокого темпа жизни, цену ошибки и груз ответственности руководителя. Я помогаю справляться с трудоголизмом и финансовыми блоками, не теряя человечности.
-                    </p>
-                    <p className="text-foreground/90">
-                      <strong>Я — практик интегративного подхода.</strong> Я не верю, что один метод подходит всем. В моем арсенале десятки техник. Это значит, что для работы с «страхом темноты» и для «увеличения дохода в бизнесе» мы выберем разные, но максимально эффективные для вас инструменты.
-                    </p>
+                <div className="space-y-6 mt-16">
+                  <div className="glass-panel p-8 md:p-12 rounded-[3rem] border-primary/10 bg-white/40 shadow-none">
+                    <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-6 font-semibold">Почему мой опыт работает на вас?</h4>
+                    <div className="space-y-8">
+                      <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
+                        <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Кризисный психолог</strong>
+                        Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
+                      </p>
+                      <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
+                        <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Бизнес-психолог</strong>
+                        Я понимаю специфику высокого темпа жизни, цену ошибки и груз ответственности руководителя. Я помогаю справляться с трудоголизмом и финансовыми блоками, не теряя человечности.
+                      </p>
+                      <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
+                        <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Практик интегративного подхода</strong>
+                        Я не верю, что один метод подходит всем. В моем арсенале десятки техник. Это значит, что для работы с «страхом темноты» и для «увеличения дохода в бизнесе» мы выберем разные, но максимально эффективные для вас инструменты.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
             </motion.div>
 
+            {/* Principles Block */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="space-y-8"
+              className="space-y-12 w-full"
             >
-              <h2 className="text-4xl md:text-5xl font-display font-semibold text-foreground">Мои принципы</h2>
-              <div className="grid gap-6">
+              <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Мои принципы</h2>
+              <div className="grid gap-8">
                 {[
                   {
                     title: "Конфиденциальность и безопасность",
@@ -98,9 +105,9 @@ export default function Home() {
                     desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
                   }
                 ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-8 rounded-3xl border-primary/5 bg-white/40 hover:border-primary/20 transition-colors shadow-none">
-                    <h3 className="text-xl font-display font-semibold mb-3 text-primary">{principle.title}</h3>
-                    <p className="text-foreground/80 font-light leading-relaxed">{principle.desc}</p>
+                  <div key={i} className="glass-panel p-8 md:p-12 rounded-[3rem] border-primary/5 bg-white/40 hover:border-primary/20 transition-all duration-500 shadow-none group">
+                    <h3 className="text-xs uppercase tracking-[0.2em] mb-4 text-primary/60 font-semibold">{principle.title}</h3>
+                    <p className="text-2xl md:text-3xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
                   </div>
                 ))}
               </div>
