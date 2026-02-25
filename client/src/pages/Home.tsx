@@ -116,48 +116,6 @@ export default function Home() {
               </div>
             </motion.div>
           </div>
-
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-5xl font-display font-semibold mb-8">Мой подход к терапии</h2>
-            <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
-              Терапия — это индивидуальный путь. Я использую научно обоснованные методы, создавая фундамент для глубоких и устойчивых изменений.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-10">
-            {[
-              {
-                icon: Heart,
-                title: "Эмпатия и поддержка",
-                desc: "Безоценочное пространство, где ваши чувства принимаются и бережно исследуются."
-              },
-              {
-                icon: Shield,
-                title: "Конфиденциальность",
-                desc: "Абсолютная анонимность и безопасность — основа нашего доверительного общения."
-              },
-              {
-                icon: Brain,
-                title: "Научный подход",
-                desc: "Интеграция КПТ, АСТ и техник осознанности, доказавших свою эффективность."
-              }
-            ].map((feature, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-                className="glass-panel rounded-[2rem] p-10 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 group"
-              >
-                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 border border-primary/20 group-hover:bg-primary/20 transition-colors">
-                  <feature.icon className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-display font-semibold mb-5">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-lg font-light">{feature.desc}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
