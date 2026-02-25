@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
 import { Loader2, Plus, Edit, Trash2, Eye, EyeOff, Save, X } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
