@@ -22,18 +22,17 @@ export function Navbar() {
         <div className="flex h-24 items-center justify-between">
           <nav className="hidden md:flex items-center gap-12">
             {navLinks.map((link) => (
-                <Link 
-                  key={link.href} 
-                  href={link.href}
-                  className={`text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 hover:text-primary ${
-                    location === link.href ? "text-primary scale-105" : "text-foreground opacity-60"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
+              <Link 
+                key={link.href} 
+                href={link.href}
+                className={`text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 hover:text-primary ${
+                  location === link.href ? "text-primary scale-105" : "text-foreground opacity-60"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
           <div className="flex items-center">
             <Link href="/book" className="hidden sm:block">
