@@ -250,40 +250,40 @@ export default function Admin() {
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-16 animate-fade-in-up flex flex-col md:flex-row justify-between items-end gap-6">
-            <div>
-              <h1 className="text-5xl lg:text-6xl font-display font-semibold mb-4 tracking-tight">Личный кабинет</h1>
-              <p className="text-xl text-muted-foreground font-light tracking-wide italic">Ваш профессиональный пульт управления практикой</p>
-            </div>
-            
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full md:w-auto">
-              <TabsList className="grid w-full grid-cols-2 rounded-2xl p-1 glass-panel border-white/5 h-14">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <div className="mb-16 animate-fade-in-up flex flex-col md:flex-row justify-between items-end gap-6">
+              <div>
+                <h1 className="text-5xl lg:text-6xl font-display font-semibold mb-4 tracking-tight">Личный кабинет</h1>
+                <p className="text-xl text-muted-foreground font-light tracking-wide italic">Ваш профессиональный пульт управления практикой</p>
+              </div>
+              
+              <TabsList className="grid w-full md:w-auto grid-cols-2 rounded-2xl p-1 glass-panel border-white/5 h-14">
                 <TabsTrigger value="bookings" className="rounded-xl flex items-center gap-2"><CalendarCheck className="w-4 h-4" /> Расписание</TabsTrigger>
                 <TabsTrigger value="blog" className="rounded-xl flex items-center gap-2"><FileText className="w-4 h-4" /> Мой блог</TabsTrigger>
               </TabsList>
-            </Tabs>
-          </div>
-
-          <TabsContent value="bookings" className="mt-0 outline-none">
-            {renderHeader()}
-            {isLoadingBookings ? (
-              <div className="flex justify-center items-center py-32">
-                <Loader2 className="w-16 h-16 animate-spin text-primary opacity-50" />
-              </div>
-            ) : (
-              <div className="animate-fade-in-up stagger-1">
-                {viewType === "day" && renderDayView()}
-                {viewType === "week" && renderWeekView()}
-                {viewType === "month" && renderMonthView()}
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="blog" className="mt-0 outline-none">
-            <div className="animate-fade-in-up">
-              <BlogManager />
             </div>
-          </TabsContent>
+
+            <TabsContent value="bookings" className="mt-0 outline-none">
+              {renderHeader()}
+              {isLoadingBookings ? (
+                <div className="flex justify-center items-center py-32">
+                  <Loader2 className="w-16 h-16 animate-spin text-primary opacity-50" />
+                </div>
+              ) : (
+                <div className="animate-fade-in-up stagger-1">
+                  {viewType === "day" && renderDayView()}
+                  {viewType === "week" && renderWeekView()}
+                  {viewType === "month" && renderMonthView()}
+                </div>
+              )}
+            </TabsContent>
+
+            <TabsContent value="blog" className="mt-0 outline-none">
+              <div className="animate-fade-in-up">
+                <BlogManager />
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </div>
