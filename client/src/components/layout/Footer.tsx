@@ -41,12 +41,9 @@ export function Footer() {
               <li>
                 <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Услуги</Link>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-display font-semibold text-lg mb-6">Соцсети</h4>
-            <ul className="space-y-3">
+              <li>
+                <span className="text-muted-foreground font-semibold block mt-4 mb-2">Соцсети</span>
+              </li>
               <li>
                 <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">Telegram</a>
               </li>
