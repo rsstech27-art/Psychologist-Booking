@@ -9,42 +9,41 @@
     --font-sans: 'Montserrat', sans-serif;
     --font-display: 'Playfair Display', serif;
 
-    /* Референс: Светлые, пастельные, нежные тона (Шёлк, молоко, шалфей) */
-    --background: 30 20% 98%; /* Светло-молочный */
-    --foreground: 120 10% 20%; /* Глубокий темно-зеленый шалфей для текста */
+    /* Референс: Нежные пудровые и персиковые тона (Теплый шелк) */
+    --background: 20 40% 98%; /* Светло-пудровый */
+    --foreground: 20 20% 25%; /* Теплый коричнево-серый для текста */
     
     --card: 0 0% 100%;
-    --card-foreground: 120 10% 20%;
+    --card-foreground: 20 20% 25%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 120 10% 20%;
+    --popover-foreground: 20 20% 25%;
     
-    --primary: 120 20% 45%; /* Приглушенный шалфейно-зеленый */
+    --primary: 15 40% 65%; /* Теплый пудрово-розовый в тон ткани */
     --primary-foreground: 0 0% 98%;
     
-    --secondary: 30 20% 90%;
-    --secondary-foreground: 120 10% 20%;
+    --secondary: 20 40% 94%;
+    --secondary-foreground: 20 20% 25%;
     
-    --muted: 30 20% 95%;
-    --muted-foreground: 120 5% 45%;
+    --muted: 20 40% 96%;
+    --muted-foreground: 20 10% 50%;
     
-    --accent: 120 20% 45%;
+    --accent: 15 40% 65%;
     --accent-foreground: 0 0% 98%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 120 10% 90%;
-    --input: 120 10% 90%;
-    --ring: 120 20% 45%;
+    --border: 20 30% 90%;
+    --input: 20 30% 90%;
+    --ring: 15 40% 65%;
     
-    --radius: 2.5rem; /* Еще более мягкие углы */
+    --radius: 2.5rem;
   }
 
   .dark {
-    /* Для этой эстетики темная тема будет мягкой серо-зеленой */
-    --background: 120 10% 15%;
-    --foreground: 30 20% 95%;
+    --background: 20 20% 12%;
+    --foreground: 20 30% 95%;
   }
 }
 
@@ -55,6 +54,11 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
     font-family: var(--font-sans);
+    background-image: url("@assets/66266bca867893ea54b12815d06ff6cd_1772016117421.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
