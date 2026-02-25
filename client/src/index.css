@@ -9,42 +9,41 @@
     --font-sans: 'Montserrat', sans-serif;
     --font-display: 'Playfair Display', serif;
 
-    /* Референс: Темные, глубокие тона, туманные горы */
-    --background: 180 10% 10%; /* Очень темный серо-синий */
-    --foreground: 40 20% 95%; /* Почти белый с теплым оттенком */
+    /* Референс: Теплые коричневые, шоколадные тона с эффектом стекла (Нюансы кофе и карамели) */
+    --background: 25 15% 10%; /* Глубокий темно-коричневый */
+    --foreground: 30 30% 95%; /* Теплый кремовый */
     
-    --card: 180 10% 15%;
-    --card-foreground: 40 20% 95%;
+    --card: 25 15% 15%;
+    --card-foreground: 30 30% 95%;
     
-    --popover: 180 10% 12%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 25 15% 12%;
+    --popover-foreground: 30 30% 95%;
     
-    --primary: 35 60% 50%; /* Золотисто-оранжевый акцент (как огонь на референсе) */
-    --primary-foreground: 180 10% 5%;
+    --primary: 25 50% 55%; /* Мягкий карамельно-коричневый акцент */
+    --primary-foreground: 25 15% 5%;
     
-    --secondary: 180 10% 20%;
-    --secondary-foreground: 40 20% 95%;
+    --secondary: 25 15% 20%;
+    --secondary-foreground: 30 30% 95%;
     
-    --muted: 180 10% 18%;
-    --muted-foreground: 180 5% 70%;
+    --muted: 25 10% 18%;
+    --muted-foreground: 25 5% 70%;
     
-    --accent: 35 60% 50%;
-    --accent-foreground: 180 10% 5%;
+    --accent: 25 50% 55%;
+    --accent-foreground: 25 15% 5%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 180 10% 25%;
-    --input: 180 10% 25%;
-    --ring: 35 60% 50%;
+    --border: 25 15% 25%;
+    --input: 25 15% 25%;
+    --ring: 25 50% 55%;
     
-    --radius: 1rem;
+    --radius: 2rem; /* Увеличенные радиусы для соответствия референсу */
   }
 
   .dark {
-    /* На референсе уже темная тема, оставляем значения похожими */
-    --background: 180 10% 8%;
-    --foreground: 40 20% 98%;
+    --background: 25 15% 8%;
+    --foreground: 30 30% 98%;
   }
 }
 
@@ -56,8 +55,9 @@
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
     font-family: var(--font-sans);
     background-image: 
-      radial-gradient(circle at 50% -20%, hsl(180 10% 20%), transparent 50%),
-      radial-gradient(circle at 0% 100%, hsl(35 60% 15%), transparent 40%);
+      radial-gradient(circle at 50% -20%, hsl(25 30% 20%), transparent 70%),
+      radial-gradient(circle at 100% 100%, hsl(25 50% 15%), transparent 50%),
+      radial-gradient(circle at 0% 0%, hsl(20 40% 12%), transparent 40%);
     background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
@@ -65,9 +65,9 @@
   }
 }
 
-/* Эффект матового стекла как на центральной панели референса */
+/* Эффект матового стекла как на референсе (Glassmorphism) */
 .glass-panel {
-  @apply bg-background/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  @apply bg-white/5 backdrop-blur-[24px] border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)];
 }
 
 .text-balance {
