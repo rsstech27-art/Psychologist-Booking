@@ -22,9 +22,13 @@ export default function Home() {
                 Дипломированный психолог
               </span>
               
-              <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
-                <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-2xl relative z-10">
-                  <img src={avatarImg} alt="Марина Ковалевская" className="w-full h-full object-cover" />
+              <div className="flex flex-col md:flex-row items-center gap-12 mb-10">
+                <div className="w-48 h-64 md:w-56 md:h-72 flex-shrink-0 shadow-2xl relative z-10">
+                  <img 
+                    src={avatarImg} 
+                    alt="Марина Ковалевская" 
+                    className="w-full h-full object-contain" 
+                  />
                 </div>
                 <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance text-left">
                   Марина Ковалевская
