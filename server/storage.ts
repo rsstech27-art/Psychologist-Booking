@@ -1,14 +1,16 @@
 import { db } from "./db";
 import {
-  services, bookings, therapistSettings,
+  services, bookings, therapistSettings, posts,
   type CreateBookingRequest,
   type UpdateBookingRequest,
   type ServiceResponse,
   type BookingResponse,
   type InsertService,
   type TherapistSettings,
+  type Post,
+  type InsertPost,
 } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
   getServices(): Promise<ServiceResponse[]>;
@@ -20,6 +22,12 @@ export interface IStorage {
   getBookings(): Promise<BookingResponse[]>;
   createBooking(booking: CreateBookingRequest): Promise<BookingResponse>;
   updateBooking(id: number, updates: UpdateBookingRequest): Promise<BookingResponse>;
+
+  getPosts(includeUnpublished?: boolean): Promise<Post[]>;
+  getPost(id: number): Promise<Post | undefined>;
+  createPost(post: InsertPost): Promise<Post>;
+  updatePost(id: number, updates: Partial<InsertPost>): Promise<Post>;
+  deletePost(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -61,6 +69,35 @@ export class DatabaseStorage implements IStorage {
       .where(eq(bookings.id, id))
       .returning();
     return updatedBooking;
+  }
+
+  async getPosts(includeUnpublished = false): Promise<Post[]> {
+    if (includeUnpublished) {
+      return await db.select().from(posts);
+    }
+    return await db.select().from(posts).where(eq(posts.published, true));
+  }
+
+  async getPost(id: number): Promise<Post | undefined> {
+    const [post] = await db.select().from(posts).where(eq(posts.id, id));
+    return post;
+  }
+
+  async createPost(post: InsertPost): Promise<Post> {
+    const [newPost] = await db.insert(posts).values(post).returning();
+    return newPost;
+  }
+
+  async updatePost(id: number, updates: Partial<InsertPost>): Promise<Post> {
+    const [updated] = await db.update(posts)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(posts.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deletePost(id: number): Promise<void> {
+    await db.delete(posts).where(eq(posts.id, id));
   }
 }
 

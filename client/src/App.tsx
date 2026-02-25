@@ -14,6 +14,9 @@ import Services from "./pages/Services";
 import Book from "./pages/Book";
 import Admin from "./pages/Admin";
 
+import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
+
 function Router() {
   return (
     <Switch>
@@ -21,6 +24,8 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/book" component={Book} />
       <Route path="/admin" component={Admin} />
+      <Route path="/blog" component={Blog} />
+      <Route path="/blog/:id" component={BlogPost} />
       <Route component={NotFound} />
     </Switch>
   );

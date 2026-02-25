@@ -7,8 +7,9 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Главная" },
+    { href: "/blog", label: "Блог" },
     { href: "/services", label: "Услуги" },
-    { href: "/admin", label: "Записи" },
+    { href: "/admin", label: "Личный кабинет" },
   ];
 
   return (

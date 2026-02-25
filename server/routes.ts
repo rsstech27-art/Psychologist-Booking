@@ -43,7 +43,7 @@ export async function registerRoutes(
     
     const existingBookings = await storage.getBookings();
     const dayBookings = existingBookings.filter(b => 
-      format(new Date(b.date), "yyyy-MM-dd") === dateStr && b.status !== "rejected"
+      format(new Date(b.date), "yyyy-MM-dd") === dateStr && b.status !== "rejected" && b.status !== "cancelled"
     );
 
     while (isBefore(currentSlot, endTime)) {
@@ -86,7 +86,7 @@ export async function registerRoutes(
       const existingBookings = await storage.getBookings();
       const conflict = existingBookings.some(b => 
         format(new Date(b.date), "yyyy-MM-dd HH:mm") === format(bookingDate, "yyyy-MM-dd HH:mm") && 
-        b.status !== "rejected"
+        b.status !== "rejected" && b.status !== "cancelled"
       );
 
       if (conflict) {
@@ -120,6 +120,56 @@ export async function registerRoutes(
       }
       throw err;
     }
+  });
+
+  // Blog Routes
+  app.get(api.posts.list.path, async (req, res) => {
+    const includeUnpublished = req.query.includeUnpublished === 'true';
+    const allPosts = await storage.getPosts(includeUnpublished);
+    res.json(allPosts);
+  });
+
+  app.get(api.posts.get.path, async (req, res) => {
+    const post = await storage.getPost(Number(req.params.id));
+    if (!post) return res.status(404).json({ message: "Пост не найден" });
+    res.json(post);
+  });
+
+  app.post(api.posts.create.path, async (req, res) => {
+    try {
+      const input = api.posts.create.input.parse(req.body);
+      const post = await storage.createPost(input);
+      res.status(201).json(post);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.patch(api.posts.update.path, async (req, res) => {
+    try {
+      const input = api.posts.update.input.parse(req.body);
+      const post = await storage.updatePost(Number(req.params.id), input);
+      res.json(post);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.delete(api.posts.delete.path, async (req, res) => {
+    await storage.deletePost(Number(req.params.id));
+    res.status(204).end();
   });
 
   await seedDatabase();

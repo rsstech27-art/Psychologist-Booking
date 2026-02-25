@@ -28,8 +28,18 @@ export const bookings = pgTable("bookings", {
   serviceId: integer("service_id").references(() => services.id).notNull(),
   date: timestamp("date").notNull(),
   message: text("message"),
-  status: text("status", { enum: ["pending", "confirmed", "rejected"] }).default("pending").notNull(),
+  status: text("status", { enum: ["pending", "confirmed", "rejected", "completed", "cancelled"] }).default("pending").notNull(),
   sessionType: text("session_type", { enum: ["online", "offline"] }).default("online").notNull(),
+});
+
+export const posts = pgTable("posts", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  excerpt: text("excerpt").notNull(),
+  published: boolean("published").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export const bookingsRelations = relations(bookings, ({ one }) => ({
@@ -46,6 +56,10 @@ export type Service = typeof services.$inferSelect;
 export const insertBookingSchema = createInsertSchema(bookings).omit({ id: true, status: true });
 export type InsertBooking = z.infer<typeof insertBookingSchema>;
 export type Booking = typeof bookings.$inferSelect;
+
+export const insertPostSchema = createInsertSchema(posts).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertPost = z.infer<typeof insertPostSchema>;
+export type Post = typeof posts.$inferSelect;
 
 export type CreateBookingRequest = InsertBooking;
 export type UpdateBookingRequest = Partial<InsertBooking> & { status?: string };
