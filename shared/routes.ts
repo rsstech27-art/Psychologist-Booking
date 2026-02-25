@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertServiceSchema, insertBookingSchema, services, bookings } from './schema';
+import { insertServiceSchema, insertBookingSchema, services, bookings, therapistSettings } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -24,6 +24,15 @@ export const api = {
       },
     },
   },
+  settings: {
+    get: {
+      method: 'GET' as const,
+      path: '/api/settings' as const,
+      responses: {
+        200: z.custom<typeof therapistSettings.$inferSelect>(),
+      }
+    }
+  },
   bookings: {
     list: {
       method: 'GET' as const,
@@ -31,6 +40,14 @@ export const api = {
       responses: {
         200: z.array(z.custom<typeof bookings.$inferSelect>()),
       },
+    },
+    available: {
+      method: 'GET' as const,
+      path: '/api/bookings/available' as const,
+      input: z.object({ date: z.string() }),
+      responses: {
+        200: z.array(z.string()), // list of available HH:mm slots
+      }
     },
     create: {
       method: 'POST' as const,

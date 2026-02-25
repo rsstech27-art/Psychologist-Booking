@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format } from "date-fns";
+import { format, parseISO, set } from "date-fns";
 import { ru } from "date-fns/locale";
-import { CalendarIcon, Loader2, CheckCircle2 } from "lucide-react";
+import { CalendarIcon, Loader2, CheckCircle2, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -36,6 +37,7 @@ import { Card } from "@/components/ui/card";
 
 import { useServices } from "@/hooks/use-services";
 import { useCreateBooking } from "@/hooks/use-bookings";
+import { api } from "@shared/routes";
 
 const bookingFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
@@ -45,6 +47,7 @@ const bookingFormSchema = z.object({
   date: z.date({
     required_error: "Выберите дату приема.",
   }),
+  time: z.string().min(1, "Выберите время приема"),
   message: z.string().optional(),
 });
 
@@ -68,14 +71,31 @@ export default function Book() {
       email: "",
       phone: "",
       serviceId: initialServiceId ? parseInt(initialServiceId) : undefined,
+      time: "",
       message: "",
     },
   });
 
+  const selectedDate = form.watch("date");
+
+  const { data: availableSlots, isLoading: isLoadingSlots } = useQuery({
+    queryKey: ["/api/bookings/available", selectedDate?.toISOString().split('T')[0]],
+    queryFn: async () => {
+      if (!selectedDate) return [];
+      const res = await fetch(`/api/bookings/available?date=${selectedDate.toISOString().split('T')[0]}`);
+      if (!res.ok) throw new Error("Failed to fetch slots");
+      return res.json() as Promise<string[]>;
+    },
+    enabled: !!selectedDate,
+  });
+
   function onSubmit(data: BookingFormValues) {
+    const [hours, minutes] = data.time.split(":").map(Number);
+    const bookingDateTime = set(data.date, { hours, minutes, seconds: 0, milliseconds: 0 });
+
     const apiData = {
       ...data,
-      date: data.date.toISOString(),
+      date: bookingDateTime.toISOString(),
       message: data.message || null,
     };
 
@@ -116,7 +136,7 @@ export default function Book() {
         <div className="text-center mb-16 animate-fade-in-up">
           <h1 className="text-5xl font-display font-semibold mb-6">Записаться на прием</h1>
           <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
-            Заполните форму ниже. Вся предоставленная информация строго конфиденциальна.
+            Заполните форму ниже. Система автоматически предложит свободные временные слоты.
           </p>
         </div>
 
@@ -227,7 +247,10 @@ export default function Book() {
                           <Calendar
                             mode="single"
                             selected={field.value}
-                            onSelect={field.onChange}
+                            onSelect={(date) => {
+                              field.onChange(date);
+                              form.setValue("time", ""); // Reset time when date changes
+                            }}
                             disabled={(date) =>
                               date < new Date() || date < new Date("1900-01-01")
                             }
@@ -242,6 +265,44 @@ export default function Book() {
                   )}
                 />
               </div>
+
+              {selectedDate && (
+                <FormField
+                  control={form.control}
+                  name="time"
+                  render={({ field }) => (
+                    <FormItem className="animate-fade-in-up">
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Доступное время</FormLabel>
+                      {isLoadingSlots ? (
+                        <div className="flex items-center gap-2 text-muted-foreground mt-2">
+                          <Loader2 className="h-4 w-4 animate-spin" /> Загрузка слотов...
+                        </div>
+                      ) : availableSlots && availableSlots.length > 0 ? (
+                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mt-4">
+                          {availableSlots.map((slot) => (
+                            <Button
+                              key={slot}
+                              type="button"
+                              variant={field.value === slot ? "default" : "outline"}
+                              className={cn(
+                                "rounded-xl h-12 font-medium transition-all",
+                                field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-white/10 hover:border-primary/50"
+                              )}
+                              onClick={() => field.onChange(slot)}
+                            >
+                              <Clock className="w-4 h-4 mr-2 opacity-50" />
+                              {slot}
+                            </Button>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-destructive mt-2 font-light">На выбранную дату нет доступных слотов для записи.</p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <FormField
                 control={form.control}
@@ -272,7 +333,7 @@ export default function Book() {
                     Отправка...
                   </>
                 ) : (
-                  "Отправить заявку"
+                  "Записаться на сессию"
                 )}
               </Button>
             </form>

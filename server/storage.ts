@@ -1,11 +1,12 @@
 import { db } from "./db";
 import {
-  services, bookings,
+  services, bookings, therapistSettings,
   type CreateBookingRequest,
   type UpdateBookingRequest,
   type ServiceResponse,
   type BookingResponse,
   type InsertService,
+  type TherapistSettings,
 } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
@@ -13,6 +14,9 @@ export interface IStorage {
   getServices(): Promise<ServiceResponse[]>;
   createService(service: InsertService): Promise<ServiceResponse>;
   
+  getSettings(): Promise<TherapistSettings>;
+  updateSettings(settings: Partial<TherapistSettings>): Promise<TherapistSettings>;
+
   getBookings(): Promise<BookingResponse[]>;
   createBooking(booking: CreateBookingRequest): Promise<BookingResponse>;
   updateBooking(id: number, updates: UpdateBookingRequest): Promise<BookingResponse>;
@@ -26,6 +30,20 @@ export class DatabaseStorage implements IStorage {
   async createService(service: InsertService): Promise<ServiceResponse> {
     const [newService] = await db.insert(services).values(service).returning();
     return newService;
+  }
+
+  async getSettings(): Promise<TherapistSettings> {
+    const [settings] = await db.select().from(therapistSettings);
+    return settings;
+  }
+
+  async updateSettings(updates: Partial<TherapistSettings>): Promise<TherapistSettings> {
+    const [settings] = await db.select().from(therapistSettings);
+    const [updated] = await db.update(therapistSettings)
+      .set(updates)
+      .where(eq(therapistSettings.id, settings.id))
+      .returning();
+    return updated;
   }
 
   async getBookings(): Promise<BookingResponse[]> {

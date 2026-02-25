@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -9,6 +9,15 @@ export const services = pgTable("services", {
   description: text("description").notNull(),
   durationMinutes: integer("duration_minutes").notNull(),
   price: integer("price").notNull(),
+});
+
+export const therapistSettings = pgTable("therapist_settings", {
+  id: serial("id").primaryKey(),
+  // { "monday": { "start": "09:00", "end": "18:00", "active": true }, ... }
+  workingHours: jsonb("working_hours").notNull(),
+  // duration and breaks are service-specific or global, lets keep global for now as requested
+  sessionDuration: integer("session_duration").default(50).notNull(),
+  breakDuration: integer("break_duration").default(10).notNull(),
 });
 
 export const bookings = pgTable("bookings", {
@@ -41,3 +50,7 @@ export type CreateBookingRequest = InsertBooking;
 export type UpdateBookingRequest = Partial<InsertBooking> & { status?: string };
 export type ServiceResponse = Service;
 export type BookingResponse = Booking;
+
+export type WorkingDay = { start: string, end: string, active: boolean };
+export type WorkingHours = Record<string, WorkingDay>;
+export type TherapistSettings = typeof therapistSettings.$inferSelect;
