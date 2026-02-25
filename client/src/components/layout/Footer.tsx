@@ -44,7 +44,7 @@ export function Footer() {
                 <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Services & Fees</Link>
               </li>
               <li>
-                <Link href="/book" className="text-muted-foreground hover:text-primary transition-colors">Book an Appointment</Link>
+                <Link href="/book" className="text-muted-foreground hover:text-primary transition-colors">Записаться</Link>
               </li>
             </ul>
           </div>
