@@ -9,41 +9,42 @@
     --font-sans: 'Montserrat', sans-serif;
     --font-display: 'Playfair Display', serif;
 
-    /* Референс: Теплые коричневые, шоколадные тона с эффектом стекла (Нюансы кофе и карамели) */
-    --background: 25 15% 10%; /* Глубокий темно-коричневый */
-    --foreground: 30 30% 95%; /* Теплый кремовый */
+    /* Референс: Светлые, пастельные, нежные тона (Шёлк, молоко, шалфей) */
+    --background: 30 20% 98%; /* Светло-молочный */
+    --foreground: 120 10% 20%; /* Глубокий темно-зеленый шалфей для текста */
     
-    --card: 25 15% 15%;
-    --card-foreground: 30 30% 95%;
+    --card: 0 0% 100%;
+    --card-foreground: 120 10% 20%;
     
-    --popover: 25 15% 12%;
-    --popover-foreground: 30 30% 95%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 10% 20%;
     
-    --primary: 25 50% 55%; /* Мягкий карамельно-коричневый акцент */
-    --primary-foreground: 25 15% 5%;
+    --primary: 120 20% 45%; /* Приглушенный шалфейно-зеленый */
+    --primary-foreground: 0 0% 98%;
     
-    --secondary: 25 15% 20%;
-    --secondary-foreground: 30 30% 95%;
+    --secondary: 30 20% 90%;
+    --secondary-foreground: 120 10% 20%;
     
-    --muted: 25 10% 18%;
-    --muted-foreground: 25 5% 70%;
+    --muted: 30 20% 95%;
+    --muted-foreground: 120 5% 45%;
     
-    --accent: 25 50% 55%;
-    --accent-foreground: 25 15% 5%;
+    --accent: 120 20% 45%;
+    --accent-foreground: 0 0% 98%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 25 15% 25%;
-    --input: 25 15% 25%;
-    --ring: 25 50% 55%;
+    --border: 120 10% 90%;
+    --input: 120 10% 90%;
+    --ring: 120 20% 45%;
     
-    --radius: 2rem; /* Увеличенные радиусы для соответствия референсу */
+    --radius: 2.5rem; /* Еще более мягкие углы */
   }
 
   .dark {
-    --background: 25 15% 8%;
-    --foreground: 30 30% 98%;
+    /* Для этой эстетики темная тема будет мягкой серо-зеленой */
+    --background: 120 10% 15%;
+    --foreground: 30 20% 95%;
   }
 }
 
@@ -54,20 +55,20 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
     font-family: var(--font-sans);
-    background-image: 
-      radial-gradient(circle at 50% -20%, hsl(25 30% 20%), transparent 70%),
-      radial-gradient(circle at 100% 100%, hsl(25 50% 15%), transparent 50%),
-      radial-gradient(circle at 0% 0%, hsl(20 40% 12%), transparent 40%);
+    background-image: url("@assets/d78a5c5377966e166f619e2f98a29d52_1772015648211.jpg");
+    background-size: cover;
+    background-position: center;
     background-attachment: fixed;
+    background-repeat: no-repeat;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
   }
 }
 
-/* Эффект матового стекла как на референсе (Glassmorphism) */
+/* Эффект матового стекла (Light Glassmorphism) */
 .glass-panel {
-  @apply bg-white/5 backdrop-blur-[24px] border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)];
+  @apply bg-white/40 backdrop-blur-[16px] border border-white/40 shadow-[0_4px_24px_rgba(0,0,0,0.05)];
 }
 
 .text-balance {
