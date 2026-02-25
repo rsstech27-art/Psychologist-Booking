@@ -28,7 +28,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-primary/70 mt-1" />
-                <span>г. Москва, ул. Психологии, д. 1</span>
+                <span>г. Хабаровск, ул. Пушкина, д.40, каб. 10</span>
               </li>
             </ul>
           </div>
