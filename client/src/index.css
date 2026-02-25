@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,74 +6,45 @@
 
 @layer base {
   :root {
-    --font-sans: 'DM Sans', sans-serif;
-    --font-display: 'Lora', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-display: 'Playfair Display', serif;
 
-    /* Calming Therapeutic Palette: Sage & Sand */
-    --background: 40 33% 97%; /* Soft sand */
-    --foreground: 156 42% 16%; /* Deep forest/sage dark */
+    /* Референс: Темные, глубокие тона, туманные горы */
+    --background: 180 10% 10%; /* Очень темный серо-синий */
+    --foreground: 40 20% 95%; /* Почти белый с теплым оттенком */
     
-    --card: 0 0% 100%;
-    --card-foreground: 156 42% 16%;
+    --card: 180 10% 15%;
+    --card-foreground: 40 20% 95%;
     
-    --popover: 0 0% 100%;
-    --popover-foreground: 156 42% 16%;
+    --popover: 180 10% 12%;
+    --popover-foreground: 40 20% 95%;
     
-    --primary: 152 24% 45%; /* Calming Sage Green */
-    --primary-foreground: 0 0% 100%;
+    --primary: 35 60% 50%; /* Золотисто-оранжевый акцент (как огонь на референсе) */
+    --primary-foreground: 180 10% 5%;
     
-    --secondary: 40 20% 90%; /* Deeper sand */
-    --secondary-foreground: 156 42% 16%;
+    --secondary: 180 10% 20%;
+    --secondary-foreground: 40 20% 95%;
     
-    --muted: 40 20% 90%;
-    --muted-foreground: 156 20% 45%; /* Muted green-gray */
+    --muted: 180 10% 18%;
+    --muted-foreground: 180 5% 70%;
     
-    --accent: 152 24% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 35 60% 50%;
+    --accent-foreground: 180 10% 5%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 152 24% 45%;
+    --border: 180 10% 25%;
+    --input: 180 10% 25%;
+    --ring: 35 60% 50%;
     
-    --radius: 0.75rem;
-
-    /* Subtle elevated shadows */
-    --elevate-1: rgba(23, 61, 48, 0.03);
-    --elevate-2: rgba(23, 61, 48, 0.08);
+    --radius: 1rem;
   }
 
   .dark {
-    /* Muted dark mode - Deep forest nights */
-    --background: 156 42% 10%;
-    --foreground: 40 33% 97%;
-    
-    --card: 156 40% 14%;
-    --card-foreground: 40 33% 97%;
-    
-    --popover: 156 40% 14%;
-    --popover-foreground: 40 33% 97%;
-    
-    --primary: 152 24% 55%; /* Lighter sage for contrast */
-    --primary-foreground: 156 42% 10%;
-    
-    --secondary: 156 30% 20%;
-    --secondary-foreground: 40 33% 97%;
-    
-    --muted: 156 30% 20%;
-    --muted-foreground: 150 15% 65%;
-    
-    --accent: 152 24% 55%;
-    --accent-foreground: 156 42% 10%;
-    
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 40 33% 97%;
-    
-    --border: 156 30% 20%;
-    --input: 156 30% 20%;
-    --ring: 152 24% 55%;
+    /* На референсе уже темная тема, оставляем значения похожими */
+    --background: 180 10% 8%;
+    --foreground: 40 20% 98%;
   }
 }
 
@@ -82,34 +53,36 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
     font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(circle at 50% -20%, hsl(180 10% 20%), transparent 50%),
+      radial-gradient(circle at 0% 100%, hsl(35 60% 15%), transparent 40%);
+    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    @apply font-display tracking-tight;
   }
 }
 
-/* Custom premium utilities */
+/* Эффект матового стекла как на центральной панели референса */
 .glass-panel {
-  @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10;
+  @apply bg-background/40 backdrop-blur-xl border border-white/10 shadow-2xl;
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-/* Elegant fade-in animation for page loads */
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.stagger-1 { animation-delay: 100ms; }
-.stagger-2 { animation-delay: 200ms; }
-.stagger-3 { animation-delay: 300ms; }
-.stagger-4 { animation-delay: 400ms; }
+.stagger-1 { animation-delay: 150ms; }
+.stagger-2 { animation-delay: 300ms; }
+.stagger-3 { animation-delay: 450ms; }

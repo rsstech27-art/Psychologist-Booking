@@ -6,31 +6,36 @@ export function Navbar() {
   const [location] = useLocation();
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services & Fees" },
-    { href: "/admin", label: "Dashboard" },
+    { href: "/", label: "Главная" },
+    { href: "/services", label: "Услуги" },
+    { href: "/admin", label: "Записи" },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full glass-panel border-b-0 shadow-sm shadow-primary/5">
+    <header className="sticky top-0 z-50 w-full glass-panel border-b-white/10 border-b">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors duration-300">
-              <Leaf className="w-6 h-6 text-primary" />
+        <div className="flex h-24 items-center justify-between">
+          <Link href="/" className="flex items-center gap-4 group">
+            <div className="bg-primary/20 p-3 rounded-2xl group-hover:scale-110 transition-transform duration-500 border border-primary/30">
+              <Leaf className="w-7 h-7 text-primary" />
             </div>
-            <span className="font-display font-semibold text-xl tracking-tight text-foreground">
-              Dr. Elena Rostova
-            </span>
+            <div className="flex flex-col">
+              <span className="font-display font-semibold text-2xl tracking-tight text-foreground">
+                Елена Ростова
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-medium opacity-80">
+                Психолог-консультант
+              </span>
+            </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link 
                 key={link.href} 
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-200 hover:text-primary ${
-                  location === link.href ? "text-primary" : "text-muted-foreground"
+                className={`text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:text-primary ${
+                  location === link.href ? "text-primary scale-105" : "text-muted-foreground opacity-70"
                 }`}
               >
                 {link.label}
@@ -40,8 +45,8 @@ export function Navbar() {
 
           <div className="flex items-center">
             <Link href="/book" className="hidden sm:block">
-              <Button className="rounded-full px-6 shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5">
-                Book Consultation
+              <Button className="rounded-full px-8 h-12 bg-primary text-primary-foreground shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-500 font-semibold uppercase tracking-wider text-xs">
+                Записаться
               </Button>
             </Link>
           </div>

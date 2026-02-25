@@ -2,72 +2,71 @@ import { useServices } from "@/hooks/use-services";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, DollarSign, ArrowRight, Loader2 } from "lucide-react";
+import { Clock, Wallet, ArrowRight, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Services() {
   const { data: services, isLoading, error } = useServices();
 
   return (
-    <div className="min-h-screen bg-background pt-12 pb-24">
+    <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center mb-16 animate-fade-in-up">
-          <h1 className="text-4xl md:text-5xl font-display font-semibold mb-6 text-foreground">Services & Fees</h1>
-          <p className="text-lg text-muted-foreground text-balance">
-            Transparent pricing for professional psychological care. Choose the format that best fits your current needs and lifestyle.
+        <div className="max-w-3xl mx-auto text-center mb-20 animate-fade-in-up">
+          <h1 className="text-5xl md:text-6xl font-display font-semibold mb-8 text-foreground">Услуги и стоимость</h1>
+          <p className="text-xl text-muted-foreground font-light text-balance leading-relaxed">
+            Прозрачные условия и профессиональный подход. Выберите подходящий формат консультации.
           </p>
         </div>
 
         {isLoading ? (
           <div className="flex justify-center items-center py-20">
-            <Loader2 className="w-10 h-10 animate-spin text-primary" />
+            <Loader2 className="w-12 h-12 animate-spin text-primary" />
           </div>
         ) : error ? (
-          <div className="bg-destructive/10 text-destructive p-6 rounded-2xl text-center max-w-xl mx-auto border border-destructive/20">
-            <p>Failed to load services. Please try again later.</p>
+          <div className="glass-panel text-destructive p-8 rounded-[2rem] text-center max-w-xl mx-auto border-destructive/20">
+            <p>Ошибка загрузки услуг. Пожалуйста, попробуйте позже.</p>
           </div>
         ) : !services?.length ? (
-          <div className="text-center py-20 text-muted-foreground">
-            No services currently available.
+          <div className="text-center py-20 text-muted-foreground font-light text-xl">
+            Услуги временно недоступны.
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
             {services.map((service, index) => (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.8, delay: index * 0.15 }}
               >
-                <Card className="h-full flex flex-col bg-white border-border/50 shadow-lg shadow-primary/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 rounded-3xl overflow-hidden">
-                  <div className="h-2 w-full bg-gradient-to-r from-primary/60 to-primary" />
-                  <CardHeader className="pt-8 pb-4 px-8">
-                    <CardTitle className="text-2xl font-display">{service.name}</CardTitle>
+                <Card className="h-full flex flex-col glass-panel border-white/10 hover:border-primary/40 transition-all duration-500 hover:-translate-y-2 rounded-[2.5rem] overflow-hidden group">
+                  <CardHeader className="pt-10 pb-6 px-10">
+                    <CardTitle className="text-3xl font-display group-hover:text-primary transition-colors">{service.name}</CardTitle>
                   </CardHeader>
                   
-                  <CardContent className="flex-grow px-8">
-                    <p className="text-muted-foreground leading-relaxed mb-8">
+                  <CardContent className="flex-grow px-10">
+                    <p className="text-muted-foreground text-lg font-light leading-relaxed mb-10">
                       {service.description}
                     </p>
                     
-                    <div className="space-y-3 bg-secondary/50 rounded-2xl p-4 border border-border/30">
-                      <div className="flex items-center text-foreground font-medium">
-                        <Clock className="w-5 h-5 mr-3 text-primary" />
-                        {service.durationMinutes} Minutes
+                    <div className="space-y-4 bg-white/5 rounded-3xl p-6 border border-white/5">
+                      <div className="flex items-center text-foreground font-light text-lg">
+                        <Clock className="w-6 h-6 mr-4 text-primary" />
+                        {service.durationMinutes} минут
                       </div>
-                      <div className="flex items-center text-foreground font-medium">
-                        <DollarSign className="w-5 h-5 mr-3 text-primary" />
-                        ${service.price} / Session
+                      <div className="flex items-center text-foreground font-medium text-2xl">
+                        <Wallet className="w-6 h-6 mr-4 text-primary" />
+                        {service.price} ₽
                       </div>
                     </div>
                   </CardContent>
                   
-                  <CardFooter className="px-8 pb-8 pt-4">
+                  <CardFooter className="px-10 pb-10 pt-6">
                     <Link href={`/book?service=${service.id}`} className="w-full">
-                      <Button className="w-full rounded-xl group bg-primary/10 text-primary hover:bg-primary hover:text-white border-0 transition-all duration-300">
-                        Select Service
-                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      <Button className="w-full rounded-2xl h-16 text-lg group bg-primary text-primary-foreground hover:scale-[1.02] transition-all duration-300">
+                        Выбрать
+                        <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </Link>
                   </CardFooter>

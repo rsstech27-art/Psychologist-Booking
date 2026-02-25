@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format } from "date-fns";
+import { ru } from "date-fns/locale";
 import { CalendarIcon, Loader2, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -36,14 +37,13 @@ import { Card } from "@/components/ui/card";
 import { useServices } from "@/hooks/use-services";
 import { useCreateBooking } from "@/hooks/use-bookings";
 
-// Custom schema for the form because date needs to be a Date object in UI but ISO string for API
 const bookingFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
-  serviceId: z.coerce.number().min(1, "Please select a service"),
+  name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
+  email: z.string().email("Введите корректный email"),
+  phone: z.string().min(10, "Введите корректный номер телефона"),
+  serviceId: z.coerce.number().min(1, "Выберите услугу"),
   date: z.date({
-    required_error: "A date is required.",
+    required_error: "Выберите дату приема.",
   }),
   message: z.string().optional(),
 });
@@ -73,7 +73,6 @@ export default function Book() {
   });
 
   function onSubmit(data: BookingFormValues) {
-    // Transform Date object to ISO string before sending to API
     const apiData = {
       ...data,
       date: data.date.toISOString(),
@@ -91,19 +90,19 @@ export default function Book() {
   if (isSuccess) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center p-4">
-        <Card className="max-w-md w-full p-10 text-center rounded-3xl shadow-xl shadow-primary/10 border-border/50 animate-fade-in-up">
-          <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-10 h-10" />
+        <Card className="max-w-md w-full p-12 text-center rounded-[3rem] glass-panel border-primary/20 animate-fade-in-up">
+          <div className="w-24 h-24 bg-primary/20 text-primary rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-primary/20">
+            <CheckCircle2 className="w-12 h-12" />
           </div>
-          <h2 className="text-3xl font-display font-semibold mb-4">Request Received</h2>
-          <p className="text-muted-foreground mb-8">
-            Thank you for reaching out. Your consultation request has been successfully submitted. I will review your request and get back to you within 24 hours to confirm the time.
+          <h2 className="text-4xl font-display font-semibold mb-6 text-foreground">Заявка принята</h2>
+          <p className="text-muted-foreground mb-10 text-lg font-light leading-relaxed">
+            Спасибо за доверие. Я рассмотрю вашу заявку и свяжусь с вами в течение 24 часов для подтверждения времени.
           </p>
           <Button 
-            className="w-full rounded-xl h-12"
+            className="w-full rounded-2xl h-16 text-lg bg-primary text-primary-foreground hover:scale-105 transition-transform"
             onClick={() => setLocation("/")}
           >
-            Return to Home
+            Вернуться на главную
           </Button>
         </Card>
       </div>
@@ -111,29 +110,29 @@ export default function Book() {
   }
 
   return (
-    <div className="min-h-screen bg-background pt-12 pb-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+    <div className="min-h-screen bg-background pt-24 pb-32">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
         
-        <div className="text-center mb-12 animate-fade-in-up">
-          <h1 className="text-4xl font-display font-semibold mb-4">Book a Consultation</h1>
-          <p className="text-muted-foreground text-lg text-balance">
-            Fill out the form below to request an appointment. All information is kept strictly confidential.
+        <div className="text-center mb-16 animate-fade-in-up">
+          <h1 className="text-5xl font-display font-semibold mb-6">Записаться на прием</h1>
+          <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
+            Заполните форму ниже. Вся предоставленная информация строго конфиденциальна.
           </p>
         </div>
 
-        <Card className="p-6 md:p-10 rounded-3xl shadow-xl shadow-primary/5 border-border/50 bg-white animate-fade-in-up stagger-1">
+        <Card className="p-8 md:p-16 rounded-[3rem] glass-panel border-white/10 animate-fade-in-up stagger-1">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
               
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-foreground">Full Name</FormLabel>
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Полное имя</FormLabel>
                       <FormControl>
-                        <Input placeholder="Jane Doe" className="rounded-xl h-12 bg-background/50" {...field} />
+                        <Input placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -145,9 +144,9 @@ export default function Book() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-foreground">Phone Number</FormLabel>
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Телефон</FormLabel>
                       <FormControl>
-                        <Input placeholder="(555) 123-4567" type="tel" className="rounded-xl h-12 bg-background/50" {...field} />
+                        <Input placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -160,36 +159,36 @@ export default function Book() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-foreground">Email Address</FormLabel>
+                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Электронная почта</FormLabel>
                     <FormControl>
-                      <Input placeholder="jane@example.com" type="email" className="rounded-xl h-12 bg-background/50" {...field} />
+                      <Input placeholder="ivan@example.com" type="email" className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
 
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
                   name="serviceId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-foreground">Service</FormLabel>
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Вид консультации</FormLabel>
                       <Select 
                         onValueChange={(val) => field.onChange(parseInt(val))} 
                         defaultValue={field.value?.toString()}
                         disabled={isLoadingServices}
                       >
                         <FormControl>
-                          <SelectTrigger className="rounded-xl h-12 bg-background/50">
-                            <SelectValue placeholder={isLoadingServices ? "Loading services..." : "Select a service"} />
+                          <SelectTrigger className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg">
+                            <SelectValue placeholder={isLoadingServices ? "Загрузка..." : "Выберите услугу"} />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="rounded-xl">
+                        <SelectContent className="rounded-2xl glass-panel border-white/20">
                           {services?.map((s) => (
-                            <SelectItem key={s.id} value={s.id.toString()}>
-                              {s.name} - ${s.price}
+                            <SelectItem key={s.id} value={s.id.toString()} className="hover:bg-primary/20 cursor-pointer">
+                              {s.name} — {s.price} ₽
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -204,27 +203,27 @@ export default function Book() {
                   name="date"
                   render={({ field }) => (
                     <FormItem className="flex flex-col justify-end">
-                      <FormLabel className="text-foreground mb-2">Preferred Date</FormLabel>
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3">Желаемая дата</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
                             <Button
                               variant={"outline"}
                               className={cn(
-                                "w-full rounded-xl h-12 pl-3 text-left font-normal bg-background/50",
+                                "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border-white/10 focus:border-primary/50",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
                               {field.value ? (
-                                format(field.value, "PPP")
+                                format(field.value, "PPP", { locale: ru })
                               ) : (
-                                <span>Pick a date</span>
+                                <span>Выберите день</span>
                               )}
-                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                              <CalendarIcon className="ml-auto h-5 w-5 opacity-50" />
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 rounded-2xl" align="start">
+                        <PopoverContent className="w-auto p-0 rounded-3xl glass-panel border-white/20" align="start">
                           <Calendar
                             mode="single"
                             selected={field.value}
@@ -233,7 +232,8 @@ export default function Book() {
                               date < new Date() || date < new Date("1900-01-01")
                             }
                             initialFocus
-                            className="rounded-2xl"
+                            locale={ru}
+                            className="rounded-3xl p-4"
                           />
                         </PopoverContent>
                       </Popover>
@@ -248,11 +248,11 @@ export default function Book() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-foreground">Brief Message (Optional)</FormLabel>
+                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Краткое описание запроса</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Briefly describe what brings you to therapy..." 
-                        className="rounded-xl min-h-[120px] resize-none bg-background/50" 
+                        placeholder="Опишите вкратце, что вас беспокоит..." 
+                        className="rounded-2xl min-h-[150px] resize-none bg-white/5 border-white/10 focus:border-primary/50 text-lg font-light" 
                         {...field} 
                       />
                     </FormControl>
@@ -263,16 +263,16 @@ export default function Book() {
 
               <Button 
                 type="submit" 
-                className="w-full h-14 rounded-xl text-base shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                className="w-full h-16 rounded-2xl text-lg bg-primary text-primary-foreground shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all duration-500"
                 disabled={isPending}
               >
                 {isPending ? (
                   <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    Submitting Request...
+                    <Loader2 className="mr-3 h-6 w-6 animate-spin" />
+                    Отправка...
                   </>
                 ) : (
-                  "Submit Request"
+                  "Отправить заявку"
                 )}
               </Button>
             </form>
