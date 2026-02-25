@@ -54,7 +54,7 @@ export function Footer() {
           </p>
           <div className="flex gap-4 text-sm text-muted-foreground">
             <span className="cursor-pointer hover:text-primary">Политика конфиденциальности</span>
-            <span className="cursor-pointer hover:text-primary">Согласие на обработку персональных даных</span>
+            <span className="cursor-pointer hover:text-primary">Согласие на обработку персональных данных</span>
           </div>
         </div>
       </div>
