@@ -23,11 +23,11 @@ export default function Home() {
               </span>
               
               <div className="flex flex-col md:flex-row items-center gap-12 mb-10">
-                <div className="w-48 h-64 md:w-56 md:h-72 flex-shrink-0 shadow-2xl relative z-10">
+                <div className="w-64 h-auto md:w-80 flex-shrink-0 shadow-2xl relative z-10 overflow-hidden rounded-2xl">
                   <img 
                     src={avatarImg} 
                     alt="Марина Ковалевская" 
-                    className="w-full h-full object-contain" 
+                    className="w-full h-full object-cover" 
                   />
                 </div>
                 <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance text-left">
