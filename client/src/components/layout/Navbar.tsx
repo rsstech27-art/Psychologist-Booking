@@ -19,9 +19,6 @@ export function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-24 items-center justify-between">
           <Link href="/" className="flex items-center gap-4 group">
-            <div className="bg-primary/20 p-0 overflow-hidden rounded-xl group-hover:scale-110 transition-transform duration-500 border border-primary/30 w-14 h-14 flex items-center justify-center shadow-lg">
-              <img src={logoImg} alt="Logo" className="w-full h-full object-cover" />
-            </div>
             <div className="flex flex-col">
               <span className="font-display font-semibold text-2xl tracking-tight text-foreground">
                 Марина Ковалевская
