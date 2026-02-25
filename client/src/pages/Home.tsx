@@ -43,7 +43,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Biography and Principles Section */}
       <section className="py-32 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
@@ -57,9 +56,7 @@ export default function Home() {
             >
               <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Обо мне</h2>
               <div className="prose prose-lg text-foreground font-light leading-relaxed">
-                <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">
-                  Меня зовут Марина Ковалевская. Мой профессиональный путь построен на стыке двух миров: глубокой личной психологии и динамичного мира бизнеса. Это позволяет мне видеть вашу ситуацию объемно — и как личную историю, и как часть большой жизненной системы.
-                </p>
+                <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">Я соединяю бережный психологический подход с четким пониманием того, как устроен современный мир и бизнес. Мы исследуем вашу личную историю, чтобы понять, как она отражается на ваших успехах, отношениях и качестве жизни сегодня.</p>
                 <div className="space-y-6 mt-16">
                   <div className="glass-panel p-8 md:p-12 rounded-[3rem] border-primary/10 bg-white/40 shadow-none">
                     <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-6 font-semibold">Почему мой опыт работает на вас?</h4>
@@ -115,7 +112,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
