@@ -31,7 +31,7 @@ export default function Home() {
                 Дипломированный психолог
               </span>
               <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] mb-10 text-balance">
-                Безопасное пространство для вашей <span className="text-primary italic">души</span>
+                Марина Ковалевская
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground mb-12 leading-relaxed max-w-2xl mx-auto text-balance font-light">
                 Профессиональная психологическая поддержка. Помощь в преодолении тревоги, стресса и поиске гармонии в жизни.

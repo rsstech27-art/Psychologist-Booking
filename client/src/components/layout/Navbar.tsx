@@ -2,6 +2,8 @@ import { Link, useLocation } from "wouter";
 import { Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import logoImg from "@assets/Снимок_экрана_2025-11-19_005942_1772014501871.jpg";
+
 export function Navbar() {
   const [location] = useLocation();
 
@@ -17,12 +19,12 @@ export function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-24 items-center justify-between">
           <Link href="/" className="flex items-center gap-4 group">
-            <div className="bg-primary/20 p-3 rounded-2xl group-hover:scale-110 transition-transform duration-500 border border-primary/30">
-              <Leaf className="w-7 h-7 text-primary" />
+            <div className="bg-primary/20 p-0 overflow-hidden rounded-2xl group-hover:scale-110 transition-transform duration-500 border border-primary/30 w-14 h-14 flex items-center justify-center">
+              <img src={logoImg} alt="Logo" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col">
               <span className="font-display font-semibold text-2xl tracking-tight text-foreground">
-                Елена Ростова
+                Марина Ковалевская
               </span>
               <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-medium opacity-80">
                 Психолог-консультант
