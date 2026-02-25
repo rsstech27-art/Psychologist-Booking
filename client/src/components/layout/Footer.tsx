@@ -17,7 +17,7 @@ export function Footer() {
           </div>
           
           <div>
-            <h4 className="font-display font-semibold text-lg mb-6">Contact</h4>
+            <h4 className="font-display font-semibold text-lg mb-6">Контакты</h4>
             <ul className="space-y-4 text-muted-foreground">
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-primary/70" />
