@@ -54,21 +54,21 @@ export default function Home() {
               viewport={{ once: true }}
               className="space-y-8"
             >
-              <h2 className="text-4xl md:text-5xl font-display font-semibold">Обо мне</h2>
-              <div className="prose prose-invert prose-lg text-muted-foreground font-light leading-relaxed">
-                <p>
+              <h2 className="text-4xl md:text-5xl font-display font-semibold text-foreground">Обо мне</h2>
+              <div className="prose prose-lg text-foreground font-light leading-relaxed">
+                <p className="text-foreground/90">
                   Меня зовут Марина Ковалевская. Мой профессиональный путь построен на стыке двух миров: глубокой личной психологии и динамичного мира бизнеса. Это позволяет мне видеть вашу ситуацию объемно — и как личную историю, и как часть большой жизненной системы.
                 </p>
                 <div className="space-y-6 mt-10">
-                  <div className="glass-panel p-8 rounded-3xl border-primary/20">
-                    <h4 className="text-primary font-display text-xl mb-3">Почему мой опыт работает на вас?</h4>
-                    <p className="mb-4">
+                  <div className="glass-panel p-8 rounded-3xl border-primary/30 bg-white/60">
+                    <h4 className="text-primary font-display text-xl mb-3 font-semibold">Почему мой опыт работает на вас?</h4>
+                    <p className="mb-4 text-foreground/90">
                       <strong>Я — кризисный психолог.</strong> Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
                     </p>
-                    <p className="mb-4">
+                    <p className="mb-4 text-foreground/90">
                       <strong>Я — бизнес-психолог и корпоративный эксперт.</strong> Я понимаю специфику высокого темпа жизни, цену ошибки и груз ответственности руководителя. Я помогаю справляться с трудоголизмом и финансовыми блоками, не теряя человечности.
                     </p>
-                    <p>
+                    <p className="text-foreground/90">
                       <strong>Я — практик интегративного подхода.</strong> Я не верю, что один метод подходит всем. В моем арсенале десятки техник. Это значит, что для работы с «страхом темноты» и для «увеличения дохода в бизнесе» мы выберем разные, но максимально эффективные для вас инструменты.
                     </p>
                   </div>
@@ -82,7 +82,7 @@ export default function Home() {
               viewport={{ once: true }}
               className="space-y-8"
             >
-              <h2 className="text-4xl md:text-5xl font-display font-semibold">Мои принципы</h2>
+              <h2 className="text-4xl md:text-5xl font-display font-semibold text-foreground">Мои принципы</h2>
               <div className="grid gap-6">
                 {[
                   {
@@ -98,9 +98,9 @@ export default function Home() {
                     desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
                   }
                 ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-8 rounded-3xl border-white/5 hover:border-primary/30 transition-colors">
-                    <h3 className="text-xl font-display font-medium mb-3 text-primary">{principle.title}</h3>
-                    <p className="text-muted-foreground font-light">{principle.desc}</p>
+                  <div key={i} className="glass-panel p-8 rounded-3xl border-primary/20 bg-white/60 hover:border-primary/40 transition-colors shadow-sm">
+                    <h3 className="text-xl font-display font-semibold mb-3 text-primary">{principle.title}</h3>
+                    <p className="text-foreground/80 font-light leading-relaxed">{principle.desc}</p>
                   </div>
                 ))}
               </div>
@@ -117,8 +117,8 @@ export default function Home() {
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-primary/20 blur-[120px] rounded-full translate-y-1/2 z-0" />
             
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-4xl md:text-6xl font-display font-medium mb-8 text-balance">Готовы сделать первый шаг?</h2>
-              <p className="text-muted-foreground text-xl mb-12 text-balance font-light">
+              <h2 className="text-4xl md:text-6xl font-display font-medium mb-8 text-balance text-foreground">Готовы сделать первый шаг?</h2>
+              <p className="text-foreground/80 text-xl mb-12 text-balance font-light">
                 Первый шаг к изменениям — самый важный. Я поддержу вас на этом пути.
               </p>
               <Link href="/book">
