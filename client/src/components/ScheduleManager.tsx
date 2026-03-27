@@ -147,7 +147,7 @@ export function ScheduleManager() {
 
                   {workingHours?.[selectedDay]?.active && (
                     <>
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-2">
                         <div className="space-y-2">
                           <label className="text-sm text-muted-foreground">От</label>
                           <Input 
@@ -200,10 +200,10 @@ export function ScheduleManager() {
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="rounded-lg border-white/20 h-7 text-xs w-full"
+                          className="rounded-lg border-white/20 h-6 text-xs w-full"
                           onClick={() => handleAddBreak(selectedDay)}
                         >
-                          <Plus className="w-2 h-2 mr-1" /> Добавить перерыв
+                          <Plus className="w-2 h-2 mr-0.5" /> Добавить перерыв
                         </Button>
                       </div>
                     </>
