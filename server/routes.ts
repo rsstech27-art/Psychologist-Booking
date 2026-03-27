@@ -62,11 +62,21 @@ export async function registerRoutes(
       format(new Date(b.date), "yyyy-MM-dd") === dateStr && b.status !== "rejected" && b.status !== "cancelled"
     );
 
+    const isInBreak = (time: Date): boolean => {
+      if (!dayConfig.breaks) return false;
+      return dayConfig.breaks.some(breakPeriod => {
+        const breakStart = parse(breakPeriod.start, "HH:mm", date);
+        const breakEnd = parse(breakPeriod.end, "HH:mm", date);
+        return !isBefore(time, breakStart) && isBefore(time, breakEnd);
+      });
+    };
+
     while (isBefore(currentSlot, endTime)) {
       const slotStr = format(currentSlot, "HH:mm");
       const isOccupied = dayBookings.some(b => format(new Date(b.date), "HH:mm") === slotStr);
+      const isDuringBreak = isInBreak(currentSlot);
       
-      if (!isOccupied) {
+      if (!isOccupied && !isDuringBreak) {
         slots.push(slotStr);
       }
       

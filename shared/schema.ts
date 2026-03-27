@@ -66,6 +66,7 @@ export type UpdateBookingRequest = Partial<InsertBooking> & { status?: string };
 export type ServiceResponse = Service;
 export type BookingResponse = Booking;
 
-export type WorkingDay = { start: string, end: string, active: boolean };
+export type Break = { start: string, end: string };
+export type WorkingDay = { start: string, end: string, active: boolean, breaks?: Break[] };
 export type WorkingHours = Record<string, WorkingDay>;
 export type TherapistSettings = typeof therapistSettings.$inferSelect;
