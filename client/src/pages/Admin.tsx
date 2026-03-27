@@ -3,7 +3,7 @@ import { useServices } from "@/hooks/use-services";
 import { useQuery } from "@tanstack/react-query";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
-import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck } from "lucide-react";
+import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +11,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BlogManager } from "@/components/BlogManager";
+import { ScheduleManager } from "@/components/ScheduleManager";
 
 type ViewType = "day" | "week" | "month";
 
@@ -257,9 +258,10 @@ export default function Admin() {
                 <p className="text-xl text-muted-foreground font-light tracking-wide italic">Ваш профессиональный пульт управления практикой</p>
               </div>
               
-              <TabsList className="grid w-full md:w-auto grid-cols-2 rounded-2xl p-1 glass-panel border-white/5 h-14">
-                <TabsTrigger value="bookings" className="rounded-xl flex items-center gap-2"><CalendarCheck className="w-4 h-4" /> Расписание</TabsTrigger>
-                <TabsTrigger value="blog" className="rounded-xl flex items-center gap-2"><FileText className="w-4 h-4" /> Мой блог</TabsTrigger>
+              <TabsList className="grid w-full md:w-auto grid-cols-3 rounded-2xl p-1 glass-panel border-white/5 h-14">
+                <TabsTrigger value="bookings" className="rounded-xl flex items-center gap-2"><CalendarCheck className="w-4 h-4" /> Календарь</TabsTrigger>
+                <TabsTrigger value="schedule" className="rounded-xl flex items-center gap-2"><Clock className="w-4 h-4" /> Расписание</TabsTrigger>
+                <TabsTrigger value="blog" className="rounded-xl flex items-center gap-2"><FileText className="w-4 h-4" /> Блог</TabsTrigger>
               </TabsList>
             </div>
 
@@ -276,6 +278,12 @@ export default function Admin() {
                   {viewType === "month" && renderMonthView()}
                 </div>
               )}
+            </TabsContent>
+
+            <TabsContent value="schedule" className="mt-0 outline-none">
+              <div className="animate-fade-in-up">
+                <ScheduleManager />
+              </div>
             </TabsContent>
 
             <TabsContent value="blog" className="mt-0 outline-none">

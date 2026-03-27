@@ -22,6 +22,22 @@ export async function registerRoutes(
     res.json(settings);
   });
 
+  app.patch(api.settings.get.path, async (req, res) => {
+    try {
+      const input = req.body;
+      const updated = await storage.updateSettings(input);
+      res.json(updated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
   app.get(api.bookings.available.path, async (req, res) => {
     const dateStr = req.query.date as string;
     if (!dateStr) return res.status(400).json({ message: "Date is required" });
