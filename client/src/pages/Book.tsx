@@ -154,52 +154,103 @@ export default function Book() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               
-              <FormField
-                control={form.control}
-                name="date"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col">
-                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3">Желаемая дата</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant={"outline"}
-                            className={cn(
-                              "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border-2 border-orange-900/40 focus:border-primary/50",
-                              !field.value && "text-muted-foreground"
+              <div className="grid md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="date"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3">Желаемая дата</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border-2 border-orange-900/40 focus:border-primary/50",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, "PPP", { locale: ru })
+                              ) : (
+                                <span>Выберите день</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-5 w-5 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 rounded-3xl glass-panel border-orange-900/40" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={(date) => {
+                              field.onChange(date);
+                              form.setValue("time", "");
+                            }}
+                            disabled={(date) =>
+                              date < new Date() || date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                            locale={ru}
+                            className="rounded-3xl p-4"
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {selectedDate && (
+                  <FormField
+                    control={form.control}
+                    name="time"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col animate-fade-in-up">
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3 block">Доступное время</FormLabel>
+                        {isLoadingSlots ? (
+                          <div className="flex items-center gap-2 text-muted-foreground h-14">
+                            <Loader2 className="h-4 w-4 animate-spin" /> Загрузка...
+                          </div>
+                        ) : availableSlots && availableSlots.length > 0 ? (
+                          <div className="grid grid-cols-2 gap-2">
+                            {availableSlots.slice(0, 4).map((slot) => (
+                              <Button
+                                key={slot}
+                                type="button"
+                                variant={field.value === slot ? "default" : "outline"}
+                                className={cn(
+                                  "rounded-xl h-12 font-medium transition-all text-sm",
+                                  field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-orange-900/40 hover:border-primary/50"
+                                )}
+                                onClick={() => field.onChange(slot)}
+                              >
+                                {slot}
+                              </Button>
+                            ))}
+                            {availableSlots.length > 4 && (
+                              <Select onValueChange={field.onChange} value={availableSlots.includes(field.value) && availableSlots.indexOf(field.value) >= 4 ? field.value : ""}>
+                                <SelectTrigger className="rounded-xl h-12 bg-white/5 border-orange-900/40 col-span-2">
+                                  <SelectValue placeholder="Еще..." />
+                                </SelectTrigger>
+                                <SelectContent className="glass-panel border-orange-900/40">
+                                  {availableSlots.slice(4).map((slot) => (
+                                    <SelectItem key={slot} value={slot}>{slot}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                             )}
-                          >
-                            {field.value ? (
-                              format(field.value, "PPP", { locale: ru })
-                            ) : (
-                              <span>Выберите день</span>
-                            )}
-                            <CalendarIcon className="ml-auto h-5 w-5 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 rounded-3xl glass-panel border-orange-900/40" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={field.value}
-                          onSelect={(date) => {
-                            field.onChange(date);
-                            form.setValue("time", "");
-                          }}
-                          disabled={(date) =>
-                            date < new Date() || date < new Date("1900-01-01")
-                          }
-                          initialFocus
-                          locale={ru}
-                          className="rounded-3xl p-4"
-                        />
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
+                          </div>
+                        ) : (
+                          <p className="text-destructive text-sm font-light h-14 flex items-center">Нет свободных слотов.</p>
+                        )}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 )}
-              />
+              </div>
 
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-8">
@@ -310,54 +361,6 @@ export default function Book() {
                 </div>
               </div>
 
-              {selectedDate && (
-                <FormField
-                  control={form.control}
-                  name="time"
-                  render={({ field }) => (
-                    <FormItem className="animate-fade-in-up">
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3 block">Доступное время</FormLabel>
-                      {isLoadingSlots ? (
-                        <div className="flex items-center gap-2 text-muted-foreground h-14">
-                          <Loader2 className="h-4 w-4 animate-spin" /> Загрузка...
-                        </div>
-                      ) : availableSlots && availableSlots.length > 0 ? (
-                        <div className="grid grid-cols-3 gap-2">
-                          {availableSlots.slice(0, 6).map((slot) => (
-                            <Button
-                              key={slot}
-                              type="button"
-                              variant={field.value === slot ? "default" : "outline"}
-                              className={cn(
-                                "rounded-xl h-12 font-medium transition-all text-sm",
-                                field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-orange-900/40 hover:border-primary/50"
-                              )}
-                              onClick={() => field.onChange(slot)}
-                            >
-                              {slot}
-                            </Button>
-                          ))}
-                          {availableSlots.length > 6 && (
-                            <Select onValueChange={field.onChange} value={availableSlots.includes(field.value) && availableSlots.indexOf(field.value) >= 6 ? field.value : ""}>
-                              <SelectTrigger className="rounded-xl h-12 bg-white/5 border-orange-900/40">
-                                <SelectValue placeholder="Еще..." />
-                              </SelectTrigger>
-                              <SelectContent className="glass-panel border-orange-900/40">
-                                {availableSlots.slice(6).map((slot) => (
-                                  <SelectItem key={slot} value={slot}>{slot}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          )}
-                        </div>
-                      ) : (
-                        <p className="text-destructive text-sm font-light h-14 flex items-center">Нет свободных слотов.</p>
-                      )}
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
 
               <FormField
                 control={form.control}
