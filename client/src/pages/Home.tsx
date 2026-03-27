@@ -1,16 +1,11 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Brain, Heart, Shield, Sparkles, Calendar } from "lucide-react";
+import { ArrowRight, Brain, Heart, Shield, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-import { format } from "date-fns";
-import { ru } from "date-fns/locale";
-import { usePosts } from "@/hooks/use-posts";
 import heroImage from "@assets/photo_6020685512471328511_x_1772012520524.jpeg";
 import avatarImg from "@assets/photo_5258190085696459896_y_1772021882350.jpg";
 
 export default function Home() {
-  const { data: posts } = usePosts();
   return (
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
       {/* Hero Section */}
@@ -130,74 +125,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Blog Section */}
-      <section className="py-32 relative">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70 mb-4">Мой блог</h2>
-            <h3 className="text-4xl md:text-5xl font-display font-medium text-foreground mb-6">Свежие статьи и мысли</h3>
-            <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">Полезные материалы для вашего ментального здоровья и развития</p>
-          </motion.div>
-
-          {posts && posts.length > 0 ? (
-            <div className="grid md:grid-cols-2 gap-10 mb-12">
-              {posts.slice(0, 2).map((post, index) => (
-                <motion.div
-                  key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <Link href={`/blog/${post.id}`}>
-                    <Card className="h-full flex flex-col glass-panel border-white/10 hover:border-primary/40 transition-all duration-500 rounded-[2.5rem] overflow-hidden group cursor-pointer">
-                      <CardHeader className="pt-10 px-10">
-                        <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-primary mb-4 font-medium">
-                          <Calendar className="w-3 h-3" /> 
-                          <span>{format(new Date(post.createdAt), "d MMMM yyyy", { locale: ru })}</span>
-                        </div>
-                        <CardTitle className="text-2xl font-display group-hover:text-primary transition-colors leading-tight">
-                          {post.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="px-10 pb-10 flex-grow">
-                        <p className="text-muted-foreground font-light leading-relaxed line-clamp-3">
-                          {post.excerpt}
-                        </p>
-                      </CardContent>
-                      <div className="px-10 pb-10">
-                        <div className="text-primary font-medium group-hover:translate-x-1 transition-transform inline-flex items-center gap-2">
-                          Читать далее <ArrowRight className="w-4 h-4" />
-                        </div>
-                      </div>
-                    </Card>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16 glass-panel rounded-[2.5rem] border-white/5 border-dashed border-2">
-              <p className="text-muted-foreground text-lg font-light">Статьи появятся вскоре...</p>
-            </div>
-          )}
-
-          {posts && posts.length > 0 && (
-            <div className="text-center">
-              <Link href="/blog">
-                <Button size="lg" variant="outline" className="rounded-full h-14 px-10 border-white/20 hover:bg-white/5 text-base font-semibold">
-                  Все статьи в блоге <ArrowRight className="ml-3 w-5 h-5" />
-                </Button>
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
