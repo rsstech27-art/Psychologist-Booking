@@ -168,28 +168,28 @@ export function ScheduleManager() {
                         </div>
                       </div>
 
-                      <div className="space-y-3 pt-4 border-t border-white/10">
-                        <h4 className="text-sm font-semibold text-foreground">Перерывы</h4>
+                      <div className="space-y-2 pt-3 border-t border-white/10">
+                        <h4 className="text-xs font-semibold text-foreground/70">Перерывы</h4>
                         {workingHours[selectedDay]?.breaks?.map((brk, idx) => (
-                          <div key={idx} className="flex items-center gap-2">
+                          <div key={idx} className="flex items-center gap-1.5">
                             <Input 
                               type="time" 
                               value={brk.start}
                               onChange={e => handleBreakChange(selectedDay, idx, "start", e.target.value)}
-                              className="rounded-lg h-9 w-20 bg-white/10 border-white/20 text-xs"
+                              className="rounded-lg h-8 w-20 bg-white/10 border-white/20 text-xs"
                             />
                             <span className="text-xs text-muted-foreground">—</span>
                             <Input 
                               type="time" 
                               value={brk.end}
                               onChange={e => handleBreakChange(selectedDay, idx, "end", e.target.value)}
-                              className="rounded-lg h-9 w-20 bg-white/10 border-white/20 text-xs"
+                              className="rounded-lg h-8 w-20 bg-white/10 border-white/20 text-xs"
                             />
                             <Button 
                               type="button"
                               size="icon"
                               variant="outline"
-                              className="rounded-lg h-9 w-9 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white ml-auto flex-shrink-0"
+                              className="rounded-lg h-8 w-8 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white ml-auto flex-shrink-0"
                               onClick={() => handleRemoveBreak(selectedDay, idx)}
                             >
                               <Trash2 className="w-3 h-3" />
@@ -200,10 +200,10 @@ export function ScheduleManager() {
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="rounded-lg border-white/20 h-8 text-xs w-full"
+                          className="rounded-lg border-white/20 h-7 text-xs w-full"
                           onClick={() => handleAddBreak(selectedDay)}
                         >
-                          <Plus className="w-3 h-3 mr-1" /> Добавить перерыв
+                          <Plus className="w-2 h-2 mr-1" /> Добавить перерыв
                         </Button>
                       </div>
                     </>
