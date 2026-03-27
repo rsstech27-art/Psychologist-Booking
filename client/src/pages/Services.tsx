@@ -50,13 +50,13 @@ export default function Services() {
                       {service.description}
                     </p>
                     
-                    <div className="grid grid-cols-2 gap-6 bg-white/5 rounded-3xl p-6 border border-white/5">
+                    <div className="space-y-4 bg-white/5 rounded-3xl p-6 border border-white/5">
                       <div className="flex items-center text-foreground font-light text-lg">
-                        <Clock className="w-6 h-6 mr-3 text-primary flex-shrink-0" />
+                        <Clock className="w-6 h-6 mr-4 text-primary" />
                         {service.durationMinutes} минут
                       </div>
                       <div className="flex items-center text-foreground font-medium text-2xl">
-                        <Wallet className="w-6 h-6 mr-3 text-primary flex-shrink-0" />
+                        <Wallet className="w-6 h-6 mr-4 text-primary" />
                         {service.price} ₽
                       </div>
                     </div>
