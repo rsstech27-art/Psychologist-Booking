@@ -363,59 +363,6 @@ export default function Book() {
                 </div>
               </div>
 
-
-              <div className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="consent"
-                  render={({ field }) => (
-                    <FormItem className="flex items-start space-x-3 space-y-0 p-4 rounded-2xl border-2 border-orange-900/40 bg-white/5">
-                      <FormControl>
-                        <div className="mt-1">
-                          <input 
-                            type="checkbox" 
-                            checked={field.value}
-                            onChange={field.onChange}
-                            className="w-5 h-5 accent-primary cursor-pointer rounded"
-                          />
-                        </div>
-                      </FormControl>
-                      <div className="space-y-1 flex-1">
-                        <FormLabel className="text-sm font-light text-foreground/90 cursor-pointer">
-                          Я согласен на обработку моих персональных данных
-                        </FormLabel>
-                        <FormMessage />
-                      </div>
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="marketingConsent"
-                  render={({ field }) => (
-                    <FormItem className="flex items-start space-x-3 space-y-0 p-4 rounded-2xl border border-white/30 bg-white/5">
-                      <FormControl>
-                        <div className="mt-1">
-                          <input 
-                            type="checkbox" 
-                            checked={field.value}
-                            onChange={field.onChange}
-                            className="w-5 h-5 accent-primary cursor-pointer rounded"
-                          />
-                        </div>
-                      </FormControl>
-                      <div className="space-y-1 flex-1">
-                        <FormLabel className="text-sm font-light text-foreground/90 cursor-pointer">
-                          Я согласен на рассылку рекламных материалов (напоминания, уведомления...)
-                        </FormLabel>
-                        <FormMessage />
-                      </div>
-                    </FormItem>
-                  )}
-                />
-              </div>
-
               <Button 
                 type="submit" 
                 className="w-full h-16 rounded-2xl text-lg bg-primary text-primary-foreground shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all duration-500"
@@ -430,6 +377,58 @@ export default function Book() {
                   "Записаться на сессию"
                 )}
               </Button>
+
+              <div className="space-y-3 pt-2">
+                <FormField
+                  control={form.control}
+                  name="consent"
+                  render={({ field }) => (
+                    <FormItem className="flex items-start space-x-3 space-y-0 p-3 rounded-xl border border-orange-900/40 bg-white/5">
+                      <FormControl>
+                        <div className="mt-0.5">
+                          <input 
+                            type="checkbox" 
+                            checked={field.value}
+                            onChange={field.onChange}
+                            className="w-4 h-4 accent-primary cursor-pointer rounded"
+                          />
+                        </div>
+                      </FormControl>
+                      <div className="space-y-0 flex-1">
+                        <FormLabel className="text-xs font-light text-foreground/80 cursor-pointer">
+                          Я согласен на обработку моих персональных данных
+                        </FormLabel>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="marketingConsent"
+                  render={({ field }) => (
+                    <FormItem className="flex items-start space-x-3 space-y-0 p-3 rounded-xl border border-orange-900/40 bg-white/5">
+                      <FormControl>
+                        <div className="mt-0.5">
+                          <input 
+                            type="checkbox" 
+                            checked={field.value}
+                            onChange={field.onChange}
+                            className="w-4 h-4 accent-primary cursor-pointer rounded"
+                          />
+                        </div>
+                      </FormControl>
+                      <div className="space-y-0 flex-1">
+                        <FormLabel className="text-xs font-light text-foreground/80 cursor-pointer">
+                          Я согласен на рассылку рекламных материалов (напоминания, уведомления...)
+                        </FormLabel>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              </div>
             </form>
           </Form>
         </Card>
