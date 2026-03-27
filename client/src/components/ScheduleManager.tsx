@@ -200,10 +200,10 @@ export function ScheduleManager() {
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="rounded-lg border-white/20 h-6 text-xs w-full"
+                          className="rounded-lg border-white/20 h-6 text-xs w-1/2"
                           onClick={() => handleAddBreak(selectedDay)}
                         >
-                          <Plus className="w-2 h-2 mr-0.5" /> Добавить перерыв
+                          <Plus className="w-2 h-2 mr-0.5" /> Добавить
                         </Button>
                       </div>
                     </>
