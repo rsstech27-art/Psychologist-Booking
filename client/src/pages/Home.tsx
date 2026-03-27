@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
       {/* Hero Section */}
-      <section className="relative pt-24 pb-32 lg:pt-36 lg:pb-40 overflow-hidden">
+      <section className="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center">
             <motion.div 
@@ -22,7 +22,7 @@ export default function Home() {
                 Дипломированный психолог
               </span>
               
-              <div className="flex flex-col md:flex-row items-center gap-12 mb-10">
+              <div className="flex flex-col md:flex-row items-center gap-8 mb-8">
                 <div className="w-64 h-auto md:w-80 flex-shrink-0 shadow-2xl relative z-10 overflow-hidden rounded-2xl">
                   <img 
                     src={avatarImg} 
@@ -57,9 +57,9 @@ export default function Home() {
         </div>
       </section>
       {/* Biography and Principles Section */}
-      <section className="py-32 relative">
+      <section className="py-20 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="flex flex-col gap-24 items-start">
+          <div className="flex flex-col gap-16 items-start">
             {/* Biography Block */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -70,8 +70,8 @@ export default function Home() {
               <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Обо мне</h2>
               <div className="prose prose-lg text-foreground font-light leading-relaxed">
                 <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">Я соединяю бережный психологический подход с четким пониманием того, как устроен современный мир и бизнес. Мы исследуем вашу личную историю, чтобы понять, как она отражается на ваших успехах, отношениях и качестве жизни сегодня.</p>
-                <div className="space-y-6 mt-16">
-                  <div className="glass-panel p-8 md:p-12 rounded-[3rem] border-primary/10 bg-white/40 shadow-none">
+                <div className="space-y-6 mt-12">
+                  <div className="glass-panel p-8 md:p-10 rounded-[3rem] border-primary/40 bg-white/40 shadow-none">
                     <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-6 font-semibold">Почему мой опыт работает на вас?</h4>
                     <div className="space-y-8">
                       <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
@@ -115,7 +115,7 @@ export default function Home() {
                     desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
                   }
                 ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-8 md:p-12 rounded-[3rem] border-primary/5 bg-white/40 hover:border-primary/20 transition-all duration-500 shadow-none group">
+                  <div key={i} className="glass-panel p-8 md:p-10 rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
                     <h3 className="text-xs uppercase tracking-[0.2em] mb-4 text-primary/60 font-semibold">{principle.title}</h3>
                     <p className="text-2xl md:text-3xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
                   </div>
@@ -126,9 +126,9 @@ export default function Home() {
         </div>
       </section>
       {/* CTA Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="glass-panel rounded-[3rem] p-16 md:p-24 text-center relative overflow-hidden border-primary/20">
+          <div className="glass-panel rounded-[3rem] p-16 md:p-20 text-center relative overflow-hidden border-primary/40">
             {/* Оранжевое свечение как на референсе снизу */}
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-primary/20 blur-[120px] rounded-full translate-y-1/2 z-0" />
             
