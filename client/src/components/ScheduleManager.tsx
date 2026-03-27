@@ -189,7 +189,7 @@ export function ScheduleManager() {
                               type="button"
                               size="icon"
                               variant="outline"
-                              className="rounded-lg h-8 w-8 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white ml-auto flex-shrink-0"
+                              className="rounded-lg h-8 w-8 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white flex-shrink-0"
                               onClick={() => handleRemoveBreak(selectedDay, idx)}
                             >
                               <Trash2 className="w-3 h-3" />
