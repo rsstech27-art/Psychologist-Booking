@@ -161,26 +161,8 @@ export default function Book() {
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
                       <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3">Желаемая дата</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button
-                              variant={"outline"}
-                              className={cn(
-                                "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border-2 border-orange-900/40 focus:border-primary/50",
-                                !field.value && "text-muted-foreground"
-                              )}
-                            >
-                              {field.value ? (
-                                format(field.value, "PPP", { locale: ru })
-                              ) : (
-                                <span>Выберите день</span>
-                              )}
-                              <CalendarIcon className="ml-auto h-5 w-5 opacity-50" />
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 rounded-3xl glass-panel border-orange-900/40" align="start">
+                      <FormControl>
+                        <div className="rounded-2xl bg-white/5 border-2 border-orange-900/40 p-4">
                           <Calendar
                             mode="single"
                             selected={field.value}
@@ -193,10 +175,15 @@ export default function Book() {
                             }
                             initialFocus
                             locale={ru}
-                            className="rounded-3xl p-4"
+                            className="rounded-xl [&_.rdp]:!max-w-none [&_.rdp_button]:text-sm [&_.rdp_button]:h-9 [&_.rdp_caption]:text-sm [&_.rdp_caption]:px-2 [&_.rdp_head_cell]:text-xs [&_.rdp_cell]:p-0"
                           />
-                        </PopoverContent>
-                      </Popover>
+                        </div>
+                      </FormControl>
+                      {field.value && (
+                        <div className="text-sm text-primary mt-2 font-medium">
+                          Выбрано: {format(field.value, "PPP", { locale: ru })}
+                        </div>
+                      )}
                       <FormMessage />
                     </FormItem>
                   )}
