@@ -23,7 +23,6 @@ export const therapistSettings = pgTable("therapist_settings", {
 export const bookings = pgTable("bookings", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
-  email: text("email").notNull(),
   phone: text("phone").notNull(),
   serviceId: integer("service_id").references(() => services.id).notNull(),
   date: timestamp("date").notNull(),

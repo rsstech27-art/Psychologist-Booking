@@ -193,7 +193,6 @@ export default function Admin() {
             </div>
             <h3 className="text-3xl font-display font-semibold group-hover:text-primary transition-colors">{booking.name}</h3>
             <div className="flex flex-wrap gap-6 text-sm font-light text-muted-foreground">
-              <span className="flex items-center gap-2 border-r border-white/10 pr-6"><Globe className="w-4 h-4" /> {booking.email}</span>
               <span className="flex items-center gap-2 border-r border-white/10 pr-6 font-medium text-foreground"><Clock className="w-4 h-4 text-primary" /> {booking.phone}</span>
               {booking.sessionType === "online" ? (
                 <span className="flex items-center gap-2 text-primary/80"><Globe className="w-4 h-4" /> Онлайн сессия</span>

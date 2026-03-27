@@ -42,7 +42,6 @@ import { useCreateBooking } from "@/hooks/use-bookings";
 
 const bookingFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
-  email: z.string().email("Введите корректный email"),
   phone: z.string().min(10, "Введите корректный номер телефона"),
   serviceId: z.coerce.number().min(1, "Выберите услугу"),
   sessionType: z.enum(["online", "offline"], {
@@ -75,7 +74,6 @@ export default function Book() {
     resolver: zodResolver(bookingFormSchema),
     defaultValues: {
       name: "",
-      email: "",
       phone: "",
       serviceId: initialServiceId ? parseInt(initialServiceId) : undefined,
       sessionType: "online",
@@ -183,20 +181,6 @@ export default function Book() {
                   )}
                 />
               </div>
-
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Электронная почта</FormLabel>
-                    <FormControl>
-                      <Input placeholder="ivan@example.com" type="email" className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
 
               <div className="grid md:grid-cols-2 gap-8">
                 <FormField
