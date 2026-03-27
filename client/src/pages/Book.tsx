@@ -378,12 +378,12 @@ export default function Book() {
                 )}
               </Button>
 
-              <div className="space-y-3 pt-2">
+              <div className="space-y-1.5 -mt-2">
                 <FormField
                   control={form.control}
                   name="consent"
                   render={({ field }) => (
-                    <FormItem className="flex items-start space-x-3 space-y-0 p-3 rounded-xl border border-orange-900/40 bg-white/5">
+                    <FormItem className="flex items-start space-x-2 space-y-0">
                       <FormControl>
                         <div className="mt-0.5">
                           <input 
@@ -395,7 +395,7 @@ export default function Book() {
                         </div>
                       </FormControl>
                       <div className="space-y-0 flex-1">
-                        <FormLabel className="text-xs font-light text-foreground/80 cursor-pointer">
+                        <FormLabel className="text-xs font-light text-foreground/70 cursor-pointer">
                           Я согласен на обработку моих персональных данных
                         </FormLabel>
                         <FormMessage />
@@ -408,7 +408,7 @@ export default function Book() {
                   control={form.control}
                   name="marketingConsent"
                   render={({ field }) => (
-                    <FormItem className="flex items-start space-x-3 space-y-0 p-3 rounded-xl border border-orange-900/40 bg-white/5">
+                    <FormItem className="flex items-start space-x-2 space-y-0">
                       <FormControl>
                         <div className="mt-0.5">
                           <input 
@@ -420,7 +420,7 @@ export default function Book() {
                         </div>
                       </FormControl>
                       <div className="space-y-0 flex-1">
-                        <FormLabel className="text-xs font-light text-foreground/80 cursor-pointer">
+                        <FormLabel className="text-xs font-light text-foreground/70 cursor-pointer">
                           Я согласен на рассылку рекламных материалов (напоминания, уведомления...)
                         </FormLabel>
                         <FormMessage />
