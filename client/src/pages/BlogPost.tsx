@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, Calendar, Share2 } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
+import ReactMarkdown from "react-markdown";
 
 export default function BlogPost() {
   const { id } = useParams();
@@ -45,10 +46,29 @@ export default function BlogPost() {
           </h1>
 
           <div className="glass-panel rounded-[2.5rem] p-10 md:p-16 mb-12 border-white/5">
-            <div className="prose prose-invert prose-lg max-w-none font-light leading-relaxed text-foreground/90">
-              {post.content.split('\n').map((para, i) => (
-                <p key={i} className="mb-6 last:mb-0">{para}</p>
-              ))}
+            <div className="markdown max-w-none font-light leading-relaxed text-foreground/90 prose-invert">
+              <ReactMarkdown
+                components={{
+                  h1: ({ ...props }) => <h1 className="text-3xl font-display font-semibold mt-8 mb-4 text-foreground" {...props} />,
+                  h2: ({ ...props }) => <h2 className="text-2xl font-display font-semibold mt-8 mb-4 text-foreground" {...props} />,
+                  h3: ({ ...props }) => <h3 className="text-xl font-display font-semibold mt-6 mb-3 text-foreground" {...props} />,
+                  p: ({ ...props }) => <p className="mb-6 leading-relaxed" {...props} />,
+                  ul: ({ ...props }) => <ul className="list-disc list-inside mb-6 space-y-2 ml-4" {...props} />,
+                  ol: ({ ...props }) => <ol className="list-decimal list-inside mb-6 space-y-2 ml-4" {...props} />,
+                  li: ({ ...props }) => <li className="mb-2" {...props} />,
+                  blockquote: ({ ...props }) => <blockquote className="border-l-4 border-primary pl-6 py-2 italic text-foreground/80 mb-6 my-6" {...props} />,
+                  code: ({ inline, ...props }: any) => 
+                    inline ? (
+                      <code className="bg-white/10 px-2 py-1 rounded text-primary font-mono text-sm" {...props} />
+                    ) : (
+                      <code className="block bg-white/5 p-4 rounded-xl overflow-x-auto mb-6 font-mono text-sm" {...props} />
+                    ),
+                  a: ({ ...props }) => <a className="text-primary hover:underline transition-colors" target="_blank" rel="noopener noreferrer" {...props} />,
+                  strong: ({ ...props }) => <strong className="font-bold text-foreground" {...props} />,
+                }}
+              >
+                {post.content}
+              </ReactMarkdown>
             </div>
           </div>
 
