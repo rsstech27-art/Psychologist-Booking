@@ -51,7 +51,6 @@ const bookingFormSchema = z.object({
     required_error: "Выберите дату приема.",
   }),
   time: z.string().min(1, "Выберите время приема"),
-  message: z.string().optional(),
   consent: z.boolean().refine(val => val === true, {
     message: "Необходимо согласие на обработку персональных данных",
   }),
@@ -81,7 +80,6 @@ export default function Book() {
       serviceId: initialServiceId ? parseInt(initialServiceId) : undefined,
       sessionType: "online",
       time: "",
-      message: "",
       consent: false,
     },
   });
@@ -152,238 +150,220 @@ export default function Book() {
           </p>
         </div>
 
-        <Card className="p-8 md:p-16 rounded-[3rem] glass-panel border-white/10 animate-fade-in-up stagger-1">
+        <Card className="p-8 md:p-16 rounded-[3rem] glass-panel border-orange-900/40 animate-fade-in-up stagger-1">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               
-              <div className="grid md:grid-cols-2 gap-8">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Полное имя</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border border-white/30 focus:border-primary/50 text-lg" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <FormField
-                  control={form.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Телефон</FormLabel>
-                      <FormControl>
-                        <Input placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border border-white/30 focus:border-primary/50 text-lg" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-8">
-                <FormField
-                  control={form.control}
-                  name="serviceId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Вид консультации</FormLabel>
-                      <Select 
-                        onValueChange={(val) => {
-                          field.onChange(parseInt(val));
-                          const service = services?.find(s => s.id === parseInt(val));
-                          if (service?.type === "online") form.setValue("sessionType", "online");
-                          if (service?.type === "offline") form.setValue("sessionType", "offline");
-                        }} 
-                        defaultValue={field.value?.toString()}
-                        disabled={isLoadingServices}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="rounded-2xl h-14 bg-white/5 border border-white/30 focus:border-primary/50 text-lg">
-                            <SelectValue placeholder={isLoadingServices ? "Загрузка..." : "Выберите услугу"} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="rounded-2xl glass-panel border-white/20">
-                          {services?.map((s) => (
-                            <SelectItem key={s.id} value={s.id.toString()} className="hover:bg-primary/20 cursor-pointer">
-                              {s.name} — {s.price} ₽
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="sessionType"
-                  render={({ field }) => (
-                    <FormItem className="space-y-3">
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Формат встречи</FormLabel>
-                      <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          defaultValue={field.value}
-                          className="flex gap-4"
-                          disabled={selectedService?.type !== "both" && !!selectedService}
-                        >
-                          <FormItem className="flex items-center space-x-3 space-y-0 bg-white/5 p-3 rounded-xl border border-white/10 flex-1">
-                            <FormControl>
-                              <RadioGroupItem value="online" />
-                            </FormControl>
-                            <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
-                              <Globe className="w-4 h-4 text-primary" /> Онлайн
-                            </FormLabel>
-                          </FormItem>
-                          <FormItem className="flex items-center space-x-3 space-y-0 bg-white/5 p-3 rounded-xl border border-white/10 flex-1">
-                            <FormControl>
-                              <RadioGroupItem value="offline" />
-                            </FormControl>
-                            <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
-                              <MapPin className="w-4 h-4 text-primary" /> Офлайн
-                            </FormLabel>
-                          </FormItem>
-                        </RadioGroup>
-                      </FormControl>
-                      {field.value === "offline" && settings?.officeAddress && (
-                        <FormDescription className="text-primary/70 text-xs flex items-center gap-1">
-                          <MapPin className="w-3 h-3" /> {settings.officeAddress}
-                        </FormDescription>
-                      )}
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-8">
-                <FormField
-                  control={form.control}
-                  name="date"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-col justify-end">
-                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3">Желаемая дата</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button
-                              variant={"outline"}
-                              className={cn(
-                                "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border border-white/30 focus:border-primary/50",
-                                !field.value && "text-muted-foreground"
-                              )}
-                            >
-                              {field.value ? (
-                                format(field.value, "PPP", { locale: ru })
-                              ) : (
-                                <span>Выберите день</span>
-                              )}
-                              <CalendarIcon className="ml-auto h-5 w-5 opacity-50" />
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 rounded-3xl glass-panel border-white/20" align="start">
-                          <Calendar
-                            mode="single"
-                            selected={field.value}
-                            onSelect={(date) => {
-                              field.onChange(date);
-                              form.setValue("time", "");
-                            }}
-                            disabled={(date) =>
-                              date < new Date() || date < new Date("1900-01-01")
-                            }
-                            initialFocus
-                            locale={ru}
-                            className="rounded-3xl p-4"
-                          />
-                        </PopoverContent>
-                      </Popover>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                {selectedDate && (
-                  <FormField
-                    control={form.control}
-                    name="time"
-                    render={({ field }) => (
-                      <FormItem className="animate-fade-in-up">
-                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3 block">Доступное время</FormLabel>
-                        {isLoadingSlots ? (
-                          <div className="flex items-center gap-2 text-muted-foreground h-14">
-                            <Loader2 className="h-4 w-4 animate-spin" /> Загрузка...
-                          </div>
-                        ) : availableSlots && availableSlots.length > 0 ? (
-                          <div className="grid grid-cols-3 gap-2">
-                            {availableSlots.slice(0, 6).map((slot) => (
-                              <Button
-                                key={slot}
-                                type="button"
-                                variant={field.value === slot ? "default" : "outline"}
-                                className={cn(
-                                  "rounded-xl h-12 font-medium transition-all text-sm",
-                                  field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-white/10 hover:border-primary/50"
-                                )}
-                                onClick={() => field.onChange(slot)}
-                              >
-                                {slot}
-                              </Button>
-                            ))}
-                            {availableSlots.length > 6 && (
-                              <Select onValueChange={field.onChange} value={availableSlots.includes(field.value) && availableSlots.indexOf(field.value) >= 6 ? field.value : ""}>
-                                <SelectTrigger className="rounded-xl h-12 bg-white/5 border-white/10">
-                                  <SelectValue placeholder="Еще..." />
-                                </SelectTrigger>
-                                <SelectContent className="glass-panel border-white/20">
-                                  {availableSlots.slice(6).map((slot) => (
-                                    <SelectItem key={slot} value={slot}>{slot}</SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                            )}
-                          </div>
-                        ) : (
-                          <p className="text-destructive text-sm font-light h-14 flex items-center">Нет свободных слотов.</p>
-                        )}
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                )}
-              </div>
-
               <FormField
                 control={form.control}
-                name="message"
+                name="date"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Краткое описание запроса</FormLabel>
-                    <FormControl>
-                      <Textarea 
-                        placeholder="Опишите вкратце, что вас беспокоит..." 
-                        className="rounded-2xl min-h-[150px] resize-none bg-white/5 border border-white/30 focus:border-primary/50 text-lg font-light" 
-                        {...field} 
-                      />
-                    </FormControl>
+                  <FormItem className="flex flex-col">
+                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3">Желаемая дата</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant={"outline"}
+                            className={cn(
+                              "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border-2 border-orange-900/40 focus:border-primary/50",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value ? (
+                              format(field.value, "PPP", { locale: ru })
+                            ) : (
+                              <span>Выберите день</span>
+                            )}
+                            <CalendarIcon className="ml-auto h-5 w-5 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0 rounded-3xl glass-panel border-orange-900/40" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={field.value}
+                          onSelect={(date) => {
+                            field.onChange(date);
+                            form.setValue("time", "");
+                          }}
+                          disabled={(date) =>
+                            date < new Date() || date < new Date("1900-01-01")
+                          }
+                          initialFocus
+                          locale={ru}
+                          className="rounded-3xl p-4"
+                        />
+                      </PopoverContent>
+                    </Popover>
                     <FormMessage />
                   </FormItem>
                 )}
               />
 
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-8">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Полное имя</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Телефон</FormLabel>
+                        <FormControl>
+                          <Input placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="space-y-8">
+                  <FormField
+                    control={form.control}
+                    name="serviceId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Вид консультации</FormLabel>
+                        <Select 
+                          onValueChange={(val) => {
+                            field.onChange(parseInt(val));
+                            const service = services?.find(s => s.id === parseInt(val));
+                            if (service?.type === "online") form.setValue("sessionType", "online");
+                            if (service?.type === "offline") form.setValue("sessionType", "offline");
+                          }} 
+                          defaultValue={field.value?.toString()}
+                          disabled={isLoadingServices}
+                        >
+                          <FormControl>
+                            <SelectTrigger className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg">
+                              <SelectValue placeholder={isLoadingServices ? "Загрузка..." : "Выберите услугу"} />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="rounded-2xl glass-panel border-orange-900/40">
+                            {services?.map((s) => (
+                              <SelectItem key={s.id} value={s.id.toString()} className="hover:bg-primary/20 cursor-pointer">
+                                {s.name} — {s.price} ₽
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="sessionType"
+                    render={({ field }) => (
+                      <FormItem className="space-y-3">
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Формат встречи</FormLabel>
+                        <FormControl>
+                          <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex gap-4"
+                            disabled={selectedService?.type !== "both" && !!selectedService}
+                          >
+                            <FormItem className="flex items-center space-x-3 space-y-0 bg-white/5 p-3 rounded-xl border-2 border-orange-900/40 flex-1">
+                              <FormControl>
+                                <RadioGroupItem value="online" />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
+                                <Globe className="w-4 h-4 text-primary" /> Онлайн
+                              </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0 bg-white/5 p-3 rounded-xl border-2 border-orange-900/40 flex-1">
+                              <FormControl>
+                                <RadioGroupItem value="offline" />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
+                                <MapPin className="w-4 h-4 text-primary" /> Офлайн
+                              </FormLabel>
+                            </FormItem>
+                          </RadioGroup>
+                        </FormControl>
+                        {field.value === "offline" && settings?.officeAddress && (
+                          <FormDescription className="text-primary/70 text-xs flex items-center gap-1">
+                            <MapPin className="w-3 h-3" /> {settings.officeAddress}
+                          </FormDescription>
+                        )}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+
+              {selectedDate && (
+                <FormField
+                  control={form.control}
+                  name="time"
+                  render={({ field }) => (
+                    <FormItem className="animate-fade-in-up">
+                      <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70 mb-3 block">Доступное время</FormLabel>
+                      {isLoadingSlots ? (
+                        <div className="flex items-center gap-2 text-muted-foreground h-14">
+                          <Loader2 className="h-4 w-4 animate-spin" /> Загрузка...
+                        </div>
+                      ) : availableSlots && availableSlots.length > 0 ? (
+                        <div className="grid grid-cols-3 gap-2">
+                          {availableSlots.slice(0, 6).map((slot) => (
+                            <Button
+                              key={slot}
+                              type="button"
+                              variant={field.value === slot ? "default" : "outline"}
+                              className={cn(
+                                "rounded-xl h-12 font-medium transition-all text-sm",
+                                field.value === slot ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-white/5 border-orange-900/40 hover:border-primary/50"
+                              )}
+                              onClick={() => field.onChange(slot)}
+                            >
+                              {slot}
+                            </Button>
+                          ))}
+                          {availableSlots.length > 6 && (
+                            <Select onValueChange={field.onChange} value={availableSlots.includes(field.value) && availableSlots.indexOf(field.value) >= 6 ? field.value : ""}>
+                              <SelectTrigger className="rounded-xl h-12 bg-white/5 border-orange-900/40">
+                                <SelectValue placeholder="Еще..." />
+                              </SelectTrigger>
+                              <SelectContent className="glass-panel border-orange-900/40">
+                                {availableSlots.slice(6).map((slot) => (
+                                  <SelectItem key={slot} value={slot}>{slot}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-destructive text-sm font-light h-14 flex items-center">Нет свободных слотов.</p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
               <FormField
                 control={form.control}
                 name="consent"
                 render={({ field }) => (
-                  <FormItem className="flex items-start space-x-3 space-y-0 p-4 rounded-2xl border border-white/30 bg-white/5">
+                  <FormItem className="flex items-start space-x-3 space-y-0 p-4 rounded-2xl border-2 border-orange-900/40 bg-white/5">
                     <FormControl>
                       <div className="mt-1">
                         <input 
