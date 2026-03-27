@@ -88,14 +88,23 @@ export function ScheduleManager() {
   if (isLoading) return <Loader2 className="animate-spin w-8 h-8 text-primary" />;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-10">
+    <form id="schedule-form" onSubmit={handleSubmit} className="space-y-10">
       {/* Рабочее время */}
       <Card className="glass-panel rounded-[2rem] border-white/10 overflow-hidden">
-        <CardHeader className="bg-white/5 p-8 border-b border-white/5">
+        <CardHeader className="bg-white/5 p-8 border-b border-white/5 flex flex-row items-center justify-between">
           <CardTitle className="text-2xl font-display flex items-center gap-3">
             <Clock className="w-6 h-6" />
             Рабочее время
           </CardTitle>
+          <Button 
+            type="submit" 
+            size="lg"
+            form="schedule-form"
+            className="rounded-2xl bg-primary shadow-lg shadow-primary/20 h-12 text-sm font-semibold flex-shrink-0"
+            disabled={updateSettings.isPending}
+          >
+            <Save className="mr-2 w-4 h-4" /> {updateSettings.isPending ? "Сохраняю..." : "Сохранить"}
+          </Button>
         </CardHeader>
         <CardContent className="p-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -257,15 +266,6 @@ export function ScheduleManager() {
           <p className="text-xs text-muted-foreground mt-3">Адрес для офлайн консультаций</p>
         </CardContent>
       </Card>
-
-      <Button 
-        type="submit" 
-        size="lg" 
-        className="rounded-2xl bg-primary shadow-lg shadow-primary/20 w-full md:w-auto h-16 text-lg font-semibold"
-        disabled={updateSettings.isPending}
-      >
-        <Save className="mr-3 w-5 h-5" /> {updateSettings.isPending ? "Сохраняю..." : "Сохранить расписание"}
-      </Button>
 
       {updateSettings.isError && (
         <div className="flex items-start gap-3 p-6 rounded-2xl bg-red-500/10 border border-red-500/30">
