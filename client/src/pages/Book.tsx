@@ -52,6 +52,9 @@ const bookingFormSchema = z.object({
   }),
   time: z.string().min(1, "Выберите время приема"),
   message: z.string().optional(),
+  consent: z.boolean().refine(val => val === true, {
+    message: "Необходимо согласие на обработку персональных данных",
+  }),
 });
 
 type BookingFormValues = z.infer<typeof bookingFormSchema>;
@@ -79,6 +82,7 @@ export default function Book() {
       sessionType: "online",
       time: "",
       message: "",
+      consent: false,
     },
   });
 
@@ -160,7 +164,7 @@ export default function Book() {
                     <FormItem>
                       <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Полное имя</FormLabel>
                       <FormControl>
-                        <Input placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg" {...field} />
+                        <Input placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border border-white/30 focus:border-primary/50 text-lg" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -174,7 +178,7 @@ export default function Book() {
                     <FormItem>
                       <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Телефон</FormLabel>
                       <FormControl>
-                        <Input placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg" {...field} />
+                        <Input placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border border-white/30 focus:border-primary/50 text-lg" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -200,7 +204,7 @@ export default function Book() {
                         disabled={isLoadingServices}
                       >
                         <FormControl>
-                          <SelectTrigger className="rounded-2xl h-14 bg-white/5 border-white/10 focus:border-primary/50 text-lg">
+                          <SelectTrigger className="rounded-2xl h-14 bg-white/5 border border-white/30 focus:border-primary/50 text-lg">
                             <SelectValue placeholder={isLoadingServices ? "Загрузка..." : "Выберите услугу"} />
                           </SelectTrigger>
                         </FormControl>
@@ -272,7 +276,7 @@ export default function Book() {
                             <Button
                               variant={"outline"}
                               className={cn(
-                                "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border-white/10 focus:border-primary/50",
+                                "w-full rounded-2xl h-14 pl-4 text-left font-light text-lg bg-white/5 border border-white/30 focus:border-primary/50",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
@@ -366,11 +370,36 @@ export default function Book() {
                     <FormControl>
                       <Textarea 
                         placeholder="Опишите вкратце, что вас беспокоит..." 
-                        className="rounded-2xl min-h-[150px] resize-none bg-white/5 border-white/10 focus:border-primary/50 text-lg font-light" 
+                        className="rounded-2xl min-h-[150px] resize-none bg-white/5 border border-white/30 focus:border-primary/50 text-lg font-light" 
                         {...field} 
                       />
                     </FormControl>
                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="consent"
+                render={({ field }) => (
+                  <FormItem className="flex items-start space-x-3 space-y-0 p-4 rounded-2xl border border-white/30 bg-white/5">
+                    <FormControl>
+                      <div className="mt-1">
+                        <input 
+                          type="checkbox" 
+                          checked={field.value}
+                          onChange={field.onChange}
+                          className="w-5 h-5 accent-primary cursor-pointer rounded"
+                        />
+                      </div>
+                    </FormControl>
+                    <div className="space-y-1 flex-1">
+                      <FormLabel className="text-sm font-light text-foreground/90 cursor-pointer">
+                        Я согласен на обработку моих персональных данных
+                      </FormLabel>
+                      <FormMessage />
+                    </div>
                   </FormItem>
                 )}
               />
