@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Loader2, Save, Clock, AlertCircle, Plus, Trash2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { WorkingHours, Break } from "@shared/schema";
 
 const DAYS = [
@@ -24,6 +25,7 @@ export function ScheduleManager() {
   const [sessionDuration, setSessionDuration] = useState(50);
   const [breakDuration, setBreakDuration] = useState(10);
   const [officeAddress, setOfficeAddress] = useState("");
+  const [selectedDay, setSelectedDay] = useState<string>("monday");
 
   useEffect(() => {
     if (settings) {
@@ -96,86 +98,110 @@ export function ScheduleManager() {
           </CardTitle>
         </CardHeader>
         <CardContent className="p-8">
-          <div className="space-y-6">
-            {DAYS.map(day => (
-              <div key={day.key} className="flex flex-col p-6 rounded-2xl bg-white/5 border border-white/5 space-y-4">
-                <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-                  <label className="flex items-center gap-3 md:w-32 flex-shrink-0 cursor-pointer">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Левая колонка: дни недели */}
+            <div className="space-y-2">
+              {DAYS.map(day => (
+                <button
+                  key={day.key}
+                  type="button"
+                  onClick={() => setSelectedDay(day.key)}
+                  className={cn(
+                    "w-full p-4 rounded-xl text-left font-medium transition-all border border-white/20",
+                    selectedDay === day.key
+                      ? "bg-primary/20 border-primary/50 text-primary"
+                      : "bg-white/5 text-foreground hover:bg-white/10",
+                    !workingHours?.[day.key]?.active && "opacity-50"
+                  )}
+                >
+                  {day.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Правая колонка: настройка выбранного дня */}
+            <div className="md:col-span-2">
+              {workingHours && selectedDay && (
+                <div className="space-y-6 p-6 rounded-2xl bg-white/5 border border-white/10">
+                  <div className="flex items-center gap-3 mb-6">
                     <input 
                       type="checkbox" 
-                      checked={workingHours?.[day.key]?.active ?? false}
-                      onChange={e => handleDayChange(day.key, "active", e.target.checked)}
-                      className="w-5 h-5 accent-primary"
+                      id="dayActive"
+                      checked={workingHours?.[selectedDay]?.active ?? false}
+                      onChange={e => handleDayChange(selectedDay, "active", e.target.checked)}
+                      className="w-5 h-5 accent-primary cursor-pointer"
                     />
-                    <span className="font-semibold text-foreground">{day.label}</span>
-                  </label>
-                  
-                  {workingHours?.[day.key]?.active && (
-                    <div className="flex items-center gap-4 flex-grow">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm text-muted-foreground">От:</span>
-                        <Input 
-                          type="time" 
-                          value={workingHours[day.key]?.start}
-                          onChange={e => handleDayChange(day.key, "start", e.target.value)}
-                          className="rounded-xl h-10 w-28 bg-white/10 border-white/20"
-                        />
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm text-muted-foreground">До:</span>
-                        <Input 
-                          type="time" 
-                          value={workingHours[day.key]?.end}
-                          onChange={e => handleDayChange(day.key, "end", e.target.value)}
-                          className="rounded-xl h-10 w-28 bg-white/10 border-white/20"
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
+                    <label htmlFor="dayActive" className="font-semibold text-foreground cursor-pointer">
+                      Рабочий день
+                    </label>
+                  </div>
 
-                {workingHours?.[day.key]?.active && (
-                  <div className="space-y-3 pl-10">
-                    <div className="text-sm font-semibold text-foreground/70">Перерывы:</div>
-                    {workingHours[day.key]?.breaks?.map((brk, idx) => (
-                      <div key={idx} className="flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/10">
-                        <Input 
-                          type="time" 
-                          value={brk.start}
-                          onChange={e => handleBreakChange(day.key, idx, "start", e.target.value)}
-                          className="rounded-lg h-9 w-24 bg-white/10 border-white/20 text-sm"
-                        />
-                        <span className="text-xs text-muted-foreground">—</span>
-                        <Input 
-                          type="time" 
-                          value={brk.end}
-                          onChange={e => handleBreakChange(day.key, idx, "end", e.target.value)}
-                          className="rounded-lg h-9 w-24 bg-white/10 border-white/20 text-sm"
-                        />
+                  {workingHours?.[selectedDay]?.active && (
+                    <>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <label className="text-sm text-muted-foreground">От</label>
+                          <Input 
+                            type="time" 
+                            value={workingHours[selectedDay]?.start}
+                            onChange={e => handleDayChange(selectedDay, "start", e.target.value)}
+                            className="rounded-xl h-10 bg-white/10 border-white/20"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm text-muted-foreground">До</label>
+                          <Input 
+                            type="time" 
+                            value={workingHours[selectedDay]?.end}
+                            onChange={e => handleDayChange(selectedDay, "end", e.target.value)}
+                            className="rounded-xl h-10 bg-white/10 border-white/20"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 pt-4 border-t border-white/10">
+                        <h4 className="text-sm font-semibold text-foreground">Перерывы</h4>
+                        {workingHours[selectedDay]?.breaks?.map((brk, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            <Input 
+                              type="time" 
+                              value={brk.start}
+                              onChange={e => handleBreakChange(selectedDay, idx, "start", e.target.value)}
+                              className="rounded-lg h-9 w-20 bg-white/10 border-white/20 text-xs"
+                            />
+                            <span className="text-xs text-muted-foreground">—</span>
+                            <Input 
+                              type="time" 
+                              value={brk.end}
+                              onChange={e => handleBreakChange(selectedDay, idx, "end", e.target.value)}
+                              className="rounded-lg h-9 w-20 bg-white/10 border-white/20 text-xs"
+                            />
+                            <Button 
+                              type="button"
+                              size="icon"
+                              variant="outline"
+                              className="rounded-lg h-9 w-9 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white ml-auto flex-shrink-0"
+                              onClick={() => handleRemoveBreak(selectedDay, idx)}
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        ))}
                         <Button 
                           type="button"
-                          size="icon"
                           variant="outline"
-                          className="rounded-lg h-9 w-9 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white ml-auto"
-                          onClick={() => handleRemoveBreak(day.key, idx)}
+                          size="sm"
+                          className="rounded-lg border-white/20 h-8 text-xs w-full"
+                          onClick={() => handleAddBreak(selectedDay)}
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Plus className="w-3 h-3 mr-1" /> Добавить перерыв
                         </Button>
                       </div>
-                    ))}
-                    <Button 
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="rounded-xl border-white/20 h-9 text-xs w-full"
-                      onClick={() => handleAddBreak(day.key)}
-                    >
-                      <Plus className="w-3 h-3 mr-2" /> Добавить перерыв
-                    </Button>
-                  </div>
-                )}
-              </div>
-            ))}
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </CardContent>
       </Card>
