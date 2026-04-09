@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowRight, Calendar, Clock, ChevronLeft } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 
@@ -13,6 +13,11 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+        <Link href="/">
+          <Button variant="ghost" className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
+            <ChevronLeft className="mr-1 w-4 h-4" /> На главную
+          </Button>
+        </Link>
         <div className="text-center mb-20 animate-fade-in-up">
           <h1 className="text-5xl md:text-6xl font-display font-semibold mb-6">Блог психолога</h1>
           <p className="text-xl text-muted-foreground font-light text-balance leading-relaxed">

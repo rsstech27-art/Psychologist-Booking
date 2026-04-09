@@ -2,7 +2,7 @@ import { useServices } from "@/hooks/use-services";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, Wallet, ArrowRight, Loader2 } from "lucide-react";
+import { Clock, Wallet, ArrowRight, Loader2, ChevronLeft } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Services() {
@@ -11,7 +11,11 @@ export default function Services() {
   return (
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
+        <Link href="/">
+          <Button variant="ghost" className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
+            <ChevronLeft className="mr-1 w-4 h-4" /> На главную
+          </Button>
+        </Link>
         <div className="max-w-3xl mx-auto text-center mb-20 animate-fade-in-up">
           <h1 className="text-5xl md:text-6xl font-display font-semibold mb-8 text-foreground">Услуги и стоимость</h1>
           <p className="text-xl text-muted-foreground font-light text-balance leading-relaxed">

@@ -302,8 +302,8 @@ export default function Home() {
               <p className="text-foreground/80 text-xl mb-12 text-balance font-light">
                 Первый шаг к изменениям — самый важный. Я поддержу вас на этом пути.
               </p>
-              <Link href="/book">
-                <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:scale-105 px-12 h-16 text-lg font-semibold shadow-2xl transition-all duration-500">
+              <Link href="/book" className="block w-full sm:w-auto">
+                <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:scale-105 px-12 h-16 text-lg font-semibold shadow-2xl transition-all duration-500 w-full sm:w-auto">
                   Записаться на сессию <ArrowRight className="ml-3 w-6 h-6" />
                 </Button>
               </Link>
