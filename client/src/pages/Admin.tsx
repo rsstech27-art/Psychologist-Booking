@@ -1,28 +1,104 @@
 import { useBookings, useUpdateBookingStatus } from "@/hooks/use-bookings";
 import { useServices } from "@/hooks/use-services";
-import { useQuery } from "@tanstack/react-query";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
-import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, Settings, Home } from "lucide-react";
+import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BlogManager } from "@/components/BlogManager";
 import { ScheduleManager } from "@/components/ScheduleManager";
+import { useAdminAuth } from "@/hooks/use-admin-auth";
 
 type ViewType = "day" | "week" | "month";
 
+function AdminLoginScreen({
+  onLogin,
+  isLoading,
+  error,
+}: {
+  onLogin: (token: string) => void;
+  isLoading: boolean;
+  error: string | null;
+}) {
+  const [token, setToken] = useState("");
+  const [showToken, setShowToken] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onLogin(token.trim());
+  };
+
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <Card className="glass-panel border-white/10 rounded-[2.5rem] p-10 w-full max-w-md shadow-2xl">
+        <div className="flex flex-col items-center gap-6 mb-10">
+          <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
+            <KeyRound className="w-7 h-7 text-primary" />
+          </div>
+          <div className="text-center">
+            <h1 className="text-2xl font-display font-semibold tracking-tight mb-2">Личный кабинет</h1>
+            <p className="text-muted-foreground text-sm font-light">Введите токен для доступа к панели управления</p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div className="relative">
+            <input
+              type={showToken ? "text" : "password"}
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              placeholder="Токен доступа"
+              data-testid="input-admin-token"
+              className="w-full h-14 px-5 pr-14 rounded-2xl bg-white/5 border border-white/10 text-sm font-mono focus:outline-none focus:border-primary/50 focus:bg-white/8 transition-all placeholder:text-muted-foreground/50"
+              autoFocus
+            />
+            <button
+              type="button"
+              onClick={() => setShowToken((v) => !v)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label={showToken ? "Скрыть" : "Показать"}
+            >
+              {showToken ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
+
+          {error && (
+            <p className="text-red-400 text-sm text-center bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3" data-testid="text-login-error">
+              {error}
+            </p>
+          )}
+
+          <Button
+            type="submit"
+            disabled={!token.trim() || isLoading}
+            data-testid="button-admin-login"
+            className="h-14 rounded-2xl bg-primary text-primary-foreground font-semibold text-sm tracking-wide mt-2"
+          >
+            {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Войти"}
+          </Button>
+        </form>
+      </Card>
+    </div>
+  );
+}
+
 export default function Admin() {
+  const { isAuthenticated, isLoading: authLoading, error: authError, login, logout } = useAdminAuth();
   const [viewDate, setViewDate] = useState(new Date());
   const [viewType, setViewType] = useState<ViewType>("week");
   const [activeTab, setActiveTab] = useState("bookings");
-  
+
   const { data: bookings, isLoading: isLoadingBookings } = useBookings();
   const { data: services } = useServices();
   const { mutate: updateBookingStatus } = useUpdateBookingStatus();
+
+  if (!isAuthenticated) {
+    return <AdminLoginScreen onLogin={login} isLoading={authLoading} error={authError} />;
+  }
 
   const handleStatusChange = (id: number, status: "confirmed" | "rejected") => {
     updateBookingStatus({ id, status });
@@ -259,9 +335,19 @@ export default function Admin() {
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
-            <ChevronLeft className="mr-1 w-4 h-4" /> Назад
-          </Button>
+          <div className="flex items-center justify-between mb-6">
+            <Button variant="ghost" onClick={() => window.history.back()} className="-ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
+              <ChevronLeft className="mr-1 w-4 h-4" /> Назад
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={logout}
+              data-testid="button-admin-logout"
+              className="rounded-xl hover:bg-red-500/10 text-foreground/50 hover:text-red-400 transition-all"
+            >
+              <LogOut className="w-4 h-4 mr-2" /> Выйти
+            </Button>
+          </div>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <div className="mb-16 animate-fade-in-up flex flex-col md:flex-row justify-between items-end gap-6">
               <div>

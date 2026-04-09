@@ -7,11 +7,15 @@ import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
 import { sanitizeText, sanitizeRichText, sanitizeObject } from "./sanitize";
+import { requireAdmin, handleAdminLogin } from "./adminAuth";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+
+  // ─── Admin auth ───────────────────────────────────────────────────────────
+  app.post("/api/admin/login", handleAdminLogin);
 
   // ─── Services ────────────────────────────────────────────────────────────
 
@@ -20,7 +24,7 @@ export async function registerRoutes(
     res.json(servicesList);
   });
 
-  app.post("/api/services", async (req, res) => {
+  app.post("/api/services", requireAdmin, async (req, res) => {
     try {
       const { insertServiceSchema } = await import("@shared/schema");
       const raw = insertServiceSchema.parse(req.body);
@@ -35,7 +39,7 @@ export async function registerRoutes(
     }
   });
 
-  app.patch("/api/services/:id", async (req, res) => {
+  app.patch("/api/services/:id", requireAdmin, async (req, res) => {
     try {
       const { insertServiceSchema } = await import("@shared/schema");
       const raw = insertServiceSchema.partial().parse(req.body);
@@ -50,7 +54,7 @@ export async function registerRoutes(
     }
   });
 
-  app.delete("/api/services/:id", async (req, res) => {
+  app.delete("/api/services/:id", requireAdmin, async (req, res) => {
     await storage.deleteService(Number(req.params.id));
     res.status(204).end();
   });
@@ -62,7 +66,7 @@ export async function registerRoutes(
     res.json(settings);
   });
 
-  app.patch(api.settings.get.path, async (req, res) => {
+  app.patch(api.settings.get.path, requireAdmin, async (req, res) => {
     try {
       const body = req.body as Record<string, unknown>;
       // Sanitize only the plain-text fields; workingHours is a structured object
@@ -143,7 +147,7 @@ export async function registerRoutes(
     res.json(slots);
   });
 
-  app.get(api.bookings.list.path, async (req, res) => {
+  app.get(api.bookings.list.path, requireAdmin, async (req, res) => {
     const bookingsList = await storage.getBookings();
     res.json(bookingsList);
   });
@@ -201,7 +205,7 @@ export async function registerRoutes(
     }
   });
 
-  app.patch(api.bookings.update.path, async (req, res) => {
+  app.patch(api.bookings.update.path, requireAdmin, async (req, res) => {
     try {
       const input = api.bookings.update.input.parse(req.body);
       const booking = await storage.updateBooking(
@@ -223,8 +227,15 @@ export async function registerRoutes(
   // ─── Blog Posts ───────────────────────────────────────────────────────────
 
   app.get(api.posts.list.path, async (req, res) => {
-    const includeUnpublished = req.query.includeUnpublished === "true";
-    const allPosts = await storage.getPosts(includeUnpublished);
+    const wantsUnpublished = req.query.includeUnpublished === "true";
+    if (wantsUnpublished) {
+      const authHeader = req.headers["authorization"] ?? "";
+      const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+      if (!token || token !== process.env.ADMIN_TOKEN) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+    }
+    const allPosts = await storage.getPosts(wantsUnpublished);
     res.json(allPosts);
   });
 
@@ -234,7 +245,7 @@ export async function registerRoutes(
     res.json(post);
   });
 
-  app.post(api.posts.create.path, async (req, res) => {
+  app.post(api.posts.create.path, requireAdmin, async (req, res) => {
     try {
       const raw = api.posts.create.input.parse(req.body);
       const input = {
@@ -257,7 +268,7 @@ export async function registerRoutes(
     }
   });
 
-  app.patch(api.posts.update.path, async (req, res) => {
+  app.patch(api.posts.update.path, requireAdmin, async (req, res) => {
     try {
       const raw = api.posts.update.input.parse(req.body);
       const input = {
@@ -280,7 +291,7 @@ export async function registerRoutes(
     }
   });
 
-  app.delete(api.posts.delete.path, async (req, res) => {
+  app.delete(api.posts.delete.path, requireAdmin, async (req, res) => {
     await storage.deletePost(Number(req.params.id));
     res.status(204).end();
   });
