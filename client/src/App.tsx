@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 // Pages
 import Home from "./pages/Home";
@@ -42,6 +43,7 @@ function App() {
           </main>
           <Footer />
         </div>
+        <ScrollToTop />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
