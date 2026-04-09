@@ -84,7 +84,7 @@ export default function Home() {
         </div>
       </section>
       {/* Directions Section */}
-      <section className="pt-2 pb-8 md:pt-4 md:pb-16 relative">
+      <section className="pt-2 pb-4 md:pt-4 md:pb-8 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* Biography and Principles Section */}
-      <section className="py-10 md:py-20 relative">
+      <section className="pt-4 pb-10 md:pt-8 md:pb-20 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="flex flex-col gap-16 items-start">
             {/* Biography Block */}
