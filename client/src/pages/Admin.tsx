@@ -45,35 +45,44 @@ export default function Admin() {
     }
 
     return (
-      <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-6 animate-fade-in-up">
-        <div className="flex items-center gap-4">
-          <Button variant="outline" size="icon" className="rounded-xl" onClick={() => {
+      <div className="flex flex-col gap-4 mb-10 animate-fade-in-up">
+        {/* Row 1: arrows + date + today */}
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="outline" size="icon" className="rounded-xl flex-shrink-0" onClick={() => {
             if (viewType === "day") setViewDate(subDays(viewDate, 1));
             else if (viewType === "week") setViewDate(subWeeks(viewDate, 1));
             else setViewDate(subMonths(viewDate, 1));
           }}>
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <h2 className="text-2xl font-display font-medium min-w-[200px] text-center capitalize">
+
+          <h2 className="text-lg md:text-2xl font-display font-medium text-center capitalize flex-1 px-2 truncate">
             {dateText}
           </h2>
-          <Button variant="outline" size="icon" className="rounded-xl" onClick={() => {
-            if (viewType === "day") setViewDate(addDays(viewDate, 1));
-            else if (viewType === "week") setViewDate(addWeeks(viewDate, 1));
-            else setViewDate(addMonths(viewDate, 1));
-          }}>
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-          <Button variant="ghost" onClick={() => setViewDate(new Date())} className="text-primary font-medium tracking-wide">Сегодня</Button>
+
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <Button variant="ghost" size="sm" onClick={() => setViewDate(new Date())} className="text-primary font-medium tracking-wide hidden sm:inline-flex">Сегодня</Button>
+            <Button variant="outline" size="icon" className="rounded-xl" onClick={() => {
+              if (viewType === "day") setViewDate(addDays(viewDate, 1));
+              else if (viewType === "week") setViewDate(addWeeks(viewDate, 1));
+              else setViewDate(addMonths(viewDate, 1));
+            }}>
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
-        <Tabs value={viewType} onValueChange={(v) => setViewType(v as ViewType)} className="w-full md:w-auto">
-          <TabsList className="grid w-full grid-cols-3 rounded-2xl p-1 glass-panel border-white/5">
-            <TabsTrigger value="day" className="rounded-xl">День</TabsTrigger>
-            <TabsTrigger value="week" className="rounded-xl">Неделя</TabsTrigger>
-            <TabsTrigger value="month" className="rounded-xl">Месяц</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        {/* Row 2: view type tabs + today on mobile */}
+        <div className="flex items-center gap-3">
+          <Tabs value={viewType} onValueChange={(v) => setViewType(v as ViewType)} className="flex-1">
+            <TabsList className="grid w-full grid-cols-3 rounded-2xl p-1 glass-panel border-white/5">
+              <TabsTrigger value="day" className="rounded-xl">День</TabsTrigger>
+              <TabsTrigger value="week" className="rounded-xl">Неделя</TabsTrigger>
+              <TabsTrigger value="month" className="rounded-xl">Месяц</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          <Button variant="ghost" size="sm" onClick={() => setViewDate(new Date())} className="text-primary font-medium tracking-wide sm:hidden flex-shrink-0">Сегодня</Button>
+        </div>
       </div>
     );
   };
