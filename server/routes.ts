@@ -6,16 +6,17 @@ import { z } from "zod";
 import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
-import { sanitizeText, sanitizeRichText, sanitizeObject } from "./sanitize";
+import { sanitizeText, sanitizeRichText, sanitizeObject, sanitizeUrl } from "./sanitize";
 import { requireAdmin, handleAdminLogin } from "./adminAuth";
+import { loginLimiter, publicLimiter } from "./rateLimiter";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
 
-  // ─── Admin auth ───────────────────────────────────────────────────────────
-  app.post("/api/admin/login", handleAdminLogin);
+  // ─── Admin auth (rate-limited — OWASP A07) ───────────────────────────────
+  app.post("/api/admin/login", loginLimiter, handleAdminLogin);
 
   // ─── Services ────────────────────────────────────────────────────────────
 
@@ -91,7 +92,7 @@ export async function registerRoutes(
 
   // ─── Bookings ─────────────────────────────────────────────────────────────
 
-  app.get(api.bookings.available.path, async (req, res) => {
+  app.get(api.bookings.available.path, publicLimiter, async (req, res) => {
     const dateStr = sanitizeText(req.query.date);
     if (!dateStr) return res.status(400).json({ message: "Date is required" });
 
@@ -152,7 +153,7 @@ export async function registerRoutes(
     res.json(bookingsList);
   });
 
-  app.post(api.bookings.create.path, async (req, res) => {
+  app.post(api.bookings.create.path, publicLimiter, async (req, res) => {
     try {
       const bodySchema = api.bookings.create.input.extend({
         serviceId: z.coerce.number(),
@@ -242,6 +243,16 @@ export async function registerRoutes(
   app.get(api.posts.get.path, async (req, res) => {
     const post = await storage.getPost(Number(req.params.id));
     if (!post) return res.status(404).json({ message: "Пост не найден" });
+
+    // Unpublished posts visible only to admin (OWASP A01)
+    if (!post.published) {
+      const authHeader = req.headers["authorization"] ?? "";
+      const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+      if (!token || token !== process.env.ADMIN_TOKEN) {
+        return res.status(404).json({ message: "Пост не найден" });
+      }
+    }
+
     res.json(post);
   });
 
@@ -253,7 +264,7 @@ export async function registerRoutes(
         title:    sanitizeText(raw.title),
         excerpt:  sanitizeText(raw.excerpt),
         content:  sanitizeRichText(raw.content),
-        imageUrl: raw.imageUrl ? sanitizeText(raw.imageUrl) : raw.imageUrl,
+        imageUrl: raw.imageUrl ? sanitizeUrl(raw.imageUrl) : null,
       };
       const post = await storage.createPost(input);
       res.status(201).json(post);
@@ -276,7 +287,7 @@ export async function registerRoutes(
         ...(raw.title    !== undefined && { title:    sanitizeText(raw.title) }),
         ...(raw.excerpt  !== undefined && { excerpt:  sanitizeText(raw.excerpt) }),
         ...(raw.content  !== undefined && { content:  sanitizeRichText(raw.content) }),
-        ...(raw.imageUrl !== undefined && { imageUrl: raw.imageUrl ? sanitizeText(raw.imageUrl) : raw.imageUrl }),
+        ...(raw.imageUrl !== undefined && { imageUrl: raw.imageUrl ? sanitizeUrl(raw.imageUrl) : null }),
       };
       const post = await storage.updatePost(Number(req.params.id), input);
       res.json(post);

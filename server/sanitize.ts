@@ -11,6 +11,24 @@ export function sanitizeText(value: unknown): string {
 }
 
 /**
+ * Validates that a URL uses only http or https scheme (OWASP A03).
+ * Rejects javascript:, data:, vbscript: and other dangerous schemes.
+ */
+export function sanitizeUrl(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return trimmed;
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+/**
  * Sanitizes rich-text/HTML content: keeps safe formatting tags, removes scripts
  * and all event attributes.
  * Use for: blog post content.
@@ -28,7 +46,10 @@ export function sanitizeRichText(value: unknown): string {
       a: ["href", "title", "target", "rel"],
       img: ["src", "alt", "width", "height"],
     },
-    allowedSchemes: ["http", "https", "mailto"],
+    allowedSchemes: ["http", "https"],
+    allowedSchemesByTag: {
+      a: ["http", "https", "mailto"],
+    },
   }).trim();
 }
 
