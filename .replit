@@ -38,3 +38,8 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+MARINA_DB_URL = "postgresql://gen_user:Az17m32Dk2836stP@94.228.118.56:5432/default_db"

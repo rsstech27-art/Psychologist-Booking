@@ -1,9 +1,11 @@
-import { pgTable, text, serial, integer, timestamp, jsonb, boolean } from "drizzle-orm/pg-core";
+import { pgSchema, text, serial, integer, timestamp, jsonb, boolean } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const services = pgTable("services", {
+export const marinaSchema = pgSchema("marina_site");
+
+export const services = marinaSchema.table("services", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   description: text("description").notNull(),
@@ -12,7 +14,7 @@ export const services = pgTable("services", {
   type: text("type", { enum: ["online", "offline", "both"] }).default("both").notNull(),
 });
 
-export const therapistSettings = pgTable("therapist_settings", {
+export const therapistSettings = marinaSchema.table("therapist_settings", {
   id: serial("id").primaryKey(),
   workingHours: jsonb("working_hours").notNull(),
   sessionDuration: integer("session_duration").default(50).notNull(),
@@ -22,7 +24,7 @@ export const therapistSettings = pgTable("therapist_settings", {
   contactPhone: text("contact_phone"),
 });
 
-export const bookings = pgTable("bookings", {
+export const bookings = marinaSchema.table("bookings", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   phone: text("phone").notNull(),
@@ -37,7 +39,7 @@ export const bookings = pgTable("bookings", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const posts = pgTable("posts", {
+export const posts = marinaSchema.table("posts", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   content: text("content").notNull(),

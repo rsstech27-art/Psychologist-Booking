@@ -4,11 +4,14 @@ import * as schema from "@shared/schema";
 
 const { Pool } = pg;
 
-if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?",
-  );
+const dbUrl = process.env.MARINA_DB_URL || process.env.DATABASE_URL;
+if (!dbUrl) {
+  throw new Error("MARINA_DB_URL must be set. Please configure the database connection.");
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+export const pool = new Pool({
+  connectionString: dbUrl,
+  options: "-c search_path=marina_site,public",
+});
+
 export const db = drizzle(pool, { schema });
