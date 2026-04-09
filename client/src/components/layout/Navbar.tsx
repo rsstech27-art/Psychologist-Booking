@@ -19,8 +19,18 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full glass-panel border-b border-b-white/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-12">
+
+          {/* Brand: logo circle + name (both mobile & desktop) */}
+          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+            <div className="w-9 h-9 rounded-full border-2 border-primary/50 bg-primary/10 flex items-center justify-center hover:border-primary transition-colors duration-300" data-testid="logo-circle">
+            </div>
+            <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75">
+              Марина Ковалевская
+            </span>
+          </Link>
+
+          {/* Desktop nav links — center/right */}
+          <nav className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -34,11 +44,6 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Mobile: logo-like spacer + burger */}
-          <Link href="/" className="md:hidden text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-70">
-            Марина Ковалевская
-          </Link>
-
           <div className="flex items-center gap-3">
             <Link href="/book" className="hidden sm:block">
               <Button className="rounded-full px-8 h-11 bg-primary text-primary-foreground shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-500 font-semibold uppercase tracking-wider text-[10px]">
@@ -46,7 +51,7 @@ export function Navbar() {
               </Button>
             </Link>
 
-            {/* Burger button — mobile only */}
+            {/* Burger — mobile only */}
             <button
               className="md:hidden p-2 rounded-full hover:bg-primary/10 transition-colors"
               onClick={() => setMobileOpen((v) => !v)}
