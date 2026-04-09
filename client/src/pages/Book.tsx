@@ -147,7 +147,7 @@ export default function Book() {
         <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
           <ChevronLeft className="mr-1 w-4 h-4" /> Назад
         </Button>
-        <div className="text-center mb-16 animate-fade-in-up">
+        <div className="text-center mb-6 animate-fade-in-up">
           <h1 className="text-5xl font-display font-semibold mb-6">Записаться на прием</h1>
           <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
             Заполните форму ниже. Мы подберем удобный формат и время для встречи.
