@@ -36,20 +36,22 @@ export function Navbar() {
       <div className="w-full px-6 md:px-12 lg:px-20">
         <div className="flex h-20 items-center justify-between">
 
-          {/* Brand: logo circle + name — 5 quick clicks opens admin */}
-          <button
-            onClick={handleLogoClick}
-            className="flex items-center gap-3 flex-shrink-0 cursor-pointer select-none"
-            data-testid="logo-circle"
-            aria-label="Главная"
-          >
-            <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0">
+          {/* Brand: logo (5 clicks = admin) + name (1 click = home) */}
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <button
+              onClick={handleLogoClick}
+              data-testid="logo-circle"
+              aria-label="Логотип"
+              className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0 cursor-pointer select-none"
+            >
               <img src={logoImg} alt="Логотип" className="w-full h-full object-cover" />
-            </div>
-            <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75 leading-snug">
-              Марина<br />Ковалевская
-            </span>
-          </button>
+            </button>
+            <Link href="/">
+              <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75 leading-snug hover:opacity-100 transition-opacity">
+                Марина<br />Ковалевская
+              </span>
+            </Link>
+          </div>
 
           {/* Right side: nav links + button */}
           <div className="flex items-center gap-8">
