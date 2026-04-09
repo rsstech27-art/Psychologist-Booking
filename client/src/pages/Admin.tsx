@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
-import { Link } from "wouter";
 import { cn } from "@/lib/utils";
 import { BlogManager } from "@/components/BlogManager";
 import { ScheduleManager } from "@/components/ScheduleManager";
@@ -260,11 +259,9 @@ export default function Admin() {
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <Link href="/">
-            <Button variant="ghost" className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
-              <ChevronLeft className="mr-1 w-4 h-4" /> На главную
-            </Button>
-          </Link>
+          <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
+            <ChevronLeft className="mr-1 w-4 h-4" /> Назад
+          </Button>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <div className="mb-16 animate-fade-in-up flex flex-col md:flex-row justify-between items-end gap-6">
               <div>

@@ -11,11 +11,9 @@ export default function Services() {
   return (
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <Link href="/">
-          <Button variant="ghost" className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
-            <ChevronLeft className="mr-1 w-4 h-4" /> На главную
-          </Button>
-        </Link>
+        <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
+          <ChevronLeft className="mr-1 w-4 h-4" /> Назад
+        </Button>
         <div className="max-w-3xl mx-auto text-center mb-20 animate-fade-in-up">
           <h1 className="text-5xl md:text-6xl font-display font-semibold mb-8 text-foreground">Услуги и стоимость</h1>
           <p className="text-xl text-muted-foreground font-light text-balance leading-relaxed">

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useSearch, Link } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -144,11 +144,9 @@ export default function Book() {
   return (
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-        <Link href="/">
-          <Button variant="ghost" className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
-            <ChevronLeft className="mr-1 w-4 h-4" /> На главную
-          </Button>
-        </Link>
+        <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
+          <ChevronLeft className="mr-1 w-4 h-4" /> Назад
+        </Button>
         <div className="text-center mb-16 animate-fade-in-up">
           <h1 className="text-5xl font-display font-semibold mb-6">Записаться на прием</h1>
           <p className="text-muted-foreground text-xl font-light text-balance leading-relaxed">
