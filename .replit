@@ -42,5 +42,3 @@ waitForPort = 5000
 [userenv]
 
 [userenv.shared]
-MARINA_DB_URL = "postgresql://gen_user:Az17m32Dk2836stP@94.228.118.56:5432/default_db"
-ADMIN_TOKEN = "6b340638b590bee83a731ec14800ff2542750c130d8b97fe38bebdb21dde879f"
