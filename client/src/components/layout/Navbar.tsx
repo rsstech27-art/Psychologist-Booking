@@ -31,22 +31,22 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop nav links — pushed to right with ml-auto */}
-          <nav className="hidden md:flex items-center gap-10 ml-auto">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 hover:text-primary ${
-                  location === link.href ? "text-primary scale-105" : "text-foreground opacity-60"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Right side: nav links + button grouped together */}
+          <div className="flex items-center gap-8 ml-auto">
+            <nav className="hidden md:flex items-center gap-10">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 hover:text-primary ${
+                    location === link.href ? "text-primary scale-105" : "text-foreground opacity-60"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-          <div className="flex items-center gap-3 ml-10">
             <Link href="/book" className="hidden sm:block">
               <Button className="rounded-full px-8 h-11 bg-primary text-primary-foreground shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-500 font-semibold uppercase tracking-wider text-[10px]">
                 Записаться
