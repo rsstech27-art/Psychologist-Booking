@@ -14,18 +14,24 @@ declare module "http" {
 }
 
 // ── Security headers (OWASP A05) ─────────────────────────────────────────────
+// FIX #5: tighten CSP in production — remove unsafe-eval; keep it only in dev
+const isProd = process.env.NODE_ENV === "production";
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        scriptSrc: isProd
+          ? ["'self'", "'unsafe-inline'"]              // no unsafe-eval in prod
+          : ["'self'", "'unsafe-inline'", "'unsafe-eval'"], // Vite HMR needs it in dev
         styleSrc: ["'self'", "'unsafe-inline'"],
         imgSrc: ["'self'", "data:", "https:"],
         connectSrc: ["'self'"],
         fontSrc: ["'self'", "data:"],
         objectSrc: ["'none'"],
         frameSrc: ["'none'"],
+        // FIX #5: block mixed-content and upgrade to HTTPS in prod
+        ...(isProd && { upgradeInsecureRequests: [] }),
       },
     },
     crossOriginEmbedderPolicy: false,
@@ -74,13 +80,19 @@ app.use((req, res, next) => {
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
 
-    console.error("Internal Server Error:", err);
+    // FIX #6: never send internal error details to clients in production.
+    // Stack traces / DB error messages can leak schema and query structure (OWASP A09).
+    console.error("Unhandled error:", err);
 
     if (res.headersSent) {
       return next(err);
     }
+
+    const message =
+      status < 500
+        ? (err.message || "Bad Request")     // 4xx: safe to echo client-caused errors
+        : "Внутренняя ошибка сервера";        // 5xx: always generic in prod & dev
 
     return res.status(status).json({ message });
   });

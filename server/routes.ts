@@ -7,7 +7,7 @@ import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
 import { sanitizeText, sanitizeRichText, sanitizeObject, sanitizeUrl } from "./sanitize";
-import { requireAdmin, handleAdminLogin } from "./adminAuth";
+import { requireAdmin, handleAdminLogin, safeTokenCompare } from "./adminAuth";
 import { loginLimiter, publicLimiter } from "./rateLimiter";
 
 export async function registerRoutes(
@@ -67,15 +67,33 @@ export async function registerRoutes(
     res.json(settings);
   });
 
+  // FIX #2: validate settings payload — prevents infinite-loop DoS via sessionDuration=0
+  const settingsPatchSchema = z.object({
+    officeAddress:   z.string().max(500).optional(),
+    contactEmail:    z.string().email().max(254).optional(),
+    contactPhone:    z.string().max(50).optional(),
+    // Ensure sessionDuration + breakDuration >= 1 so slot loop always terminates
+    sessionDuration: z.number().int().min(1).max(480).optional(),
+    breakDuration:   z.number().int().min(0).max(120).optional(),
+    workingHours:    z.record(z.object({
+      start:  z.string().regex(/^\d{2}:\d{2}$/),
+      end:    z.string().regex(/^\d{2}:\d{2}$/),
+      active: z.boolean(),
+      breaks: z.array(z.object({
+        start: z.string().regex(/^\d{2}:\d{2}$/),
+        end:   z.string().regex(/^\d{2}:\d{2}$/),
+      })).optional(),
+    })).optional(),
+  });
+
   app.patch(api.settings.get.path, requireAdmin, async (req, res) => {
     try {
-      const body = req.body as Record<string, unknown>;
-      // Sanitize only the plain-text fields; workingHours is a structured object
+      const body = settingsPatchSchema.parse(req.body);
       const sanitized = {
         ...body,
-        ...(typeof body.officeAddress === "string" && { officeAddress: sanitizeText(body.officeAddress) }),
-        ...(typeof body.contactEmail  === "string" && { contactEmail:  sanitizeText(body.contactEmail) }),
-        ...(typeof body.contactPhone  === "string" && { contactPhone:  sanitizeText(body.contactPhone) }),
+        ...(body.officeAddress !== undefined && { officeAddress: sanitizeText(body.officeAddress) }),
+        ...(body.contactEmail  !== undefined && { contactEmail:  sanitizeText(body.contactEmail) }),
+        ...(body.contactPhone  !== undefined && { contactPhone:  sanitizeText(body.contactPhone) }),
       };
       const updated = await storage.updateSettings(sanitized);
       res.json(updated);
@@ -170,8 +188,18 @@ export async function registerRoutes(
         message: raw.message ? sanitizeText(raw.message) : raw.message,
       };
 
-      const settings = await storage.getSettings();
+      // FIX #3: server-side consent enforcement (client-side check is bypassable)
+      if (!input.consent) {
+        return res.status(400).json({ message: "Необходимо дать согласие на обработку данных" });
+      }
+
+      // FIX #4: reject bookings in the past (client-side date guard is bypassable)
       const bookingDate = new Date(input.date);
+      if (bookingDate <= new Date()) {
+        return res.status(400).json({ message: "Нельзя записаться на прошедшее время" });
+      }
+
+      const settings = await storage.getSettings();
       const dayName = format(bookingDate, "eeee").toLowerCase();
       const workingHours = settings.workingHours as WorkingHours;
       const dayConfig = workingHours[dayName];
@@ -232,7 +260,8 @@ export async function registerRoutes(
     if (wantsUnpublished) {
       const authHeader = req.headers["authorization"] ?? "";
       const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-      if (!token || token !== process.env.ADMIN_TOKEN) {
+      // FIX #1: use timing-safe comparison (same as requireAdmin middleware)
+      if (!token || !safeTokenCompare(token, process.env.ADMIN_TOKEN!)) {
         return res.status(401).json({ message: "Unauthorized" });
       }
     }
@@ -248,7 +277,8 @@ export async function registerRoutes(
     if (!post.published) {
       const authHeader = req.headers["authorization"] ?? "";
       const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-      if (!token || token !== process.env.ADMIN_TOKEN) {
+      // FIX #1: use timing-safe comparison (same as requireAdmin middleware)
+      if (!token || !safeTokenCompare(token, process.env.ADMIN_TOKEN!)) {
         return res.status(404).json({ message: "Пост не найден" });
       }
     }

@@ -10,7 +10,7 @@ if (!ADMIN_TOKEN) {
 /**
  * Constant-time token comparison to prevent timing attacks (OWASP A02).
  */
-function safeTokenCompare(a: string, b: string): boolean {
+export function safeTokenCompare(a: string, b: string): boolean {
   try {
     const bufA = Buffer.from(a, "utf8");
     const bufB = Buffer.from(b, "utf8");
