@@ -18,17 +18,23 @@ export const therapistSettings = pgTable("therapist_settings", {
   sessionDuration: integer("session_duration").default(50).notNull(),
   breakDuration: integer("break_duration").default(10).notNull(),
   officeAddress: text("office_address").default("ул. Пушкина, д. 10, офис 42").notNull(),
+  contactEmail: text("contact_email"),
+  contactPhone: text("contact_phone"),
 });
 
 export const bookings = pgTable("bookings", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   phone: text("phone").notNull(),
+  email: text("email"),
   serviceId: integer("service_id").references(() => services.id).notNull(),
   date: timestamp("date").notNull(),
   message: text("message"),
   status: text("status", { enum: ["pending", "confirmed", "rejected", "completed", "cancelled"] }).default("pending").notNull(),
   sessionType: text("session_type", { enum: ["online", "offline"] }).default("online").notNull(),
+  consent: boolean("consent").default(false).notNull(),
+  marketingConsent: boolean("marketing_consent").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const posts = pgTable("posts", {
@@ -36,6 +42,7 @@ export const posts = pgTable("posts", {
   title: text("title").notNull(),
   content: text("content").notNull(),
   excerpt: text("excerpt").notNull(),
+  imageUrl: text("image_url"),
   published: boolean("published").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -52,7 +59,7 @@ export const insertServiceSchema = createInsertSchema(services).omit({ id: true 
 export type InsertService = z.infer<typeof insertServiceSchema>;
 export type Service = typeof services.$inferSelect;
 
-export const insertBookingSchema = createInsertSchema(bookings).omit({ id: true, status: true });
+export const insertBookingSchema = createInsertSchema(bookings).omit({ id: true, status: true, createdAt: true });
 export type InsertBooking = z.infer<typeof insertBookingSchema>;
 export type Booking = typeof bookings.$inferSelect;
 

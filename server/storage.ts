@@ -10,12 +10,14 @@ import {
   type Post,
   type InsertPost,
 } from "@shared/schema";
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getServices(): Promise<ServiceResponse[]>;
   createService(service: InsertService): Promise<ServiceResponse>;
-  
+  updateService(id: number, updates: Partial<InsertService>): Promise<ServiceResponse>;
+  deleteService(id: number): Promise<void>;
+
   getSettings(): Promise<TherapistSettings>;
   updateSettings(settings: Partial<TherapistSettings>): Promise<TherapistSettings>;
 
@@ -38,6 +40,15 @@ export class DatabaseStorage implements IStorage {
   async createService(service: InsertService): Promise<ServiceResponse> {
     const [newService] = await db.insert(services).values(service).returning();
     return newService;
+  }
+
+  async updateService(id: number, updates: Partial<InsertService>): Promise<ServiceResponse> {
+    const [updated] = await db.update(services).set(updates).where(eq(services.id, id)).returning();
+    return updated;
+  }
+
+  async deleteService(id: number): Promise<void> {
+    await db.delete(services).where(eq(services.id, id));
   }
 
   async getSettings(): Promise<TherapistSettings> {

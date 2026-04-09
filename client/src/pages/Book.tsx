@@ -43,6 +43,7 @@ import { useCreateBooking } from "@/hooks/use-bookings";
 const bookingFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
   phone: z.string().min(10, "Введите корректный номер телефона"),
+  email: z.string().email("Введите корректный email").optional().or(z.literal("")),
   serviceId: z.coerce.number({ invalid_type_error: "Выберите услугу" }).min(1, "Выберите услугу"),
   sessionType: z.enum(["online", "offline"], {
     required_error: "Выберите тип сессии",
@@ -51,6 +52,7 @@ const bookingFormSchema = z.object({
     required_error: "Выберите дату приема.",
   }),
   time: z.string().min(1, "Выберите время приема"),
+  message: z.string().optional(),
   consent: z.boolean().refine(val => val === true, {
     message: "Необходимо согласие на обработку персональных данных",
   }),
@@ -78,9 +80,11 @@ export default function Book() {
     defaultValues: {
       name: "",
       phone: "",
+      email: "",
       serviceId: initialServiceId ? parseInt(initialServiceId) : undefined,
       sessionType: "online",
       time: "",
+      message: "",
       consent: false,
       marketingConsent: false,
     },
@@ -106,9 +110,15 @@ export default function Book() {
     const bookingDateTime = set(data.date, { hours, minutes, seconds: 0, milliseconds: 0 });
 
     const apiData = {
-      ...data,
+      name: data.name,
+      phone: data.phone,
+      email: data.email || null,
+      serviceId: data.serviceId,
+      sessionType: data.sessionType,
       date: bookingDateTime.toISOString(),
       message: data.message || null,
+      consent: data.consent,
+      marketingConsent: data.marketingConsent ?? false,
     };
 
     createBooking(apiData as any, {
@@ -265,7 +275,7 @@ export default function Book() {
                       <FormItem>
                         <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Полное имя</FormLabel>
                         <FormControl>
-                          <Input placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
+                          <Input data-testid="input-name" placeholder="Иван Иванов" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -279,7 +289,21 @@ export default function Book() {
                       <FormItem>
                         <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Телефон</FormLabel>
                         <FormControl>
-                          <Input placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
+                          <Input data-testid="input-phone" placeholder="+7 (999) 000-00-00" type="tel" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Email (необязательно)</FormLabel>
+                        <FormControl>
+                          <Input data-testid="input-email" placeholder="ivan@example.com" type="email" className="rounded-2xl h-14 bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -364,6 +388,25 @@ export default function Book() {
                   />
                 </div>
               </div>
+
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-foreground text-sm uppercase tracking-widest opacity-70">Комментарий (необязательно)</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        data-testid="input-message"
+                        placeholder="Опишите ваш запрос или пожелания к сессии..."
+                        className="rounded-2xl bg-white/5 border-2 border-orange-900/40 focus:border-primary/50 text-lg resize-none min-h-[100px]"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <Button 
                 type="submit" 

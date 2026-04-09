@@ -17,6 +17,39 @@ export async function registerRoutes(
     res.json(servicesList);
   });
 
+  app.post("/api/services", async (req, res) => {
+    try {
+      const { insertServiceSchema } = await import("@shared/schema");
+      const input = insertServiceSchema.parse(req.body);
+      const service = await storage.createService(input);
+      res.status(201).json(service);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
+  app.patch("/api/services/:id", async (req, res) => {
+    try {
+      const { insertServiceSchema } = await import("@shared/schema");
+      const input = insertServiceSchema.partial().parse(req.body);
+      const service = await storage.updateService(Number(req.params.id), input);
+      res.json(service);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
+  app.delete("/api/services/:id", async (req, res) => {
+    await storage.deleteService(Number(req.params.id));
+    res.status(204).end();
+  });
+
   app.get(api.settings.get.path, async (req, res) => {
     const settings = await storage.getSettings();
     res.json(settings);
