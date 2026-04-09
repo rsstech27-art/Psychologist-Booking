@@ -1,11 +1,44 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Brain, Heart, Shield, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import heroImage from "@assets/photo_6020685512471328511_x_1772012520524.jpeg";
 import avatarImg from "@assets/photo_5258190085696459896_y_1772021882350.jpg";
 
+const directions = {
+  psychology: {
+    label: "Психология",
+    tagline: "Личная работа — в глубину",
+    description:
+      "Индивидуальная психотерапия помогает разобраться с тревогой, страхами, отношениями, потерями и жизненными кризисами. Мы работаем с корнями — не с симптомами.",
+    points: [
+      "Тревога, панические атаки, фобии",
+      "Отношения и созависимость",
+      "Горе, потеря, развод",
+      "Выгорание и потеря смысла",
+      "Травмы и сложный опыт",
+    ],
+  },
+  coaching: {
+    label: "Коучинг",
+    tagline: "Бизнес и результат — в рост",
+    description:
+      "Коучинг для тех, кто уже справляется, но хочет большего. Работаем с целями, ресурсами и ограничивающими установками — системно и без лишней «психологии».",
+    points: [
+      "Финансовые блоки и самосаботаж",
+      "Лидерство и управление командой",
+      "Принятие сложных решений",
+      "Баланс карьеры и личной жизни",
+      "Уверенность и переговоры",
+    ],
+  },
+};
+
 export default function Home() {
+  const [activeDir, setActiveDir] = useState<"psychology" | "coaching">("psychology");
+  const dir = directions[activeDir];
+
   return (
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
       {/* Hero Section */}
@@ -56,6 +89,70 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* Directions Section */}
+      <section className="py-16 relative">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="space-y-10"
+          >
+            <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Направления работы</h2>
+
+            {/* Toggle tabs */}
+            <div className="flex gap-3">
+              {(["psychology", "coaching"] as const).map((key) => (
+                <button
+                  key={key}
+                  onClick={() => setActiveDir(key)}
+                  data-testid={`direction-tab-${key}`}
+                  className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border-2 ${
+                    activeDir === key
+                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/30"
+                      : "bg-transparent text-foreground border-primary/30 hover:border-primary/60"
+                  }`}
+                >
+                  {directions[key].label}
+                </button>
+              ))}
+            </div>
+
+            {/* Card */}
+            <div className="relative overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeDir}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="glass-panel rounded-[3rem] p-10 md:p-14 border-primary/40 bg-white/40 shadow-none"
+                >
+                  <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">{dir.tagline}</p>
+                  <p className="text-2xl md:text-3xl font-display text-foreground leading-snug mb-10">{dir.description}</p>
+                  <ul className="space-y-3">
+                    {dir.points.map((point, i) => (
+                      <li key={i} className="flex items-center gap-3 text-foreground/80 text-base md:text-lg">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-10">
+                    <Link href="/book">
+                      <Button className="rounded-full px-8 h-12 text-sm bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/30 transition-all duration-300">
+                        Записаться <ArrowRight className="ml-2 w-4 h-4" />
+                      </Button>
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Biography and Principles Section */}
       <section className="py-20 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
