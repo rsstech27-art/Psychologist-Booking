@@ -6,38 +6,32 @@ import { motion, AnimatePresence } from "framer-motion";
 import heroImage from "@assets/photo_6020685512471328511_x_1772012520524.jpeg";
 import avatarImg from "@assets/photo_5258190085696459896_y_1772021882350.jpg";
 
-const directions = {
-  psychology: {
-    label: "Психология",
-    tagline: "Личная работа — в глубину",
-    description:
-      "Индивидуальная психотерапия помогает разобраться с тревогой, страхами, отношениями, потерями и жизненными кризисами. Мы работаем с корнями — не с симптомами.",
-    points: [
-      "Тревога, панические атаки, фобии",
-      "Отношения и созависимость",
-      "Горе, потеря, развод",
-      "Выгорание и потеря смысла",
-      "Травмы и сложный опыт",
-    ],
-  },
-  coaching: {
-    label: "Коучинг",
-    tagline: "Бизнес и результат — в рост",
-    description:
-      "Коучинг для тех, кто уже справляется, но хочет большего. Работаем с целями, ресурсами и ограничивающими установками — системно и без лишней «психологии».",
-    points: [
-      "Финансовые блоки и самосаботаж",
-      "Лидерство и управление командой",
-      "Принятие сложных решений",
-      "Баланс карьеры и личной жизни",
-      "Уверенность и переговоры",
-    ],
-  },
-};
+const coachingRequests = [
+  { tag: "Операционка", text: "«Застрял в текучке — нет времени на стратегию и развитие»." },
+  { tag: "Команда", text: "«Всё держится на мне, команда не берет ответственность»." },
+  { tag: "Потолок", text: "«Достиг многого, но не вижу, куда расти дальше»." },
+  { tag: "Выгорание", text: "«Постоянно тушу пожары. Успехи есть, а радости и драйва — нет»." },
+  { tag: "Опора", text: "«Ищу внутренний ресурс, чтобы принимать решения не из усталости»." },
+];
+
+const coachingResults = [
+  { title: "Ясность", desc: "Прозрачность в принятии решений и спокойствие при любом масштабе задач." },
+  { title: "Контроль", desc: "Ощущение управления ситуацией, а не следования за обстоятельствами." },
+  { title: "Автономия", desc: "Команда, которая работает сама и достигает целей без микроменеджмента." },
+  { title: "Рост", desc: "Переход от выживания к ресурсному состоянию и масштабированию бизнеса." },
+];
+
+const psychologyPoints = [
+  "Тревога, панические атаки, фобии",
+  "Отношения и созависимость",
+  "Горе, потеря, развод",
+  "Выгорание и потеря смысла",
+  "Травмы и сложный опыт",
+  "Самооценка и внутренний критик",
+];
 
 export default function Home() {
   const [activeDir, setActiveDir] = useState<"psychology" | "coaching">("psychology");
-  const dir = directions[activeDir];
 
   return (
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
@@ -91,62 +85,136 @@ export default function Home() {
       </section>
       {/* Directions Section */}
       <section className="py-16 relative">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="space-y-10"
           >
-            <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Направления работы</h2>
-
-            {/* Toggle tabs */}
-            <div className="flex gap-3">
-              {(["psychology", "coaching"] as const).map((key) => (
-                <button
-                  key={key}
-                  onClick={() => setActiveDir(key)}
-                  data-testid={`direction-tab-${key}`}
-                  className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border-2 ${
-                    activeDir === key
-                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/30"
-                      : "bg-transparent text-foreground border-primary/30 hover:border-primary/60"
-                  }`}
-                >
-                  {directions[key].label}
-                </button>
-              ))}
+            <div className="flex flex-col items-center gap-6">
+              <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Направления работы</h2>
+              {/* Toggle tabs */}
+              <div className="flex gap-3">
+                {(["psychology", "coaching"] as const).map((key) => (
+                  <button
+                    key={key}
+                    onClick={() => setActiveDir(key)}
+                    data-testid={`direction-tab-${key}`}
+                    className={`px-10 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border-2 ${
+                      activeDir === key
+                        ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/30"
+                        : "bg-transparent text-foreground border-primary/30 hover:border-primary/60"
+                    }`}
+                  >
+                    {key === "psychology" ? "Психология" : "Коучинг"}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Card */}
-            <div className="relative overflow-hidden">
+            {/* Content */}
+            <div className="relative">
               <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeDir}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  className="glass-panel rounded-[3rem] p-10 md:p-14 border-primary/40 bg-white/40 shadow-none"
-                >
-                  <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">{dir.tagline}</p>
-                  <p className="text-2xl md:text-3xl font-display text-foreground leading-snug mb-10">{dir.description}</p>
-                  <ul className="space-y-3">
-                    {dir.points.map((point, i) => (
-                      <li key={i} className="flex items-center gap-3 text-foreground/80 text-base md:text-lg">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-10">
+
+                {/* === PSYCHOLOGY === */}
+                {activeDir === "psychology" && (
+                  <motion.div
+                    key="psychology"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
+                    className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none"
+                  >
+                    <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Личная работа — в глубину</p>
+                    <p className="text-2xl md:text-3xl font-display text-foreground leading-snug mb-10 max-w-3xl">
+                      Индивидуальная психотерапия помогает разобраться с тревогой, страхами, отношениями, потерями и жизненными кризисами. Мы работаем с корнями — не с симптомами.
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+                      {psychologyPoints.map((point, i) => (
+                        <div key={i} className="flex items-center gap-3 bg-white/50 rounded-2xl px-5 py-4 border border-primary/20">
+                          <span className="w-2 h-2 rounded-full bg-primary flex-shrink-0" />
+                          <span className="text-foreground/80 text-sm md:text-base">{point}</span>
+                        </div>
+                      ))}
+                    </div>
                     <Link href="/book">
                       <Button className="rounded-full px-8 h-12 text-sm bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/30 transition-all duration-300">
                         Записаться <ArrowRight className="ml-2 w-4 h-4" />
                       </Button>
                     </Link>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                )}
+
+                {/* === COACHING === */}
+                {activeDir === "coaching" && (
+                  <motion.div
+                    key="coaching"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
+                    className="space-y-6"
+                  >
+                    {/* Block 1: Header */}
+                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">13+ лет опыта в HR</p>
+                      <h3 className="text-3xl md:text-4xl font-display text-foreground leading-snug mb-4">
+                        Коучинг для тех, кто принимает решения.
+                      </h3>
+                      <p className="text-lg md:text-xl text-foreground/70 font-light leading-relaxed">
+                        Помогаю лидерам сохранять устойчивость и находить сильные решения в условиях неопределенности.
+                      </p>
+                    </div>
+
+                    {/* Block 2: Who I work with */}
+                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">С кем я работаю</p>
+                      <h3 className="text-2xl md:text-3xl font-display text-foreground leading-snug mb-4">
+                        Ваша роль — управлять. Моя — поддерживать.
+                      </h3>
+                      <p className="text-lg text-foreground/70 font-light leading-relaxed">
+                        Я работаю с руководителями — от начинающих до ТОП-лидеров. С теми, кто несет ответственность за результат и часто остается с этой ответственностью один на один.
+                      </p>
+                    </div>
+
+                    {/* Block 3: Typical requests */}
+                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-8">Типичные запросы</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        {coachingRequests.map((req, i) => (
+                          <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-5 space-y-2 hover:border-primary/50 transition-colors duration-300">
+                            <span className="text-xs uppercase tracking-widest text-primary font-bold opacity-80">{req.tag}</span>
+                            <p className="text-sm text-foreground/75 leading-relaxed">{req.text}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Block 4: Results */}
+                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-8">Что изменится после нашей работы</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                        {coachingResults.map((res, i) => (
+                          <div key={i} className="flex gap-4 items-start">
+                            <span className="text-primary font-display text-3xl font-medium leading-none mt-1 opacity-40 select-none">0{i + 1}</span>
+                            <div>
+                              <h4 className="text-lg font-display font-semibold text-foreground mb-1">{res.title}</h4>
+                              <p className="text-sm text-foreground/65 leading-relaxed">{res.desc}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <Link href="/book">
+                        <Button className="rounded-full px-8 h-12 text-sm bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/30 transition-all duration-300">
+                          Записаться <ArrowRight className="ml-2 w-4 h-4" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+
               </AnimatePresence>
             </div>
           </motion.div>
