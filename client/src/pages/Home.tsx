@@ -125,13 +125,13 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.35, ease: "easeInOut" }}
-                    className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none"
+                    className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none"
                   >
-                    <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Личная работа — в глубину</p>
-                    <p className="text-xl md:text-3xl font-display text-foreground leading-snug mb-8 max-w-3xl">
+                    <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-3">Личная работа — в глубину</p>
+                    <p className="text-xl md:text-3xl font-display text-foreground leading-snug mb-5 max-w-3xl">
                       Индивидуальная психотерапия помогает разобраться с тревогой, страхами, отношениями, потерями и жизненными кризисами. Мы работаем с корнями — не с симптомами.
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">
                       {psychologyPoints.map((point, i) => (
                         <div key={i} className="flex items-center gap-3 bg-white/50 rounded-2xl px-5 py-4 border border-primary/20">
                           <span className="w-2 h-2 rounded-full bg-primary flex-shrink-0" />
@@ -155,12 +155,12 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.35, ease: "easeInOut" }}
-                    className="space-y-6"
+                    className="space-y-3"
                   >
                     {/* Block 1: Header */}
-                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
-                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">13+ лет опыта в HR</p>
-                      <h3 className="text-2xl md:text-4xl font-display text-foreground leading-snug mb-4">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-3">13+ лет опыта в HR</p>
+                      <h3 className="text-2xl md:text-4xl font-display text-foreground leading-snug mb-2">
                         Коучинг для тех, кто принимает решения.
                       </h3>
                       <p className="text-base md:text-xl text-foreground/70 font-light leading-relaxed">
@@ -169,9 +169,9 @@ export default function Home() {
                     </div>
 
                     {/* Block 2: Who I work with */}
-                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
-                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">С кем я работаю</p>
-                      <h3 className="text-xl md:text-3xl font-display text-foreground leading-snug mb-4">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-3">С кем я работаю</p>
+                      <h3 className="text-xl md:text-3xl font-display text-foreground leading-snug mb-2">
                         Ваша роль — управлять. Моя — поддерживать.
                       </h3>
                       <p className="text-base md:text-lg text-foreground/70 font-light leading-relaxed">
@@ -180,11 +180,11 @@ export default function Home() {
                     </div>
 
                     {/* Block 3: Typical requests */}
-                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
-                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-6">Типичные запросы</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Типичные запросы</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         {coachingRequests.map((req, i) => (
-                          <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-4 md:p-5 space-y-2 hover:border-primary/50 transition-colors duration-300">
+                          <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-4 space-y-1 hover:border-primary/50 transition-colors duration-300">
                             <span className="text-xs uppercase tracking-widest text-primary font-bold opacity-80">{req.tag}</span>
                             <p className="text-sm text-foreground/75 leading-relaxed">{req.text}</p>
                           </div>
@@ -193,9 +193,9 @@ export default function Home() {
                     </div>
 
                     {/* Block 4: Results */}
-                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
-                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-6">Что изменится после нашей работы</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 mb-8 md:mb-10">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Что изменится после нашей работы</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-5 md:mb-6">
                         {coachingResults.map((res, i) => (
                           <div key={i} className="flex gap-4 items-start">
                             <span className="text-primary font-display text-3xl font-medium leading-none mt-1 opacity-40 select-none">0{i + 1}</span>
@@ -224,21 +224,21 @@ export default function Home() {
       {/* Biography and Principles Section */}
       <section className="pt-4 pb-10 md:pt-8 md:pb-20 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="flex flex-col gap-16 items-start">
+          <div className="flex flex-col gap-8 md:gap-12 items-start">
             {/* Biography Block */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="space-y-8 w-full"
+              className="space-y-4 w-full"
             >
               <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Обо мне</h2>
               <div className="prose prose-lg text-foreground font-light leading-relaxed">
                 <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">Я соединяю бережный психологический подход с четким пониманием того, как устроен современный мир и бизнес. Мы исследуем вашу личную историю, чтобы понять, как она отражается на ваших успехах, отношениях и качестве жизни сегодня.</p>
-                <div className="space-y-6 mt-12">
-                  <div className="glass-panel p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border-primary/40 bg-white/40 shadow-none">
-                    <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-6 font-semibold">Почему мой опыт работает на вас?</h4>
-                    <div className="space-y-8">
+                <div className="mt-6">
+                  <div className="glass-panel p-5 md:p-8 rounded-[2rem] md:rounded-[3rem] border-primary/40 bg-white/40 shadow-none">
+                    <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-4 font-semibold">Почему мой опыт работает на вас?</h4>
+                    <div className="space-y-5">
                       <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
                         <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Кризисный психолог</strong>
                         Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
@@ -262,10 +262,10 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="space-y-6 md:space-y-12 w-full"
+              className="space-y-4 md:space-y-6 w-full"
             >
               <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Мои принципы</h2>
-              <div className="grid gap-4 md:gap-8">
+              <div className="grid gap-3 md:gap-4">
                 {[
                   {
                     title: "Конфиденциальность и безопасность",
@@ -280,8 +280,8 @@ export default function Home() {
                     desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
                   }
                 ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
-                    <h3 className="text-xs uppercase tracking-[0.2em] mb-4 text-primary/60 font-semibold">{principle.title}</h3>
+                  <div key={i} className="glass-panel p-5 md:p-7 rounded-[2rem] md:rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
+                    <h3 className="text-xs uppercase tracking-[0.2em] mb-3 text-primary/60 font-semibold">{principle.title}</h3>
                     <p className="text-2xl md:text-3xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
                   </div>
                 ))}
@@ -291,15 +291,15 @@ export default function Home() {
         </div>
       </section>
       {/* CTA Section */}
-      <section className="py-10 md:py-20 relative overflow-hidden">
+      <section className="py-8 md:py-14 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden border-primary/40">
+          <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 text-center relative overflow-hidden border-primary/40">
             {/* Оранжевое свечение как на референсе снизу */}
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-primary/20 blur-[120px] rounded-full translate-y-1/2 z-0" />
             
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-4xl md:text-6xl font-display font-medium mb-8 text-balance text-foreground">Готовы сделать первый шаг?</h2>
-              <p className="text-foreground/80 text-xl mb-12 text-balance font-light">
+              <h2 className="text-4xl md:text-6xl font-display font-medium mb-5 text-balance text-foreground">Готовы сделать первый шаг?</h2>
+              <p className="text-foreground/80 text-xl mb-8 text-balance font-light">
                 Первый шаг к изменениям — самый важный. Я поддержу вас на этом пути.
               </p>
               <Link href="/book" className="block w-full sm:w-auto">
