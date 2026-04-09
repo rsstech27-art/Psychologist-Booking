@@ -6,11 +6,14 @@ import { z } from "zod";
 import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
+import { sanitizeText, sanitizeRichText, sanitizeObject } from "./sanitize";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+
+  // ─── Services ────────────────────────────────────────────────────────────
 
   app.get(api.services.list.path, async (req, res) => {
     const servicesList = await storage.getServices();
@@ -20,7 +23,8 @@ export async function registerRoutes(
   app.post("/api/services", async (req, res) => {
     try {
       const { insertServiceSchema } = await import("@shared/schema");
-      const input = insertServiceSchema.parse(req.body);
+      const raw = insertServiceSchema.parse(req.body);
+      const input = sanitizeObject(raw, []);
       const service = await storage.createService(input);
       res.status(201).json(service);
     } catch (err) {
@@ -34,7 +38,8 @@ export async function registerRoutes(
   app.patch("/api/services/:id", async (req, res) => {
     try {
       const { insertServiceSchema } = await import("@shared/schema");
-      const input = insertServiceSchema.partial().parse(req.body);
+      const raw = insertServiceSchema.partial().parse(req.body);
+      const input = sanitizeObject(raw, []);
       const service = await storage.updateService(Number(req.params.id), input);
       res.json(service);
     } catch (err) {
@@ -50,6 +55,8 @@ export async function registerRoutes(
     res.status(204).end();
   });
 
+  // ─── Settings ─────────────────────────────────────────────────────────────
+
   app.get(api.settings.get.path, async (req, res) => {
     const settings = await storage.getSettings();
     res.json(settings);
@@ -57,31 +64,40 @@ export async function registerRoutes(
 
   app.patch(api.settings.get.path, async (req, res) => {
     try {
-      const input = req.body;
-      const updated = await storage.updateSettings(input);
+      const body = req.body as Record<string, unknown>;
+      // Sanitize only the plain-text fields; workingHours is a structured object
+      const sanitized = {
+        ...body,
+        ...(typeof body.officeAddress === "string" && { officeAddress: sanitizeText(body.officeAddress) }),
+        ...(typeof body.contactEmail  === "string" && { contactEmail:  sanitizeText(body.contactEmail) }),
+        ...(typeof body.contactPhone  === "string" && { contactPhone:  sanitizeText(body.contactPhone) }),
+      };
+      const updated = await storage.updateSettings(sanitized);
       res.json(updated);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
+          field: err.errors[0].path.join("."),
         });
       }
       throw err;
     }
   });
 
+  // ─── Bookings ─────────────────────────────────────────────────────────────
+
   app.get(api.bookings.available.path, async (req, res) => {
-    const dateStr = req.query.date as string;
+    const dateStr = sanitizeText(req.query.date);
     if (!dateStr) return res.status(400).json({ message: "Date is required" });
-    
+
     const date = new Date(dateStr);
     const dayName = format(date, "eeee").toLowerCase();
-    
+
     const settings = await storage.getSettings();
     const workingHours = settings.workingHours as WorkingHours;
     const dayConfig = workingHours[dayName];
-    
+
     if (!dayConfig || !dayConfig.active) {
       return res.json([]);
     }
@@ -89,15 +105,18 @@ export async function registerRoutes(
     const slots: string[] = [];
     let currentSlot = parse(dayConfig.start, "HH:mm", date);
     const endTime = parse(dayConfig.end, "HH:mm", date);
-    
+
     const existingBookings = await storage.getBookings();
-    const dayBookings = existingBookings.filter(b => 
-      format(new Date(b.date), "yyyy-MM-dd") === dateStr && b.status !== "rejected" && b.status !== "cancelled"
+    const dayBookings = existingBookings.filter(
+      (b) =>
+        format(new Date(b.date), "yyyy-MM-dd") === dateStr &&
+        b.status !== "rejected" &&
+        b.status !== "cancelled"
     );
 
     const isInBreak = (time: Date): boolean => {
       if (!dayConfig.breaks) return false;
-      return dayConfig.breaks.some(breakPeriod => {
+      return dayConfig.breaks.some((breakPeriod) => {
         const breakStart = parse(breakPeriod.start, "HH:mm", date);
         const breakEnd = parse(breakPeriod.end, "HH:mm", date);
         return !isBefore(time, breakStart) && isBefore(time, breakEnd);
@@ -106,14 +125,19 @@ export async function registerRoutes(
 
     while (isBefore(currentSlot, endTime)) {
       const slotStr = format(currentSlot, "HH:mm");
-      const isOccupied = dayBookings.some(b => format(new Date(b.date), "HH:mm") === slotStr);
+      const isOccupied = dayBookings.some(
+        (b) => format(new Date(b.date), "HH:mm") === slotStr
+      );
       const isDuringBreak = isInBreak(currentSlot);
-      
+
       if (!isOccupied && !isDuringBreak) {
         slots.push(slotStr);
       }
-      
-      currentSlot = addMinutes(currentSlot, settings.sessionDuration + settings.breakDuration);
+
+      currentSlot = addMinutes(
+        currentSlot,
+        settings.sessionDuration + settings.breakDuration
+      );
     }
 
     res.json(slots);
@@ -128,24 +152,36 @@ export async function registerRoutes(
     try {
       const bodySchema = api.bookings.create.input.extend({
         serviceId: z.coerce.number(),
-        date: z.coerce.date()
+        date: z.coerce.date(),
       });
-      const input = bodySchema.parse(req.body);
-      
+      const raw = bodySchema.parse(req.body);
+
+      // Sanitize all string fields; keep typed fields (serviceId, date, booleans) as-is
+      const input = {
+        ...raw,
+        name:    sanitizeText(raw.name),
+        phone:   sanitizeText(raw.phone),
+        email:   raw.email   ? sanitizeText(raw.email)   : raw.email,
+        message: raw.message ? sanitizeText(raw.message) : raw.message,
+      };
+
       const settings = await storage.getSettings();
       const bookingDate = new Date(input.date);
       const dayName = format(bookingDate, "eeee").toLowerCase();
       const workingHours = settings.workingHours as WorkingHours;
       const dayConfig = workingHours[dayName];
-      
+
       if (!dayConfig || !dayConfig.active) {
         return res.status(400).json({ message: "Этот день не является рабочим" });
       }
 
       const existingBookings = await storage.getBookings();
-      const conflict = existingBookings.some(b => 
-        format(new Date(b.date), "yyyy-MM-dd HH:mm") === format(bookingDate, "yyyy-MM-dd HH:mm") && 
-        b.status !== "rejected" && b.status !== "cancelled"
+      const conflict = existingBookings.some(
+        (b) =>
+          format(new Date(b.date), "yyyy-MM-dd HH:mm") ===
+            format(bookingDate, "yyyy-MM-dd HH:mm") &&
+          b.status !== "rejected" &&
+          b.status !== "cancelled"
       );
 
       if (conflict) {
@@ -158,7 +194,7 @@ export async function registerRoutes(
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
+          field: err.errors[0].path.join("."),
         });
       }
       throw err;
@@ -168,22 +204,26 @@ export async function registerRoutes(
   app.patch(api.bookings.update.path, async (req, res) => {
     try {
       const input = api.bookings.update.input.parse(req.body);
-      const booking = await storage.updateBooking(Number(req.params.id), input);
+      const booking = await storage.updateBooking(
+        Number(req.params.id),
+        input
+      );
       res.json(booking);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
+          field: err.errors[0].path.join("."),
         });
       }
       throw err;
     }
   });
 
-  // Blog Routes
+  // ─── Blog Posts ───────────────────────────────────────────────────────────
+
   app.get(api.posts.list.path, async (req, res) => {
-    const includeUnpublished = req.query.includeUnpublished === 'true';
+    const includeUnpublished = req.query.includeUnpublished === "true";
     const allPosts = await storage.getPosts(includeUnpublished);
     res.json(allPosts);
   });
@@ -196,14 +236,21 @@ export async function registerRoutes(
 
   app.post(api.posts.create.path, async (req, res) => {
     try {
-      const input = api.posts.create.input.parse(req.body);
+      const raw = api.posts.create.input.parse(req.body);
+      const input = {
+        ...raw,
+        title:    sanitizeText(raw.title),
+        excerpt:  sanitizeText(raw.excerpt),
+        content:  sanitizeRichText(raw.content),
+        imageUrl: raw.imageUrl ? sanitizeText(raw.imageUrl) : raw.imageUrl,
+      };
       const post = await storage.createPost(input);
       res.status(201).json(post);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
+          field: err.errors[0].path.join("."),
         });
       }
       throw err;
@@ -212,14 +259,21 @@ export async function registerRoutes(
 
   app.patch(api.posts.update.path, async (req, res) => {
     try {
-      const input = api.posts.update.input.parse(req.body);
+      const raw = api.posts.update.input.parse(req.body);
+      const input = {
+        ...raw,
+        ...(raw.title    !== undefined && { title:    sanitizeText(raw.title) }),
+        ...(raw.excerpt  !== undefined && { excerpt:  sanitizeText(raw.excerpt) }),
+        ...(raw.content  !== undefined && { content:  sanitizeRichText(raw.content) }),
+        ...(raw.imageUrl !== undefined && { imageUrl: raw.imageUrl ? sanitizeText(raw.imageUrl) : raw.imageUrl }),
+      };
       const post = await storage.updatePost(Number(req.params.id), input);
       res.json(post);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
+          field: err.errors[0].path.join("."),
         });
       }
       throw err;
@@ -241,24 +295,27 @@ async function seedDatabase() {
   if (existingServices.length === 0) {
     await storage.createService({
       name: "Индивидуальная консультация",
-      description: "Персональная сессия для работы с вашими запросами, тревогой или кризисными ситуациями.",
+      description:
+        "Персональная сессия для работы с вашими запросами, тревогой или кризисными ситуациями.",
       durationMinutes: 60,
       price: 5000,
-      type: "both"
+      type: "both",
     });
     await storage.createService({
       name: "Семейная консультация",
-      description: "Работа с парами для разрешения конфликтов и улучшения взаимопонимания.",
+      description:
+        "Работа с парами для разрешения конфликтов и улучшения взаимопонимания.",
       durationMinutes: 90,
       price: 8000,
-      type: "offline"
+      type: "offline",
     });
     await storage.createService({
       name: "Онлайн сессия",
-      description: "Удобный формат консультации из любой точки мира через Zoom или Skype.",
+      description:
+        "Удобный формат консультации из любой точки мира через Zoom или Skype.",
       durationMinutes: 60,
       price: 4500,
-      type: "online"
+      type: "online",
     });
   }
 
@@ -269,14 +326,14 @@ async function seedDatabase() {
       breakDuration: 10,
       officeAddress: "ул. Пушкина, д. 10, офис 42",
       workingHours: {
-        monday: { start: "09:00", end: "18:00", active: true },
-        tuesday: { start: "09:00", end: "18:00", active: true },
+        monday:    { start: "09:00", end: "18:00", active: true },
+        tuesday:   { start: "09:00", end: "18:00", active: true },
         wednesday: { start: "09:00", end: "18:00", active: true },
-        thursday: { start: "09:00", end: "18:00", active: true },
-        friday: { start: "09:00", end: "18:00", active: true },
-        saturday: { start: "10:00", end: "14:00", active: false },
-        sunday: { start: "10:00", end: "14:00", active: false },
-      }
+        thursday:  { start: "09:00", end: "18:00", active: true },
+        friday:    { start: "09:00", end: "18:00", active: true },
+        saturday:  { start: "10:00", end: "14:00", active: false },
+        sunday:    { start: "10:00", end: "14:00", active: false },
+      },
     });
   }
 }
