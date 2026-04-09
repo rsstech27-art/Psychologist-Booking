@@ -19,7 +19,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full glass-panel border-b border-b-white/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-20 items-center">
 
           {/* Brand: logo circle + name (both mobile & desktop) */}
           <Link href="/" className="flex items-center gap-3 flex-shrink-0">
@@ -31,8 +31,8 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop nav links — center/right */}
-          <nav className="hidden md:flex items-center gap-10">
+          {/* Desktop nav links — pushed to right with ml-auto */}
+          <nav className="hidden md:flex items-center gap-10 ml-auto">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -46,7 +46,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3 ml-12">
+          <div className="flex items-center gap-3 ml-10">
             <Link href="/book" className="hidden sm:block">
               <Button className="rounded-full px-8 h-11 bg-primary text-primary-foreground shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-500 font-semibold uppercase tracking-wider text-[10px]">
                 Записаться
