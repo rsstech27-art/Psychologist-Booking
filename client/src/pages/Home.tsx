@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
       {/* Hero Section */}
-      <section className="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
+      <section className="relative pt-24 pb-10 md:pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center">
             <motion.div 
@@ -84,7 +84,7 @@ export default function Home() {
         </div>
       </section>
       {/* Directions Section */}
-      <section className="py-16 relative">
+      <section className="py-8 md:py-16 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* Biography and Principles Section */}
-      <section className="py-20 relative">
+      <section className="py-10 md:py-20 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="flex flex-col gap-16 items-start">
             {/* Biography Block */}
@@ -291,7 +291,7 @@ export default function Home() {
         </div>
       </section>
       {/* CTA Section */}
-      <section className="py-20 relative overflow-hidden">
+      <section className="py-10 md:py-20 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden border-primary/40">
             {/* Оранжевое свечение как на референсе снизу */}
