@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col w-full overflow-hidden bg-background">
       {/* Hero Section */}
-      <section className="relative pt-24 pb-10 md:pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
+      <section className="relative pt-24 pb-4 md:pb-8 lg:pt-28 lg:pb-10 overflow-hidden">
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center">
             <motion.div 
@@ -84,7 +84,7 @@ export default function Home() {
         </div>
       </section>
       {/* Directions Section */}
-      <section className="py-8 md:py-16 relative">
+      <section className="pt-2 pb-8 md:pt-4 md:pb-16 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
