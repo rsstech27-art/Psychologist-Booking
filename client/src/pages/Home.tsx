@@ -74,7 +74,7 @@ export default function Home() {
                   </Button>
                 </Link>
                 <Link href="/services">
-                  <Button size="lg" variant="outline" className="rounded-full px-10 text-base h-16 glass-panel border-white/20 hover:bg-white/10 w-full sm:w-auto transition-all text-foreground">
+                  <Button size="lg" variant="outline" className="rounded-full px-10 text-base h-16 border-2 border-primary/60 hover:border-primary hover:bg-primary/10 w-full sm:w-auto transition-all text-foreground">
                     Услуги и стоимость
                   </Button>
                 </Link>
