@@ -1,19 +1,34 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
 import logoImg from "@assets/Снимок_экрана_2025-11-19_005942_1775735139900.jpg";
 
+const SECRET_CLICKS = 5;
+const SECRET_WINDOW_MS = 3000;
+
 export function Navbar() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const clickTimestamps = useRef<number[]>([]);
+
+  const handleLogoClick = useCallback(() => {
+    const now = Date.now();
+    clickTimestamps.current = [...clickTimestamps.current, now].filter(
+      (t) => now - t < SECRET_WINDOW_MS
+    );
+    if (clickTimestamps.current.length >= SECRET_CLICKS) {
+      clickTimestamps.current = [];
+      setLocation("/admin");
+    }
+  }, [setLocation]);
 
   const navLinks = [
     { href: "/", label: "Главная" },
     { href: "/blog", label: "Блог" },
     { href: "/services", label: "Услуги" },
-    { href: "/admin", label: "Личный кабинет" },
   ];
 
   return (
@@ -21,17 +36,22 @@ export function Navbar() {
       <div className="w-full px-6 md:px-12 lg:px-20">
         <div className="flex h-20 items-center justify-between">
 
-          {/* Brand: logo circle + name (both mobile & desktop) */}
-          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
-            <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0" data-testid="logo-circle">
+          {/* Brand: logo circle + name — 5 quick clicks opens admin */}
+          <button
+            onClick={handleLogoClick}
+            className="flex items-center gap-3 flex-shrink-0 cursor-pointer select-none"
+            data-testid="logo-circle"
+            aria-label="Главная"
+          >
+            <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0">
               <img src={logoImg} alt="Логотип" className="w-full h-full object-cover" />
             </div>
             <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75 leading-snug">
               Марина<br />Ковалевская
             </span>
-          </Link>
+          </button>
 
-          {/* Right side: nav links + button grouped together */}
+          {/* Right side: nav links + button */}
           <div className="flex items-center gap-8">
             <nav className="hidden md:flex items-center gap-10">
               {navLinks.map((link) => (
