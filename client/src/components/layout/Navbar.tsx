@@ -26,8 +26,8 @@ export function Navbar() {
             <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0" data-testid="logo-circle">
               <img src={logoImg} alt="Логотип" className="w-full h-full object-cover" />
             </div>
-            <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75">
-              Марина Ковалевская
+            <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75 leading-snug">
+              Марина<br />Ковалевская
             </span>
           </Link>
 

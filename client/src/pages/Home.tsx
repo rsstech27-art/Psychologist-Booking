@@ -223,71 +223,73 @@ export default function Home() {
 
       {/* Biography and Principles Section */}
       <section className="pt-4 pb-10 md:pt-8 md:pb-20 relative">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="flex flex-col gap-8 md:gap-12 items-start">
-            {/* Biography Block */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4 w-full"
-            >
-              <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Обо мне</h2>
-              <div className="prose prose-lg text-foreground font-light leading-relaxed">
-                <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">Я соединяю бережный психологический подход с четким пониманием того, как устроен современный мир и бизнес. Мы исследуем вашу личную историю, чтобы понять, как она отражается на ваших успехах, отношениях и качестве жизни сегодня.</p>
-                <div className="mt-6">
-                  <div className="glass-panel p-5 md:p-8 rounded-[2rem] md:rounded-[3rem] border-primary/40 bg-white/40 shadow-none">
-                    <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-4 font-semibold">Почему мой опыт работает на вас?</h4>
-                    <div className="space-y-5">
-                      <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
-                        <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Кризисный психолог</strong>
-                        Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Я помогаю не просто выжить в шторм, а выйти из него обновленным.
-                      </p>
-                      <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
-                        <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Бизнес-психолог</strong>
-                        Я понимаю специфику высокого темпа жизни, цену ошибки и груз ответственности руководителя. Я помогаю справляться с трудоголизмом и финансовыми блоками, не теряя человечности.
-                      </p>
-                      <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
-                        <strong className="text-primary block text-xs uppercase tracking-widest mb-2 font-bold opacity-80">Практик интегративного подхода</strong>
-                        Я не верю, что один метод подходит всем. В моем арсенале десятки техник. Это значит, что для работы с «страхом темноты» и для «увеличения дохода в бизнесе» мы выберем разные, но максимально эффективные для вас инструменты.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="space-y-3"
+          >
+            {/* Block 1: About me intro */}
+            <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+              <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-3">Обо мне</p>
+              <p className="text-xl md:text-3xl font-display text-foreground leading-snug">
+                Я соединяю бережный психологический подход с четким пониманием того, как устроен современный мир и бизнес. Мы исследуем вашу личную историю, чтобы понять, как она отражается на ваших успехах, отношениях и качестве жизни сегодня.
+              </p>
+            </div>
 
-            {/* Principles Block */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4 md:space-y-6 w-full"
-            >
-              <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Мои принципы</h2>
-              <div className="grid gap-3 md:gap-4">
+            {/* Block 2: Why my experience */}
+            <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+              <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Почему мой опыт работает на вас?</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {[
                   {
-                    title: "Конфиденциальность и безопасность",
-                    desc: "Ваша история остается только между нами."
+                    tag: "Кризисный психолог",
+                    text: "Я знаю, как работать с «острыми» состояниями: потерей смыслов, разводами, выгоранием и травмами. Помогаю не просто выжить в шторм, а выйти из него обновленным.",
                   },
                   {
-                    title: "Отсутствие оценки",
-                    desc: "Вы можете прийти с любым чувством — виной, стыдом или злостью. Здесь вас поймут, а не осудят."
+                    tag: "Бизнес-психолог",
+                    text: "Понимаю специфику высокого темпа жизни, цену ошибки и груз ответственности руководителя. Помогаю справляться с трудоголизмом и финансовыми блоками, не теряя человечности.",
                   },
                   {
-                    title: "Фокус на ресурсе",
-                    desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
-                  }
-                ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-5 md:p-7 rounded-[2rem] md:rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
-                    <h3 className="text-xs uppercase tracking-[0.2em] mb-3 text-primary/60 font-semibold">{principle.title}</h3>
-                    <p className="text-lg md:text-xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
+                    tag: "Интегративный подход",
+                    text: "Я не верю, что один метод подходит всем. В моем арсенале десятки техник — для каждого запроса мы выбираем максимально эффективный инструмент.",
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-4 space-y-2 hover:border-primary/50 transition-colors duration-300">
+                    <span className="text-xs uppercase tracking-widest text-primary font-bold opacity-80">{item.tag}</span>
+                    <p className="text-sm text-foreground/75 leading-relaxed">{item.text}</p>
                   </div>
                 ))}
               </div>
-            </motion.div>
-          </div>
+            </div>
+
+            {/* Block 3: Principles */}
+            <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 border-primary/40 bg-white/40 shadow-none">
+              <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Мои принципы</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  {
+                    title: "Конфиденциальность",
+                    desc: "Ваша история остается только между нами.",
+                  },
+                  {
+                    title: "Без оценки",
+                    desc: "Вы можете прийти с любым чувством — виной, стыдом или злостью. Здесь вас поймут, а не осудят.",
+                  },
+                  {
+                    title: "Фокус на ресурсе",
+                    desc: "Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно.",
+                  },
+                ].map((principle, i) => (
+                  <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-4 space-y-2 hover:border-primary/50 transition-colors duration-300">
+                    <span className="text-xs uppercase tracking-widest text-primary font-bold opacity-80">{principle.title}</span>
+                    <p className="text-sm text-foreground/75 leading-relaxed">{principle.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
       {/* CTA Section */}
