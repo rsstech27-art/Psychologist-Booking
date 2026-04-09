@@ -18,7 +18,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full glass-panel border-b border-b-white/10">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-6 md:px-12 lg:px-20">
         <div className="flex h-20 items-center justify-between">
 
           {/* Brand: logo circle + name (both mobile & desktop) */}
