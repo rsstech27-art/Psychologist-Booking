@@ -282,7 +282,7 @@ export default function Home() {
                 ].map((principle, i) => (
                   <div key={i} className="glass-panel p-5 md:p-7 rounded-[2rem] md:rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
                     <h3 className="text-xs uppercase tracking-[0.2em] mb-3 text-primary/60 font-semibold">{principle.title}</h3>
-                    <p className="text-2xl md:text-3xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
+                    <p className="text-lg md:text-xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
                   </div>
                 ))}
               </div>
