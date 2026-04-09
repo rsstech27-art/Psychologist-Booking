@@ -43,7 +43,7 @@ import { useCreateBooking } from "@/hooks/use-bookings";
 const bookingFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
   phone: z.string().min(10, "Введите корректный номер телефона"),
-  serviceId: z.coerce.number().min(1, "Выберите услугу"),
+  serviceId: z.coerce.number({ invalid_type_error: "Выберите услугу" }).min(1, "Выберите услугу"),
   sessionType: z.enum(["online", "offline"], {
     required_error: "Выберите тип сессии",
   }),
