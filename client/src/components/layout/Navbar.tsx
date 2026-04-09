@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
+import logoImg from "@assets/Снимок_экрана_2025-11-19_005942_1775735139900.jpg";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -22,7 +23,8 @@ export function Navbar() {
 
           {/* Brand: logo circle + name (both mobile & desktop) */}
           <Link href="/" className="flex items-center gap-3 flex-shrink-0">
-            <div className="w-9 h-9 rounded-full border-2 border-primary/50 bg-primary/10 flex items-center justify-center hover:border-primary transition-colors duration-300" data-testid="logo-circle">
+            <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0" data-testid="logo-circle">
+              <img src={logoImg} alt="Логотип" className="w-full h-full object-cover" />
             </div>
             <span className="text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-75">
               Марина Ковалевская
