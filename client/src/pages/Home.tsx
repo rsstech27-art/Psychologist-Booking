@@ -262,10 +262,10 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="space-y-12 w-full"
+              className="space-y-6 md:space-y-12 w-full"
             >
               <h2 className="text-sm uppercase tracking-[0.3em] text-primary font-medium opacity-70">Мои принципы</h2>
-              <div className="grid gap-8">
+              <div className="grid gap-4 md:gap-8">
                 {[
                   {
                     title: "Конфиденциальность и безопасность",
