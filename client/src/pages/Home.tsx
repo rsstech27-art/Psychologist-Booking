@@ -57,11 +57,11 @@ export default function Home() {
                     className="w-full h-full object-cover" 
                   />
                 </div>
-                <div className="flex flex-col text-left">
-                  <h1 className="text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance mb-6">
+                <div className="flex flex-col text-center md:text-left">
+                  <h1 className="text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-display font-medium text-foreground leading-[1.1] text-balance mb-6">
                     Марина Ковалевская
                   </h1>
-                  <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl text-balance font-light">
+                  <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl text-balance font-light">
                     Профессиональная психологическая поддержка. Помощь в преодолении тревоги, стресса и поиске гармонии в жизни.
                   </p>
                 </div>
@@ -125,10 +125,10 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.35, ease: "easeInOut" }}
-                    className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none"
+                    className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none"
                   >
                     <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">Личная работа — в глубину</p>
-                    <p className="text-2xl md:text-3xl font-display text-foreground leading-snug mb-10 max-w-3xl">
+                    <p className="text-xl md:text-3xl font-display text-foreground leading-snug mb-8 max-w-3xl">
                       Индивидуальная психотерапия помогает разобраться с тревогой, страхами, отношениями, потерями и жизненными кризисами. Мы работаем с корнями — не с симптомами.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">
@@ -158,33 +158,33 @@ export default function Home() {
                     className="space-y-6"
                   >
                     {/* Block 1: Header */}
-                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
                       <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">13+ лет опыта в HR</p>
-                      <h3 className="text-3xl md:text-4xl font-display text-foreground leading-snug mb-4">
+                      <h3 className="text-2xl md:text-4xl font-display text-foreground leading-snug mb-4">
                         Коучинг для тех, кто принимает решения.
                       </h3>
-                      <p className="text-lg md:text-xl text-foreground/70 font-light leading-relaxed">
+                      <p className="text-base md:text-xl text-foreground/70 font-light leading-relaxed">
                         Помогаю лидерам сохранять устойчивость и находить сильные решения в условиях неопределенности.
                       </p>
                     </div>
 
                     {/* Block 2: Who I work with */}
-                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
                       <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-4">С кем я работаю</p>
-                      <h3 className="text-2xl md:text-3xl font-display text-foreground leading-snug mb-4">
+                      <h3 className="text-xl md:text-3xl font-display text-foreground leading-snug mb-4">
                         Ваша роль — управлять. Моя — поддерживать.
                       </h3>
-                      <p className="text-lg text-foreground/70 font-light leading-relaxed">
+                      <p className="text-base md:text-lg text-foreground/70 font-light leading-relaxed">
                         Я работаю с руководителями — от начинающих до ТОП-лидеров. С теми, кто несет ответственность за результат и часто остается с этой ответственностью один на один.
                       </p>
                     </div>
 
                     {/* Block 3: Typical requests */}
-                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
-                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-8">Типичные запросы</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-6">Типичные запросы</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
                         {coachingRequests.map((req, i) => (
-                          <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-5 space-y-2 hover:border-primary/50 transition-colors duration-300">
+                          <div key={i} className="bg-white/60 border border-primary/20 rounded-2xl p-4 md:p-5 space-y-2 hover:border-primary/50 transition-colors duration-300">
                             <span className="text-xs uppercase tracking-widest text-primary font-bold opacity-80">{req.tag}</span>
                             <p className="text-sm text-foreground/75 leading-relaxed">{req.text}</p>
                           </div>
@@ -193,9 +193,9 @@ export default function Home() {
                     </div>
 
                     {/* Block 4: Results */}
-                    <div className="glass-panel rounded-[3rem] p-10 md:p-16 border-primary/40 bg-white/40 shadow-none">
-                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-8">Что изменится после нашей работы</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                    <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border-primary/40 bg-white/40 shadow-none">
+                      <p className="text-xs uppercase tracking-[0.25em] text-primary/60 font-semibold mb-6">Что изменится после нашей работы</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 mb-8 md:mb-10">
                         {coachingResults.map((res, i) => (
                           <div key={i} className="flex gap-4 items-start">
                             <span className="text-primary font-display text-3xl font-medium leading-none mt-1 opacity-40 select-none">0{i + 1}</span>
@@ -236,7 +236,7 @@ export default function Home() {
               <div className="prose prose-lg text-foreground font-light leading-relaxed">
                 <p className="text-2xl md:text-3xl font-display text-foreground leading-snug">Я соединяю бережный психологический подход с четким пониманием того, как устроен современный мир и бизнес. Мы исследуем вашу личную историю, чтобы понять, как она отражается на ваших успехах, отношениях и качестве жизни сегодня.</p>
                 <div className="space-y-6 mt-12">
-                  <div className="glass-panel p-8 md:p-10 rounded-[3rem] border-primary/40 bg-white/40 shadow-none">
+                  <div className="glass-panel p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border-primary/40 bg-white/40 shadow-none">
                     <h4 className="text-xs uppercase tracking-[0.2em] text-primary/60 mb-6 font-semibold">Почему мой опыт работает на вас?</h4>
                     <div className="space-y-8">
                       <p className="text-xl md:text-2xl font-display leading-relaxed text-foreground">
@@ -280,7 +280,7 @@ export default function Home() {
                     desc: "Мы не будем годами «копаться в прошлом». Моя цель — чтобы вы как можно быстрее почувствовали в себе силы действовать самостоятельно."
                   }
                 ].map((principle, i) => (
-                  <div key={i} className="glass-panel p-8 md:p-10 rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
+                  <div key={i} className="glass-panel p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border-primary/30 bg-white/40 hover:border-primary/50 transition-all duration-500 shadow-none group">
                     <h3 className="text-xs uppercase tracking-[0.2em] mb-4 text-primary/60 font-semibold">{principle.title}</h3>
                     <p className="text-2xl md:text-3xl font-display text-foreground leading-snug group-hover:text-primary transition-colors">{principle.desc}</p>
                   </div>
@@ -293,7 +293,7 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-20 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="glass-panel rounded-[3rem] p-16 md:p-20 text-center relative overflow-hidden border-primary/40">
+          <div className="glass-panel rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden border-primary/40">
             {/* Оранжевое свечение как на референсе снизу */}
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-primary/20 blur-[120px] rounded-full translate-y-1/2 z-0" />
             

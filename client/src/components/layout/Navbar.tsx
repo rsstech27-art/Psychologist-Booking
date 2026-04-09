@@ -1,13 +1,12 @@
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Leaf } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-import logoImg from "@assets/Снимок_экрана_2025-11-19_005942_1772014501871.jpg";
-
-import avatarImg from "@assets/photo_5258190085696459896_y_1772021882350.jpg";
+import { AnimatePresence, motion } from "framer-motion";
 
 export function Navbar() {
   const [location] = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
     { href: "/", label: "Главная" },
@@ -17,13 +16,14 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full glass-panel border-b-white/10 border-b">
+    <header className="sticky top-0 z-50 w-full glass-panel border-b border-b-white/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-24 items-center justify-between">
+        <div className="flex h-20 items-center justify-between">
+          {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-12">
             {navLinks.map((link) => (
-              <Link 
-                key={link.href} 
+              <Link
+                key={link.href}
                 href={link.href}
                 className={`text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 hover:text-primary ${
                   location === link.href ? "text-primary scale-105" : "text-foreground opacity-60"
@@ -34,15 +34,63 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center">
+          {/* Mobile: logo-like spacer + burger */}
+          <Link href="/" className="md:hidden text-xs font-semibold tracking-[0.15em] uppercase text-foreground opacity-70">
+            Марина Ковалевская
+          </Link>
+
+          <div className="flex items-center gap-3">
             <Link href="/book" className="hidden sm:block">
-              <Button className="rounded-full px-8 h-12 bg-primary text-primary-foreground shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-500 font-semibold uppercase tracking-wider text-[10px]">
+              <Button className="rounded-full px-8 h-11 bg-primary text-primary-foreground shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-500 font-semibold uppercase tracking-wider text-[10px]">
                 Записаться
               </Button>
             </Link>
+
+            {/* Burger button — mobile only */}
+            <button
+              className="md:hidden p-2 rounded-full hover:bg-primary/10 transition-colors"
+              onClick={() => setMobileOpen((v) => !v)}
+              data-testid="button-mobile-menu"
+              aria-label="Меню"
+            >
+              {mobileOpen ? <X className="w-5 h-5 text-foreground" /> : <Menu className="w-5 h-5 text-foreground" />}
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile dropdown */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="md:hidden overflow-hidden border-t border-white/10 bg-background/95 backdrop-blur-md"
+          >
+            <nav className="flex flex-col px-6 py-4 gap-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-3 text-sm font-semibold tracking-[0.15em] uppercase transition-all duration-200 border-b border-white/10 last:border-0 ${
+                    location === link.href ? "text-primary" : "text-foreground opacity-60"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link href="/book" onClick={() => setMobileOpen(false)}>
+                <Button className="rounded-full w-full mt-3 h-12 bg-primary text-primary-foreground font-semibold uppercase tracking-wider text-xs">
+                  Записаться
+                </Button>
+              </Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
