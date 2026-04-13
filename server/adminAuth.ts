@@ -47,5 +47,5 @@ export function handleAdminLogin(req: Request, res: Response) {
   if (typeof token === "string" && safeTokenCompare(token, ADMIN_TOKEN!)) {
     return res.json({ ok: true });
   }
-  return res.status(401).json({ message: "Неверный токен доступа" });
+  return res.status(401).json({ message: "Неверный пароль" });
 }

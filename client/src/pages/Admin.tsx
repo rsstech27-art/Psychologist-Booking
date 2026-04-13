@@ -41,7 +41,7 @@ function AdminLoginScreen({
           </div>
           <div className="text-center">
             <h1 className="text-2xl font-display font-semibold tracking-tight mb-2">Личный кабинет</h1>
-            <p className="text-muted-foreground text-sm font-light">Введите токен для доступа к панели управления</p>
+            <p className="text-muted-foreground text-sm font-light">Введите пароль для доступа к панели управления</p>
           </div>
         </div>
 
@@ -51,9 +51,9 @@ function AdminLoginScreen({
               type={showToken ? "text" : "password"}
               value={token}
               onChange={(e) => setToken(e.target.value)}
-              placeholder="Токен доступа"
+              placeholder="Пароль"
               data-testid="input-admin-token"
-              className="w-full h-14 px-5 pr-14 rounded-2xl bg-white/5 border border-white/10 text-sm font-mono focus:outline-none focus:border-primary/50 focus:bg-white/8 transition-all placeholder:text-muted-foreground/50"
+              className="w-full h-14 px-5 pr-14 rounded-2xl bg-white/5 border border-white/10 text-sm focus:outline-none focus:border-primary/50 focus:bg-white/8 transition-all placeholder:text-muted-foreground/50"
               autoFocus
             />
             <button

@@ -23,7 +23,7 @@ export function useAdminAuth() {
         setIsAuthenticated(true);
       } else {
         const data = await res.json().catch(() => ({}));
-        setError(data.message ?? "Неверный токен доступа");
+        setError(data.message ?? "Неверный пароль");
       }
     } catch {
       setError("Ошибка соединения с сервером");
