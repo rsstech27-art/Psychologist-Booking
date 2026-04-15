@@ -51,12 +51,14 @@ export async function sendBookingNotification(booking: {
     </div>
   `;
 
+  console.log(`[mailer] Sending admin notification to ${TO} for booking: ${booking.name}`);
   await transporter.sendMail({
     from: `"Сайт Марины Ковалевской" <${FROM}>`,
     to: TO,
     subject: `Новая запись: ${booking.name} — ${dateStr}`,
     html,
   });
+  console.log(`[mailer] Admin notification sent OK`);
 }
 
 export async function sendClientConfirmation(booking: {
@@ -113,10 +115,12 @@ export async function sendClientConfirmation(booking: {
     </div>
   `;
 
+  console.log(`[mailer] Sending client confirmation to ${booking.email}`);
   await transporter.sendMail({
     from: `"Марина Ковалевская" <${FROM}>`,
     to: booking.email,
     subject: `Подтверждение записи — ${dateStr}`,
     html,
   });
+  console.log(`[mailer] Client confirmation sent OK to ${booking.email}`);
 }
