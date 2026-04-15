@@ -245,6 +245,7 @@ export async function registerRoutes(
           date: booking.date,
           sessionType: booking.sessionType,
           serviceName: service?.name,
+          durationMinutes: service?.durationMinutes,
         }).catch(err => console.error("[mailer] Failed to send client confirmation:", err));
       }
     } catch (err) {

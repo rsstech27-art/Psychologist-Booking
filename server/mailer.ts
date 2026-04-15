@@ -67,8 +67,13 @@ export async function sendClientConfirmation(booking: {
   date: Date | string;
   sessionType: string;
   serviceName?: string;
+  durationMinutes?: number;
 }) {
-  const dateStr = new Date(booking.date).toLocaleString("ru-RU", {
+  const start = new Date(booking.date);
+  const duration = booking.durationMinutes ?? 60;
+  const end = new Date(start.getTime() + duration * 60 * 1000);
+
+  const dateStr = start.toLocaleString("ru-RU", {
     day: "2-digit",
     month: "long",
     year: "numeric",
@@ -78,6 +83,37 @@ export async function sendClientConfirmation(booking: {
   });
 
   const sessionLabel = booking.sessionType === "online" ? "Онлайн" : "Очно (в кабинете)";
+
+  // Format date for ICS (UTC): YYYYMMDDTHHMMSSZ
+  const fmtIcs = (d: Date) =>
+    d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+  // Google Calendar link
+  const gcTitle = encodeURIComponent("Сессия с психологом Мариной Ковалевской");
+  const gcDetails = encodeURIComponent(
+    `${booking.serviceName ? booking.serviceName + " · " : ""}${sessionLabel}`
+  );
+  const gcDates = `${fmtIcs(start)}/${fmtIcs(end)}`;
+  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gcTitle}&dates=${gcDates}&details=${gcDetails}`;
+
+  // ICS file content
+  const uid = `booking-${start.getTime()}@marina-kovalevskaya.ru`;
+  const icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Marina Kovalevskaya//Psychology//RU",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${uid}`,
+    `DTSTAMP:${fmtIcs(new Date())}`,
+    `DTSTART:${fmtIcs(start)}`,
+    `DTEND:${fmtIcs(end)}`,
+    `SUMMARY:Сессия с психологом Мариной Ковалевской`,
+    `DESCRIPTION:${booking.serviceName ? booking.serviceName + " · " : ""}${sessionLabel}`,
+    `ORGANIZER;CN=Марина Ковалевская:mailto:${FROM}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; background: #fdf8f5; border-radius: 16px;">
@@ -91,6 +127,10 @@ export async function sendClientConfirmation(booking: {
             <td style="padding: 8px 0; font-weight: bold; color: #7c3f2b; font-size: 15px;">${dateStr}</td>
           </tr>
           <tr>
+            <td style="padding: 8px 0; color: #888; font-size: 13px;">Продолжительность</td>
+            <td style="padding: 8px 0; font-size: 14px;">${duration} минут</td>
+          </tr>
+          <tr>
             <td style="padding: 8px 0; color: #888; font-size: 13px;">Формат</td>
             <td style="padding: 8px 0; font-size: 14px;">${sessionLabel}</td>
           </tr>
@@ -98,9 +138,23 @@ export async function sendClientConfirmation(booking: {
         </table>
       </div>
 
-      <p style="color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+      <p style="color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 24px;">
         Пожалуйста, приходите вовремя — это позволяет нам с уважением относиться к времени друг друга и провести сессию в полном объёме.
       </p>
+
+      <div style="margin-bottom: 28px;">
+        <p style="color: #555; font-size: 13px; margin-bottom: 12px; font-weight: bold;">Добавить в календарь:</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="${googleCalUrl}" target="_blank"
+            style="display: inline-block; background: #4285F4; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: bold;">
+            📅 Google Calendar
+          </a>
+          <span style="display: inline-block; background: #7c3f2b; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: bold;">
+            📎 Файл .ics во вложении — откройте его, чтобы добавить в календарь телефона
+          </span>
+        </div>
+      </div>
+
       <p style="color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 28px;">
         Если у вас возникли вопросы или вам необходимо перенести запись — пожалуйста, свяжитесь со мной заблаговременно.
       </p>
@@ -121,6 +175,13 @@ export async function sendClientConfirmation(booking: {
     to: booking.email,
     subject: `Подтверждение записи — ${dateStr}`,
     html,
+    attachments: [
+      {
+        filename: "session.ics",
+        content: icsContent,
+        contentType: "text/calendar; charset=utf-8; method=PUBLISH",
+      },
+    ],
   });
   console.log(`[mailer] Client confirmation sent OK to ${booking.email}`);
 }
