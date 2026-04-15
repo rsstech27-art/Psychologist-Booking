@@ -2,7 +2,7 @@ import { useBookings, useUpdateBookingStatus } from "@/hooks/use-bookings";
 import { useServices } from "@/hooks/use-services";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
-import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save } from "lucide-react";
+import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +11,7 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { BlogManager } from "@/components/BlogManager";
 import { ScheduleManager } from "@/components/ScheduleManager";
+import { ServicesManager } from "@/components/ServicesManager";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -385,9 +386,10 @@ export default function Admin() {
                 <p className="text-xl text-muted-foreground font-light tracking-wide italic">Ваш профессиональный пульт управления практикой</p>
               </div>
               
-              <TabsList className="grid w-full md:w-auto grid-cols-4 rounded-2xl p-1 glass-panel border-white/5 h-14">
+              <TabsList className="grid w-full md:w-auto grid-cols-5 rounded-2xl p-1 glass-panel border-white/5 h-14">
                 <TabsTrigger value="bookings" className="rounded-xl flex items-center gap-2"><CalendarCheck className="w-4 h-4" /> Календарь</TabsTrigger>
                 <TabsTrigger value="schedule" className="rounded-xl flex items-center gap-2"><Clock className="w-4 h-4" /> Расписание</TabsTrigger>
+                <TabsTrigger value="services" className="rounded-xl flex items-center gap-2"><Briefcase className="w-4 h-4" /> Услуги</TabsTrigger>
                 <TabsTrigger value="blog" className="rounded-xl flex items-center gap-2"><FileText className="w-4 h-4" /> Блог</TabsTrigger>
                 <TabsTrigger value="documents" className="rounded-xl flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> Документы</TabsTrigger>
               </TabsList>
@@ -411,6 +413,12 @@ export default function Admin() {
             <TabsContent value="schedule" className="mt-0 outline-none">
               <div className="animate-fade-in-up">
                 <ScheduleManager />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="services" className="mt-0 outline-none">
+              <div className="animate-fade-in-up">
+                <ServicesManager />
               </div>
             </TabsContent>
 
