@@ -132,15 +132,19 @@ export default function Book() {
   if (isSuccess) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center p-4">
-        <Card className="max-w-md w-full p-12 text-center rounded-[3rem] glass-panel border-primary/20 animate-fade-in-up">
+        <Card className="max-w-lg w-full p-12 text-center rounded-[3rem] glass-panel border-primary/20 animate-fade-in-up">
           <div className="w-24 h-24 bg-primary/20 text-primary rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-primary/20">
             <CheckCircle2 className="w-12 h-12" />
           </div>
-          <h2 className="text-4xl font-display font-semibold mb-6 text-foreground">Заявка принята</h2>
-          <p className="text-muted-foreground mb-10 text-lg font-light leading-relaxed">
-            Спасибо за доверие. Я рассмотрю вашу заявку и свяжусь с вами в течение 24 часов для подтверждения времени.
+          <h2 className="text-4xl font-display font-semibold mb-4 text-foreground">Спасибо, что решились</h2>
+          <p className="text-primary/80 font-medium mb-6 text-base tracking-wide uppercase text-sm">Ваша заявка принята</p>
+          <p className="text-muted-foreground mb-4 text-lg font-light leading-relaxed">
+            Это важный шаг — и я рада, что вы его сделали. 
           </p>
-          <Button 
+          <p className="text-muted-foreground mb-10 text-lg font-light leading-relaxed">
+            Я лично рассмотрю вашу заявку и свяжусь с вами в течение 24 часов, чтобы подтвердить время и ответить на любые вопросы.
+          </p>
+          <Button
             className="w-full rounded-2xl h-16 text-lg bg-primary text-primary-foreground hover:scale-105 transition-transform"
             onClick={() => setLocation("/")}
           >

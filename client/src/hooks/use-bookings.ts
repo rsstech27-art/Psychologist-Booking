@@ -50,13 +50,13 @@ export function useCreateBooking() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.bookings.list.path] });
       toast({
-        title: "Заявка отправлена",
-        description: "Ваш запрос принят. Мы свяжемся с вами в ближайшее время.",
+        title: "Заявка принята 🤍",
+        description: "Спасибо, что доверились. Марина свяжется с вами в течение 24 часов.",
       });
     },
     onError: (error: Error) => {
       toast({
-        title: "Ошибка записи",
+        title: "Не удалось отправить заявку",
         description: error.message,
         variant: "destructive",
       });
