@@ -216,9 +216,10 @@ export default function Admin() {
           const dayBookings = getDayBookings(day);
           const isToday = isSameDay(day, new Date());
           return (
-            <div key={day.toString()} className={cn(
-              "flex flex-col min-h-[220px] rounded-[2rem] p-6 border transition-all duration-500",
-              isToday ? "bg-primary/10 border-primary/40 shadow-2xl shadow-primary/10" : "glass-panel border-white/5"
+            <div key={day.toString()} onClick={() => { setViewDate(day); setViewType("day"); }} className={cn(
+              "flex flex-col min-h-[220px] rounded-[2rem] p-6 border transition-all duration-500 cursor-pointer active:scale-95",
+              isToday ? "bg-primary/10 border-primary/40 shadow-2xl shadow-primary/10 hover:border-primary/60" : "glass-panel border-white/5 hover:border-primary/30 hover:bg-white/5",
+              dayBookings.length > 0 && !isToday && "hover:border-red-400/40"
             )}>
               <div className="text-center mb-6">
                 <p className="text-[10px] uppercase tracking-[0.2em] opacity-50 mb-2">{format(day, "eee", { locale: ru })}</p>
