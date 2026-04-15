@@ -57,7 +57,7 @@ export function PostReactions({ postId }: { postId: number }) {
   };
 
   return (
-    <div className="flex items-center gap-2 flex-wrap" data-testid="post-reactions">
+    <div className="flex items-center gap-1.5 flex-wrap" data-testid="post-reactions">
       {REACTIONS.map(({ type, emoji, label }) => {
         const count = counts?.[type] ?? 0;
         const isVoted = voted === type;
@@ -71,7 +71,7 @@ export function PostReactions({ postId }: { postId: number }) {
             title={voted ? (isVoted ? "Ваша реакция" : label) : label}
             data-testid={`reaction-${type}`}
             className={[
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-all duration-200 select-none",
+              "flex items-center gap-1 px-2.5 py-1 rounded-full border text-sm transition-all duration-200 select-none",
               voted
                 ? isVoted
                   ? "border-primary bg-primary/10 text-primary font-medium"

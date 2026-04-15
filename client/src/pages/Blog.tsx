@@ -47,7 +47,7 @@ export default function Blog() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex-shrink-0 flex items-center justify-between py-7 border-b border-border"
+          className="flex-shrink-0 flex items-center justify-between py-4 border-b border-border"
         >
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-1.5">Блог</p>
@@ -80,10 +80,10 @@ export default function Blog() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.08, duration: 0.45, ease: "easeOut" }}
-                  className="py-10 group"
+                  className="py-6 group"
                 >
-                  <div className="flex items-center gap-3 mb-5">
-                    <img src={avatarSrc} alt="Марина Ковалевская" className="w-9 h-9 rounded-full object-cover border border-primary/20 flex-shrink-0" />
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <img src={avatarSrc} alt="Марина Ковалевская" className="w-8 h-8 rounded-full object-cover border border-primary/20 flex-shrink-0" />
                     <div>
                       <p className="text-sm font-medium leading-none mb-0.5">Марина Ковалевская</p>
                       <p className="text-xs text-muted-foreground">
@@ -95,18 +95,18 @@ export default function Blog() {
                   </div>
 
                   <Link href={`/blog/${post.id}`}>
-                    <h2 className="text-2xl md:text-3xl font-display font-semibold leading-tight mb-4 group-hover:text-primary transition-colors duration-300 cursor-pointer">
+                    <h2 className="text-xl md:text-2xl font-display font-semibold leading-tight mb-2 group-hover:text-primary transition-colors duration-300 cursor-pointer">
                       {post.title}
                     </h2>
                   </Link>
 
                   {post.excerpt && (
-                    <p className="text-foreground/70 font-light leading-relaxed mb-6 text-[15px]">
+                    <p className="text-foreground/70 font-light leading-relaxed mb-3 text-[14px]">
                       {post.excerpt}
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
                     <PostReactions postId={post.id} />
                     <Link href={`/blog/${post.id}`}>
                       <button
@@ -124,7 +124,7 @@ export default function Blog() {
           )}
         </div>
 
-        <div className="flex-shrink-0 py-5 border-t border-border text-center">
+        <div className="flex-shrink-0 py-3 border-t border-border text-center">
           <Link href="/book">
             <Button className="rounded-full px-8 bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:shadow-primary/30 transition-shadow">
               Записаться на консультацию
