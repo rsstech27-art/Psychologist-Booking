@@ -47,7 +47,7 @@ export default function Blog() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex-shrink-0 flex items-center justify-between py-4 border-b border-border"
+          className="flex-shrink-0 flex items-center justify-between pt-2 pb-4 border-b border-border"
         >
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-1.5">Блог</p>
