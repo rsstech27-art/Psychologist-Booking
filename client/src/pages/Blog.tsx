@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
+import avatarSrc from "@assets/photo_5258190085696459896_y_—_копия_1776284985055.jpg";
 
 function readingTime(text: string) {
   const words = text.trim().split(/\s+/).length;
@@ -51,9 +52,7 @@ export default function Blog() {
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-1.5">Блог</p>
             <h1 className="text-3xl font-display font-semibold">Психология в жизни</h1>
           </div>
-          <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center border border-primary/20 flex-shrink-0">
-            <span className="text-primary font-display font-semibold text-sm">МК</span>
-          </div>
+          <img src={avatarSrc} alt="Марина Ковалевская" className="w-12 h-12 rounded-full object-cover border border-primary/20 flex-shrink-0" />
         </motion.div>
 
         <div
@@ -83,9 +82,7 @@ export default function Blog() {
                   className="py-10 group"
                 >
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-9 h-9 rounded-full bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
-                      <span className="text-primary font-semibold text-[11px] font-display">МК</span>
-                    </div>
+                    <img src={avatarSrc} alt="Марина Ковалевская" className="w-9 h-9 rounded-full object-cover border border-primary/20 flex-shrink-0" />
                     <div>
                       <p className="text-sm font-medium leading-none mb-0.5">Марина Ковалевская</p>
                       <p className="text-xs text-muted-foreground">

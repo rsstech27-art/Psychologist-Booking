@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, Share2, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
+import avatarSrc from "@assets/photo_5258190085696459896_y_—_копия_1776284985055.jpg";
 
 function readingTime(text: string) {
   const words = text.trim().split(/\s+/).length;
@@ -79,9 +80,7 @@ export default function BlogPost() {
           </Link>
 
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-full bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
-              <span className="text-primary font-semibold text-xs font-display">МК</span>
-            </div>
+            <img src={avatarSrc} alt="Марина Ковалевская" className="w-10 h-10 rounded-full object-cover border border-primary/20 flex-shrink-0" />
             <div>
               <p className="text-sm font-medium leading-none mb-0.5">Марина Ковалевская</p>
               <p className="text-xs text-muted-foreground">
