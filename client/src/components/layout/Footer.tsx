@@ -1,6 +1,5 @@
 import { MapPin, Phone } from "lucide-react";
 import { Link } from "wouter";
-import { SiTelegram } from "react-icons/si";
 
 export function Footer() {
   return (
@@ -50,7 +49,6 @@ export function Footer() {
                   className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mt-1"
                   data-testid="link-telegram"
                 >
-                  <SiTelegram className="w-4 h-4" />
                   Telegram
                 </a>
               </li>
