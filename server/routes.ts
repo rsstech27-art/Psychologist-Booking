@@ -362,6 +362,27 @@ export async function registerRoutes(
     res.status(204).end();
   });
 
+  // ─── Post reactions ───────────────────────────────────────────────────────
+
+  app.get("/api/posts/:id/reactions", async (req, res) => {
+    const id = Number(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Неверный id" });
+    const counts = await storage.getReactions(id);
+    res.json(counts);
+  });
+
+  app.post("/api/posts/:id/reactions/:type", publicLimiter, async (req, res) => {
+    const { REACTION_TYPES } = await import("@shared/schema");
+    const id = Number(req.params.id);
+    const type = req.params.type;
+    if (isNaN(id)) return res.status(400).json({ message: "Неверный id" });
+    if (!(REACTION_TYPES as readonly string[]).includes(type)) {
+      return res.status(400).json({ message: "Неверный тип реакции" });
+    }
+    const counts = await storage.addReaction(id, type as any);
+    res.json(counts);
+  });
+
   // ─── Site Documents (privacy policy, consent) ─────────────────────────────
 
   app.get("/api/documents/:key", async (req, res) => {

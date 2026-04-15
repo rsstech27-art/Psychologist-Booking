@@ -1,6 +1,7 @@
 import { db } from "./db";
 import {
-  services, bookings, therapistSettings, posts, siteDocuments,
+  services, bookings, therapistSettings, posts, siteDocuments, postReactions,
+  REACTION_TYPES,
   type CreateBookingRequest,
   type UpdateBookingRequest,
   type ServiceResponse,
@@ -10,8 +11,10 @@ import {
   type Post,
   type InsertPost,
   type SiteDocument,
+  type ReactionType,
+  type ReactionCounts,
 } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 
 export interface IStorage {
   getServices(): Promise<ServiceResponse[]>;
@@ -34,6 +37,9 @@ export interface IStorage {
 
   getDocument(key: string): Promise<SiteDocument | undefined>;
   upsertDocument(key: string, content: string): Promise<SiteDocument>;
+
+  getReactions(postId: number): Promise<ReactionCounts>;
+  addReaction(postId: number, type: ReactionType): Promise<ReactionCounts>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -127,6 +133,24 @@ export class DatabaseStorage implements IStorage {
       .onConflictDoUpdate({ target: siteDocuments.key, set: { content, updatedAt: new Date() } })
       .returning();
     return doc;
+  }
+
+  async getReactions(postId: number): Promise<ReactionCounts> {
+    const rows = await db.select().from(postReactions).where(eq(postReactions.postId, postId));
+    const counts = Object.fromEntries(REACTION_TYPES.map(t => [t, 0])) as ReactionCounts;
+    for (const row of rows) counts[row.type as ReactionType] = row.count;
+    return counts;
+  }
+
+  async addReaction(postId: number, type: ReactionType): Promise<ReactionCounts> {
+    await db
+      .insert(postReactions)
+      .values({ postId, type, count: 1 })
+      .onConflictDoUpdate({
+        target: [postReactions.postId, postReactions.type],
+        set: { count: sql`${postReactions.count} + 1` },
+      });
+    return this.getReactions(postId);
   }
 }
 

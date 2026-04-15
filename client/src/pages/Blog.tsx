@@ -6,6 +6,7 @@ import { ArrowUpRight, BookOpen } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import avatarSrc from "@assets/photo_5258190085696459896_y_—_копия_1776284985055.jpg";
+import { PostReactions } from "@/components/PostReactions";
 
 function readingTime(text: string) {
   const words = text.trim().split(/\s+/).length;
@@ -105,15 +106,18 @@ export default function Blog() {
                     </p>
                   )}
 
-                  <Link href={`/blog/${post.id}`}>
-                    <button
-                      className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:gap-3 transition-all duration-200"
-                      data-testid={`link-read-more-${post.id}`}
-                    >
-                      Читать статью
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
-                  </Link>
+                  <div className="flex items-center justify-between gap-4 flex-wrap">
+                    <PostReactions postId={post.id} />
+                    <Link href={`/blog/${post.id}`}>
+                      <button
+                        className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:gap-3 transition-all duration-200 flex-shrink-0"
+                        data-testid={`link-read-more-${post.id}`}
+                      >
+                        Читать статью
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
+                    </Link>
+                  </div>
                 </motion.article>
               ))}
             </div>

@@ -1,4 +1,4 @@
-import { pgSchema, text, serial, integer, timestamp, jsonb, boolean } from "drizzle-orm/pg-core";
+import { pgSchema, text, serial, integer, timestamp, jsonb, boolean, primaryKey } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -49,6 +49,18 @@ export const posts = marinaSchema.table("posts", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
+
+export const REACTION_TYPES = ["happy", "fire", "sad", "angry"] as const;
+export type ReactionType = typeof REACTION_TYPES[number];
+
+export const postReactions = marinaSchema.table("post_reactions", {
+  postId: integer("post_id").references(() => posts.id, { onDelete: "cascade" }).notNull(),
+  type: text("type", { enum: REACTION_TYPES }).notNull(),
+  count: integer("count").default(0).notNull(),
+}, (t) => [primaryKey({ columns: [t.postId, t.type] })]);
+
+export type PostReaction = typeof postReactions.$inferSelect;
+export type ReactionCounts = Record<ReactionType, number>;
 
 export const siteDocuments = marinaSchema.table("site_documents", {
   key: text("key").primaryKey(),

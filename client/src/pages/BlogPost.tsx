@@ -6,6 +6,7 @@ import { ChevronLeft, Share2, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import avatarSrc from "@assets/photo_5258190085696459896_y_—_копия_1776284985055.jpg";
+import { PostReactions } from "@/components/PostReactions";
 
 function readingTime(text: string) {
   const words = text.trim().split(/\s+/).length;
@@ -122,7 +123,12 @@ export default function BlogPost() {
             ))}
           </div>
 
-          <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+          <div className="mt-10 pt-8 border-t border-border">
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium mb-4">Ваша реакция</p>
+            <PostReactions postId={post.id} />
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <button
               onClick={handleShare}
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
