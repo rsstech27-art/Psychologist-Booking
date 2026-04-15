@@ -1,7 +1,7 @@
-import { useBookings, useUpdateBookingStatus } from "@/hooks/use-bookings";
+import { useBookings } from "@/hooks/use-bookings";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
-import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase } from "lucide-react";
+import { Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -122,15 +122,10 @@ export default function Admin() {
   });
 
   const { data: bookings, isLoading: isLoadingBookings } = useBookings();
-  const { mutate: updateBookingStatus } = useUpdateBookingStatus();
 
   if (!isAuthenticated) {
     return <AdminLoginScreen onLogin={login} isLoading={authLoading} error={authError} />;
   }
-
-  const handleStatusChange = (id: number, status: "confirmed" | "rejected") => {
-    updateBookingStatus({ id, status });
-  };
 
   const getDayBookings = (date: Date) => {
     return bookings?.filter(b => isSameDay(new Date(b.date), date)) || [];
@@ -300,41 +295,6 @@ export default function Admin() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row md:flex-col gap-4 w-full md:w-auto">
-            {booking.status === "pending" && (
-              <>
-                <Button 
-                  size="lg"
-                  className="rounded-2xl flex-1 bg-green-500/20 text-green-500 hover:bg-green-500 hover:text-white border-green-500/30 h-14"
-                  onClick={() => handleStatusChange(booking.id, "confirmed")}
-                >
-                  <Check className="w-5 h-5 mr-3" /> Подтвердить
-                </Button>
-                <Button 
-                  size="lg"
-                  variant="outline"
-                  className="rounded-2xl flex-1 border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white h-14"
-                  onClick={() => handleStatusChange(booking.id, "rejected")}
-                >
-                  <X className="w-5 h-5 mr-3" /> Отклонить
-                </Button>
-              </>
-            )}
-            {booking.status === "confirmed" && (
-              <Button 
-                size="lg"
-                className="rounded-2xl bg-blue-500/20 text-blue-500 hover:bg-blue-500 hover:text-white border-blue-500/30 h-14"
-                onClick={() => handleStatusChange(booking.id, "completed")}
-              >
-                <Check className="w-5 h-5 mr-3" /> Завершить
-              </Button>
-            )}
-            {(booking.status !== "pending" && booking.status !== "confirmed") && (
-              <div className="text-center text-muted-foreground opacity-30 italic p-4 border border-dashed border-white/10 rounded-2xl">
-                Архивная запись
-              </div>
-            )}
-          </div>
         </div>
       </Card>
     );
