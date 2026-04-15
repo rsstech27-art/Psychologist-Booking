@@ -1,14 +1,22 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, buildUrl } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
-import { z } from "zod";
+import { adminTokenStore } from "@/lib/queryClient";
+
+function authHeaders(): Record<string, string> {
+  const token = adminTokenStore.get();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 export function usePosts(includeUnpublished = false) {
   return useQuery({
     queryKey: [api.posts.list.path, includeUnpublished],
     queryFn: async () => {
       const url = `${api.posts.list.path}${includeUnpublished ? '?includeUnpublished=true' : ''}`;
-      const res = await fetch(url);
+      const res = await fetch(url, {
+        headers: includeUnpublished ? authHeaders() : {},
+        credentials: "include",
+      });
       if (!res.ok) throw new Error("Failed to fetch posts");
       return res.json() as Promise<any[]>;
     },
@@ -36,7 +44,8 @@ export function useCreatePost() {
     mutationFn: async (data: any) => {
       const res = await fetch(api.posts.create.path, {
         method: api.posts.create.method,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
+        credentials: "include",
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Failed to create post");
@@ -45,6 +54,9 @@ export function useCreatePost() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.posts.list.path] });
       toast({ title: "Пост создан", description: "Ваша запись успешно сохранена." });
+    },
+    onError: () => {
+      toast({ title: "Ошибка", description: "Не удалось создать статью.", variant: "destructive" });
     },
   });
 }
@@ -58,7 +70,8 @@ export function useUpdatePost() {
       const url = buildUrl(api.posts.update.path, { id });
       const res = await fetch(url, {
         method: api.posts.update.method,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
+        credentials: "include",
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Failed to update post");
@@ -66,7 +79,10 @@ export function useUpdatePost() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.posts.list.path] });
-      toast({ title: "Пост обновлен", description: "Изменения успешно сохранены." });
+      toast({ title: "Пост обновлён", description: "Изменения успешно сохранены." });
+    },
+    onError: () => {
+      toast({ title: "Ошибка", description: "Не удалось обновить статью.", variant: "destructive" });
     },
   });
 }
@@ -78,12 +94,19 @@ export function useDeletePost() {
   return useMutation({
     mutationFn: async (id: number) => {
       const url = buildUrl(api.posts.delete.path, { id });
-      const res = await fetch(url, { method: api.posts.delete.method });
+      const res = await fetch(url, {
+        method: api.posts.delete.method,
+        headers: authHeaders(),
+        credentials: "include",
+      });
       if (!res.ok) throw new Error("Failed to delete post");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.posts.list.path] });
-      toast({ title: "Пост удален", description: "Запись успешно удалена." });
+      toast({ title: "Пост удалён", description: "Запись успешно удалена." });
+    },
+    onError: () => {
+      toast({ title: "Ошибка", description: "Не удалось удалить статью.", variant: "destructive" });
     },
   });
 }
