@@ -43,25 +43,16 @@ export default function Blog() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex items-center justify-between py-8 mb-2"
+          className="flex items-center justify-between py-8 border-b border-border"
         >
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-1">Канал</p>
-            <h1 className="text-3xl font-display font-semibold">Марина Ковалевская</h1>
+            <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-1.5">Блог</p>
+            <h1 className="text-3xl font-display font-semibold">Психология в жизни</h1>
           </div>
           <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center border border-primary/20">
             <span className="text-primary font-display font-semibold text-sm">МК</span>
           </div>
         </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.15 }}
-          className="text-muted-foreground font-light leading-relaxed pb-6 border-b border-border"
-        >
-          Мысли, наблюдения и практические подсказки о психологии — без сложного и занудного.
-        </motion.p>
 
         {isLoading ? (
           <div className="divide-y divide-border">
