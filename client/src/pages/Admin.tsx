@@ -224,7 +224,7 @@ export default function Admin() {
             )}>
               <div className="text-center mb-6">
                 <p className="text-[10px] uppercase tracking-[0.2em] opacity-50 mb-2">{format(day, "eee", { locale: ru })}</p>
-                <p className={cn("text-3xl font-display font-medium", isToday && "text-primary")}>{format(day, "d")}</p>
+                <p className={cn("text-3xl font-display font-medium", isToday ? "text-primary" : dayBookings.length > 0 ? "text-red-400 font-semibold" : "")}>{format(day, "d")}</p>
               </div>
               <div className="space-y-3">
                 {dayBookings.map(b => (
@@ -262,7 +262,7 @@ export default function Admin() {
                 !isCurrentMonth && "opacity-10",
                 isToday ? "bg-primary/20 border-primary/30" : "bg-white/5"
               )}>
-                <span className={cn("text-sm mb-2 ml-1", isToday && "text-primary font-bold")}>{format(day, "d")}</span>
+                <span className={cn("text-sm mb-2 ml-1", isToday ? "text-primary font-bold" : dayBookings.length > 0 ? "text-red-400 font-semibold" : "")}>{format(day, "d")}</span>
                 <div className="flex flex-wrap gap-1 mt-auto">
                   {dayBookings.map(b => (
                     <div key={b.id} className={cn(
