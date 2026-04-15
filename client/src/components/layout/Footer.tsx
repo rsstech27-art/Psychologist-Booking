@@ -1,5 +1,6 @@
-import { Leaf, Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { Link } from "wouter";
+import { SiTelegram } from "react-icons/si";
 
 export function Footer() {
   return (
@@ -42,7 +43,16 @@ export function Footer() {
                 <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Услуги</Link>
               </li>
               <li>
-                <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors mt-4 block">Telegram</a>
+                <a
+                  href="https://t.me/kovalevskaya_marina_psycholog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mt-1"
+                  data-testid="link-telegram"
+                >
+                  <SiTelegram className="w-4 h-4" />
+                  Telegram
+                </a>
               </li>
             </ul>
           </div>
@@ -50,11 +60,15 @@ export function Footer() {
         
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()}
+            &copy; {new Date().getFullYear()} Марина Ковалевская
           </p>
           <div className="flex gap-4 text-sm text-muted-foreground">
-            <span className="cursor-pointer hover:text-primary">Политика конфиденциальности</span>
-            <span className="cursor-pointer hover:text-primary">Согласие на обработку персональных данных</span>
+            <Link href="/privacy" className="hover:text-primary transition-colors" data-testid="link-privacy">
+              Политика конфиденциальности
+            </Link>
+            <Link href="/consent" className="hover:text-primary transition-colors" data-testid="link-consent">
+              Согласие на обработку персональных данных
+            </Link>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { db } from "./db";
 import {
-  services, bookings, therapistSettings, posts,
+  services, bookings, therapistSettings, posts, siteDocuments,
   type CreateBookingRequest,
   type UpdateBookingRequest,
   type ServiceResponse,
@@ -9,6 +9,7 @@ import {
   type TherapistSettings,
   type Post,
   type InsertPost,
+  type SiteDocument,
 } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
@@ -30,6 +31,9 @@ export interface IStorage {
   createPost(post: InsertPost): Promise<Post>;
   updatePost(id: number, updates: Partial<InsertPost>): Promise<Post>;
   deletePost(id: number): Promise<void>;
+
+  getDocument(key: string): Promise<SiteDocument | undefined>;
+  upsertDocument(key: string, content: string): Promise<SiteDocument>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -109,6 +113,20 @@ export class DatabaseStorage implements IStorage {
 
   async deletePost(id: number): Promise<void> {
     await db.delete(posts).where(eq(posts.id, id));
+  }
+
+  async getDocument(key: string): Promise<SiteDocument | undefined> {
+    const [doc] = await db.select().from(siteDocuments).where(eq(siteDocuments.key, key));
+    return doc;
+  }
+
+  async upsertDocument(key: string, content: string): Promise<SiteDocument> {
+    const [doc] = await db
+      .insert(siteDocuments)
+      .values({ key, content, updatedAt: new Date() })
+      .onConflictDoUpdate({ target: siteDocuments.key, set: { content, updatedAt: new Date() } })
+      .returning();
+    return doc;
   }
 }
 

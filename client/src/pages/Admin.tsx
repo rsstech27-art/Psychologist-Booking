@@ -2,16 +2,19 @@ import { useBookings, useUpdateBookingStatus } from "@/hooks/use-bookings";
 import { useServices } from "@/hooks/use-services";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
-import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff } from "lucide-react";
+import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { BlogManager } from "@/components/BlogManager";
 import { ScheduleManager } from "@/components/ScheduleManager";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 type ViewType = "day" | "week" | "month";
 
@@ -91,6 +94,33 @@ export default function Admin() {
   const [viewDate, setViewDate] = useState(new Date());
   const [viewType, setViewType] = useState<ViewType>("week");
   const [activeTab, setActiveTab] = useState("bookings");
+  const { toast } = useToast();
+
+  const { data: privacyDoc } = useQuery<{ content: string }>({
+    queryKey: ["/api/documents", "privacy"],
+    queryFn: () => fetch("/api/documents/privacy").then(r => r.json()),
+    enabled: isAuthenticated,
+  });
+  const { data: consentDoc } = useQuery<{ content: string }>({
+    queryKey: ["/api/documents", "consent"],
+    queryFn: () => fetch("/api/documents/consent").then(r => r.json()),
+    enabled: isAuthenticated,
+  });
+
+  const [privacyText, setPrivacyText] = useState("");
+  const [consentText, setConsentText] = useState("");
+
+  useEffect(() => { if (privacyDoc?.content !== undefined) setPrivacyText(privacyDoc.content); }, [privacyDoc]);
+  useEffect(() => { if (consentDoc?.content !== undefined) setConsentText(consentDoc.content); }, [consentDoc]);
+
+  const saveDoc = useMutation({
+    mutationFn: ({ key, content }: { key: string; content: string }) =>
+      apiRequest("PUT", `/api/documents/${key}`, { content }),
+    onSuccess: (_data, vars) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/documents", vars.key] });
+      toast({ description: "Документ сохранён" });
+    },
+  });
 
   const { data: bookings, isLoading: isLoadingBookings } = useBookings();
   const { data: services } = useServices();
@@ -355,10 +385,11 @@ export default function Admin() {
                 <p className="text-xl text-muted-foreground font-light tracking-wide italic">Ваш профессиональный пульт управления практикой</p>
               </div>
               
-              <TabsList className="grid w-full md:w-auto grid-cols-3 rounded-2xl p-1 glass-panel border-white/5 h-14">
+              <TabsList className="grid w-full md:w-auto grid-cols-4 rounded-2xl p-1 glass-panel border-white/5 h-14">
                 <TabsTrigger value="bookings" className="rounded-xl flex items-center gap-2"><CalendarCheck className="w-4 h-4" /> Календарь</TabsTrigger>
                 <TabsTrigger value="schedule" className="rounded-xl flex items-center gap-2"><Clock className="w-4 h-4" /> Расписание</TabsTrigger>
                 <TabsTrigger value="blog" className="rounded-xl flex items-center gap-2"><FileText className="w-4 h-4" /> Блог</TabsTrigger>
+                <TabsTrigger value="documents" className="rounded-xl flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> Документы</TabsTrigger>
               </TabsList>
             </div>
 
@@ -386,6 +417,44 @@ export default function Admin() {
             <TabsContent value="blog" className="mt-0 outline-none">
               <div className="animate-fade-in-up">
                 <BlogManager />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="documents" className="mt-0 outline-none">
+              <div className="animate-fade-in-up space-y-8">
+                {[
+                  { key: "privacy", label: "Политика конфиденциальности", value: privacyText, set: setPrivacyText, href: "/privacy" },
+                  { key: "consent", label: "Согласие на обработку персональных данных", value: consentText, set: setConsentText, href: "/consent" },
+                ].map(({ key, label, value, set, href }) => (
+                  <Card key={key} className="glass-panel border-white/10 rounded-[2rem] p-8">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="font-display font-semibold text-lg">{label}</h3>
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="text-xs text-primary/70 hover:text-primary transition-colors mt-1 block">
+                          Просмотреть на сайте →
+                        </a>
+                      </div>
+                      <Button
+                        size="sm"
+                        className="rounded-xl gap-2"
+                        disabled={saveDoc.isPending}
+                        data-testid={`button-save-${key}`}
+                        onClick={() => saveDoc.mutate({ key, content: value })}
+                      >
+                        {saveDoc.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                        Сохранить
+                      </Button>
+                    </div>
+                    <textarea
+                      value={value}
+                      onChange={(e) => set(e.target.value)}
+                      placeholder={`Вставьте текст документа «${label}»...`}
+                      data-testid={`textarea-${key}`}
+                      rows={16}
+                      className="w-full rounded-2xl bg-white/5 border border-white/10 px-5 py-4 text-sm font-light focus:outline-none focus:border-primary/50 transition-all resize-y placeholder:text-muted-foreground/40"
+                    />
+                  </Card>
+                ))}
               </div>
             </TabsContent>
           </Tabs>

@@ -18,6 +18,7 @@ import Admin from "./pages/Admin";
 
 import Blog from "@/pages/Blog";
 import BlogPost from "@/pages/BlogPost";
+import DocumentPage from "@/pages/DocumentPage";
 
 function ScrollToTopOnNavigate() {
   const [location] = useLocation();
@@ -38,6 +39,8 @@ function Router() {
         <Route path="/admin" component={Admin} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:id" component={BlogPost} />
+        <Route path="/privacy">{() => <DocumentPage docKey="privacy" title="Политика конфиденциальности" />}</Route>
+        <Route path="/consent">{() => <DocumentPage docKey="consent" title="Согласие на обработку персональных данных" />}</Route>
         <Route component={NotFound} />
       </Switch>
     </>

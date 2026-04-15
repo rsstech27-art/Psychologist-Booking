@@ -50,6 +50,14 @@ export const posts = marinaSchema.table("posts", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+export const siteDocuments = marinaSchema.table("site_documents", {
+  key: text("key").primaryKey(),
+  content: text("content").notNull().default(""),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type SiteDocument = typeof siteDocuments.$inferSelect;
+
 export const bookingsRelations = relations(bookings, ({ one }) => ({
   service: one(services, {
     fields: [bookings.serviceId],

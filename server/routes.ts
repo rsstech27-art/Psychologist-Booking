@@ -337,6 +337,27 @@ export async function registerRoutes(
     res.status(204).end();
   });
 
+  // ─── Site Documents (privacy policy, consent) ─────────────────────────────
+
+  app.get("/api/documents/:key", async (req, res) => {
+    const { key } = req.params;
+    if (!["privacy", "consent"].includes(key)) {
+      return res.status(404).json({ message: "Документ не найден" });
+    }
+    const doc = await storage.getDocument(key);
+    res.json({ key, content: doc?.content ?? "" });
+  });
+
+  app.put("/api/documents/:key", requireAdmin, async (req, res) => {
+    const { key } = req.params;
+    if (!["privacy", "consent"].includes(key)) {
+      return res.status(404).json({ message: "Документ не найден" });
+    }
+    const { content } = z.object({ content: z.string().max(100000) }).parse(req.body);
+    const doc = await storage.upsertDocument(key, content);
+    res.json(doc);
+  });
+
   await seedDatabase();
 
   return httpServer;
