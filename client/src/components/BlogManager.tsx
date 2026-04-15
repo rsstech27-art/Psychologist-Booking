@@ -26,6 +26,7 @@ export function BlogManager() {
   const handleEdit = (post: any) => {
     setEditingId(post.id);
     setFormData({ title: post.title, content: post.content, excerpt: post.excerpt, published: post.published });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
