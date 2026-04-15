@@ -359,7 +359,7 @@ export default function Book() {
                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
-                            defaultValue={field.value}
+                            value={field.value}
                             className="flex gap-4"
                             disabled={selectedService?.type !== "both" && !!selectedService}
                           >
