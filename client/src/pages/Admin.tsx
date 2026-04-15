@@ -258,10 +258,11 @@ export default function Admin() {
             const isCurrentMonth = day.getMonth() === viewDate.getMonth();
             const isToday = isSameDay(day, new Date());
             return (
-              <div key={day.toString()} className={cn(
-                "h-28 p-2 border border-white/5 flex flex-col transition-all rounded-2xl hover:bg-white/5 cursor-pointer",
+              <div key={day.toString()} onClick={() => { setViewDate(day); setViewType("day"); }} className={cn(
+                "h-28 p-2 border border-white/5 flex flex-col transition-all rounded-2xl hover:bg-white/10 hover:border-primary/30 cursor-pointer active:scale-95",
                 !isCurrentMonth && "opacity-10",
-                isToday ? "bg-primary/20 border-primary/30" : "bg-white/5"
+                isToday ? "bg-primary/20 border-primary/30" : "bg-white/5",
+                dayBookings.length > 0 && "hover:border-red-400/40"
               )}>
                 <span className={cn("text-sm mb-2 ml-1", isToday ? "text-primary font-bold" : dayBookings.length > 0 ? "text-red-400 font-semibold" : "")}>{format(day, "d")}</span>
                 <div className="flex flex-wrap gap-1 mt-auto">
