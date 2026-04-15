@@ -7,6 +7,7 @@ import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
 import { sanitizeText, sanitizeRichText, sanitizeObject, sanitizeUrl } from "./sanitize";
+import { sendBookingNotification } from "./mailer";
 import { requireAdmin, handleAdminLogin, safeTokenCompare } from "./adminAuth";
 import { loginLimiter, publicLimiter } from "./rateLimiter";
 
@@ -223,6 +224,19 @@ export async function registerRoutes(
 
       const booking = await storage.createBooking(input);
       res.status(201).json(booking);
+
+      // Send email notification (non-blocking — don't await)
+      const allServices = await storage.getServices();
+      const service = allServices.find(s => s.id === input.serviceId);
+      sendBookingNotification({
+        name: booking.name,
+        phone: booking.phone,
+        email: booking.email,
+        date: booking.date,
+        sessionType: booking.sessionType,
+        message: booking.message,
+        serviceName: service?.name,
+      }).catch(err => console.error("[mailer] Failed to send booking notification:", err));
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
