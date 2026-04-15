@@ -432,23 +432,22 @@ export default function Book() {
                   control={form.control}
                   name="consent"
                   render={({ field }) => (
-                    <FormItem className="flex items-start space-x-2 space-y-0">
-                      <FormControl>
-                        <div className="mt-0.5">
-                          <input 
-                            type="checkbox" 
+                    <FormItem className="space-y-0">
+                      <label htmlFor="consent-checkbox" className="flex items-start gap-2 cursor-pointer">
+                        <FormControl>
+                          <input
+                            id="consent-checkbox"
+                            type="checkbox"
                             checked={field.value}
                             onChange={field.onChange}
-                            className="w-4 h-4 accent-primary cursor-pointer rounded"
+                            className="mt-0.5 w-4 h-4 accent-primary cursor-pointer rounded shrink-0"
                           />
-                        </div>
-                      </FormControl>
-                      <div className="space-y-0 flex-1">
-                        <FormLabel className="text-xs font-light text-foreground/70 cursor-pointer">
+                        </FormControl>
+                        <span className="text-xs font-light text-foreground/70 leading-snug">
                           Я согласен на обработку моих персональных данных
-                        </FormLabel>
-                        <FormMessage />
-                      </div>
+                        </span>
+                      </label>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
@@ -457,23 +456,22 @@ export default function Book() {
                   control={form.control}
                   name="marketingConsent"
                   render={({ field }) => (
-                    <FormItem className="flex items-start space-x-2 space-y-0">
-                      <FormControl>
-                        <div className="mt-0.5">
-                          <input 
-                            type="checkbox" 
+                    <FormItem className="space-y-0">
+                      <label htmlFor="marketing-checkbox" className="flex items-start gap-2 cursor-pointer">
+                        <FormControl>
+                          <input
+                            id="marketing-checkbox"
+                            type="checkbox"
                             checked={field.value}
                             onChange={field.onChange}
-                            className="w-4 h-4 accent-primary cursor-pointer rounded"
+                            className="mt-0.5 w-4 h-4 accent-primary cursor-pointer rounded shrink-0"
                           />
-                        </div>
-                      </FormControl>
-                      <div className="space-y-0 flex-1">
-                        <FormLabel className="text-xs font-light text-foreground/70 cursor-pointer">
+                        </FormControl>
+                        <span className="text-xs font-light text-foreground/70 leading-snug">
                           Я согласен на рассылку рекламных материалов (напоминания, уведомления...)
-                        </FormLabel>
-                        <FormMessage />
-                      </div>
+                        </span>
+                      </label>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
