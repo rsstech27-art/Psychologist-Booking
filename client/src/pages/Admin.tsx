@@ -1,4 +1,5 @@
 import { useBookings } from "@/hooks/use-bookings";
+import { useServices } from "@/hooks/use-services";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
 import { Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase } from "lucide-react";
@@ -122,6 +123,7 @@ export default function Admin() {
   });
 
   const { data: bookings, isLoading: isLoadingBookings } = useBookings();
+  const { data: services } = useServices();
 
   if (!isAuthenticated) {
     return <AdminLoginScreen onLogin={login} isLoading={authLoading} error={authError} />;
@@ -277,24 +279,34 @@ export default function Admin() {
   };
 
   const renderBookingCard = (booking: any) => {
+    const service = services?.find(s => s.id === booking.serviceId);
     return (
       <Card key={booking.id} className="glass-panel border-white/5 rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-xl group">
-        <div className="p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-          <div className="flex flex-col gap-5 flex-grow">
-            <span className="text-muted-foreground text-sm font-light flex items-center gap-2">
-              <CalendarIcon className="w-4 h-4 text-primary" /> {format(new Date(booking.date), "PPP p", { locale: ru })}
+        <div className="p-8 md:p-12 flex flex-col gap-5">
+          <span className="text-muted-foreground text-sm font-light flex items-center gap-2">
+            <CalendarIcon className="w-4 h-4 text-primary" /> {format(new Date(booking.date), "PPP p", { locale: ru })}
+          </span>
+          <h3 className="text-3xl font-display font-semibold group-hover:text-primary transition-colors">{booking.name}</h3>
+          <div className="flex flex-wrap gap-6 text-sm font-light text-muted-foreground">
+            <span className="flex items-center gap-2 border-r border-white/10 pr-6 font-medium text-foreground">
+              <Clock className="w-4 h-4 text-primary" /> {booking.phone}
             </span>
-            <h3 className="text-3xl font-display font-semibold group-hover:text-primary transition-colors">{booking.name}</h3>
-            <div className="flex flex-wrap gap-6 text-sm font-light text-muted-foreground">
-              <span className="flex items-center gap-2 border-r border-white/10 pr-6 font-medium text-foreground"><Clock className="w-4 h-4 text-primary" /> {booking.phone}</span>
-              {booking.sessionType === "online" ? (
-                <span className="flex items-center gap-2 text-primary/80"><Globe className="w-4 h-4" /> Онлайн сессия</span>
-              ) : (
-                <span className="flex items-center gap-2 text-orange-400/80"><MapPin className="w-4 h-4" /> В кабинете</span>
-              )}
-            </div>
+            {booking.sessionType === "online" ? (
+              <span className="flex items-center gap-2 text-primary/80"><Globe className="w-4 h-4" /> Онлайн</span>
+            ) : (
+              <span className="flex items-center gap-2 text-orange-400/80"><MapPin className="w-4 h-4" /> В кабинете</span>
+            )}
+            {service && (
+              <>
+                <span className="flex items-center gap-2 border-l border-white/10 pl-6 text-foreground/80">
+                  <Briefcase className="w-4 h-4 text-primary/60" /> {service.name}
+                </span>
+                <span className="font-semibold text-primary">
+                  {service.price.toLocaleString("ru-RU")} ₽
+                </span>
+              </>
+            )}
           </div>
-
         </div>
       </Card>
     );
