@@ -10,7 +10,7 @@ import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 
 export function BlogManager() {
-  const { data: posts, isLoading } = usePosts(true);
+  const { data: posts, isLoading, isError, refetch } = usePosts(true);
   const createPost = useCreatePost();
   const updatePost = useUpdatePost();
   const deletePost = useDeletePost();
@@ -38,7 +38,13 @@ export function BlogManager() {
     }
   };
 
-  if (isLoading) return <Loader2 className="animate-spin" />;
+  if (isLoading) return <div className="flex justify-center py-16"><Loader2 className="animate-spin w-8 h-8 text-primary opacity-50" /></div>;
+  if (isError) return (
+    <div className="text-center py-16 space-y-4">
+      <p className="text-muted-foreground">Не удалось загрузить статьи</p>
+      <Button variant="outline" onClick={() => refetch()} className="rounded-xl">Повторить</Button>
+    </div>
+  );
 
   return (
     <div className="space-y-10">

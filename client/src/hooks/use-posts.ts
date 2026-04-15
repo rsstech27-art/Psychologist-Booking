@@ -11,6 +11,7 @@ function authHeaders(): Record<string, string> {
 export function usePosts(includeUnpublished = false) {
   return useQuery({
     queryKey: [api.posts.list.path, includeUnpublished],
+    staleTime: includeUnpublished ? 0 : undefined,
     queryFn: async () => {
       const url = `${api.posts.list.path}${includeUnpublished ? '?includeUnpublished=true' : ''}`;
       const res = await fetch(url, {
