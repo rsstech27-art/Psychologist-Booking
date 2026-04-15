@@ -1,69 +1,135 @@
 import { usePosts } from "@/hooks/use-posts";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, Clock, ChevronLeft } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
+
+function readingTime(text: string) {
+  const words = text.trim().split(/\s+/).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+  return `${minutes} мин`;
+}
+
+function PostSkeleton() {
+  return (
+    <div className="animate-pulse space-y-4 py-10">
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-full bg-primary/10" />
+        <div className="space-y-1.5">
+          <div className="h-3 w-32 rounded bg-primary/10" />
+          <div className="h-2.5 w-20 rounded bg-primary/5" />
+        </div>
+      </div>
+      <div className="h-7 w-3/4 rounded-xl bg-primary/10" />
+      <div className="space-y-2">
+        <div className="h-3 w-full rounded bg-primary/5" />
+        <div className="h-3 w-5/6 rounded bg-primary/5" />
+        <div className="h-3 w-2/3 rounded bg-primary/5" />
+      </div>
+    </div>
+  );
+}
 
 export default function Blog() {
   const { data: posts, isLoading } = usePosts();
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-        <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 -ml-2 rounded-xl hover:bg-primary/10 text-foreground/60 hover:text-primary">
-          <ChevronLeft className="mr-1 w-4 h-4" /> Назад
-        </Button>
-        <div className="text-center mb-20 animate-fade-in-up">
-          <h1 className="text-5xl md:text-6xl font-display font-semibold mb-6">Блог психолога</h1>
-          <p className="text-xl text-muted-foreground font-light text-balance leading-relaxed">
-            Полезные статьи, мысли и практические рекомендации для вашего ментального здоровья.
-          </p>
-        </div>
+    <div className="min-h-screen bg-background pt-20 pb-32">
+      <div className="mx-auto px-4 sm:px-6" style={{ maxWidth: 640 }}>
+
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center justify-between py-8 mb-2"
+        >
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-1">Канал</p>
+            <h1 className="text-3xl font-display font-semibold">Марина Ковалевская</h1>
+          </div>
+          <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center border border-primary/20">
+            <span className="text-primary font-display font-semibold text-sm">МК</span>
+          </div>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.15 }}
+          className="text-muted-foreground font-light leading-relaxed pb-6 border-b border-border"
+        >
+          Мысли, наблюдения и практические подсказки о психологии — без сложного и занудного.
+        </motion.p>
 
         {isLoading ? (
-          <div className="grid md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-64 rounded-[2.5rem] bg-white/5 animate-pulse" />
-            ))}
+          <div className="divide-y divide-border">
+            {[1, 2, 3].map(i => <PostSkeleton key={i} />)}
+          </div>
+        ) : !posts?.length ? (
+          <div className="text-center py-24 text-muted-foreground">
+            <BookOpen className="w-10 h-10 mx-auto mb-4 opacity-30" />
+            <p>Пока статей нет</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 gap-10">
-            {posts?.map((post, index) => (
-              <motion.div
+          <div className="divide-y divide-border">
+            {posts.map((post, index) => (
+              <motion.article
                 key={post.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.08, duration: 0.45, ease: "easeOut" }}
+                className="py-10 group"
               >
-                <Card className="h-full flex flex-col glass-panel border-white/10 hover:border-primary/40 transition-all duration-500 rounded-[2.5rem] overflow-hidden group">
-                  <CardHeader className="pt-10 px-10">
-                    <div className="flex items-center gap-4 text-xs uppercase tracking-widest text-primary mb-4 font-medium">
-                      <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {format(new Date(post.createdAt), "d MMMM yyyy", { locale: ru })}</span>
-                    </div>
-                    <CardTitle className="text-2xl font-display group-hover:text-primary transition-colors leading-tight">
-                      {post.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="px-10 pb-6 flex-grow">
-                    <p className="text-muted-foreground font-light leading-relaxed line-clamp-3">
-                      {post.excerpt}
-                    </p>
-                  </CardContent>
-                  <div className="px-10 pb-10">
-                    <Link href={`/blog/${post.id}`}>
-                      <Button variant="link" className="p-0 h-auto text-primary font-medium group-hover:translate-x-1 transition-transform">
-                        Читать далее <ArrowRight className="ml-2 w-4 h-4" />
-                      </Button>
-                    </Link>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-9 h-9 rounded-full bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                    <span className="text-primary font-semibold text-[11px] font-display">МК</span>
                   </div>
-                </Card>
-              </motion.div>
+                  <div>
+                    <p className="text-sm font-medium leading-none mb-0.5">Марина Ковалевская</p>
+                    <p className="text-xs text-muted-foreground">
+                      {format(new Date(post.createdAt), "d MMMM yyyy", { locale: ru })}
+                      {" · "}
+                      {readingTime((post.content || "") + " " + (post.excerpt || ""))} чтения
+                    </p>
+                  </div>
+                </div>
+
+                <Link href={`/blog/${post.id}`}>
+                  <h2 className="text-2xl md:text-3xl font-display font-semibold leading-tight mb-4 group-hover:text-primary transition-colors duration-300 cursor-pointer">
+                    {post.title}
+                  </h2>
+                </Link>
+
+                {post.excerpt && (
+                  <p className="text-foreground/70 font-light leading-relaxed mb-6 text-[15px]">
+                    {post.excerpt}
+                  </p>
+                )}
+
+                <Link href={`/blog/${post.id}`}>
+                  <button
+                    className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:gap-3 transition-all duration-200"
+                    data-testid={`link-read-more-${post.id}`}
+                  >
+                    Читать статью
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </Link>
+              </motion.article>
             ))}
           </div>
         )}
+
+        <div className="pt-10 border-t border-border text-center">
+          <Link href="/book">
+            <Button className="rounded-full px-8 bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:shadow-primary/30 transition-shadow">
+              Записаться на консультацию
+            </Button>
+          </Link>
+        </div>
+
       </div>
     </div>
   );
