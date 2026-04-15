@@ -27,8 +27,8 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Главная" },
-    { href: "/blog", label: "Блог" },
     { href: "/services", label: "Услуги" },
+    { href: "/blog", label: "Блог" },
   ];
 
   return (
