@@ -1,5 +1,16 @@
 import nodemailer from "nodemailer";
 
+/** Escapes HTML special characters to prevent injection in email templates */
+function esc(str: string | null | undefined): string {
+  if (!str) return "";
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const FROM = "rsssem@mail.ru";
 const TO = "kovalevskaya_mar@mail.ru";
 
@@ -37,13 +48,13 @@ export async function sendBookingNotification(booking: {
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #fdf8f5; border-radius: 12px;">
       <h2 style="color: #7c3f2b; margin-bottom: 20px;">Новая запись на консультацию</h2>
       <table style="width: 100%; border-collapse: collapse;">
-        <tr><td style="padding: 8px 0; color: #666; width: 40%;">Клиент</td><td style="padding: 8px 0; font-weight: bold;">${booking.name}</td></tr>
-        <tr><td style="padding: 8px 0; color: #666;">Телефон</td><td style="padding: 8px 0;">${booking.phone}</td></tr>
-        ${booking.email ? `<tr><td style="padding: 8px 0; color: #666;">Email</td><td style="padding: 8px 0;">${booking.email}</td></tr>` : ""}
-        <tr><td style="padding: 8px 0; color: #666;">Дата и время</td><td style="padding: 8px 0; font-weight: bold; color: #7c3f2b;">${dateStr}</td></tr>
-        <tr><td style="padding: 8px 0; color: #666;">Формат</td><td style="padding: 8px 0;">${sessionLabel}</td></tr>
-        ${booking.serviceName ? `<tr><td style="padding: 8px 0; color: #666;">Услуга</td><td style="padding: 8px 0;">${booking.serviceName}</td></tr>` : ""}
-        ${booking.message ? `<tr><td style="padding: 8px 0; color: #666;">Запрос</td><td style="padding: 8px 0; font-style: italic;">${booking.message}</td></tr>` : ""}
+        <tr><td style="padding: 8px 0; color: #666; width: 40%;">Клиент</td><td style="padding: 8px 0; font-weight: bold;">${esc(booking.name)}</td></tr>
+        <tr><td style="padding: 8px 0; color: #666;">Телефон</td><td style="padding: 8px 0;">${esc(booking.phone)}</td></tr>
+        ${booking.email ? `<tr><td style="padding: 8px 0; color: #666;">Email</td><td style="padding: 8px 0;">${esc(booking.email)}</td></tr>` : ""}
+        <tr><td style="padding: 8px 0; color: #666;">Дата и время</td><td style="padding: 8px 0; font-weight: bold; color: #7c3f2b;">${esc(dateStr)}</td></tr>
+        <tr><td style="padding: 8px 0; color: #666;">Формат</td><td style="padding: 8px 0;">${esc(sessionLabel)}</td></tr>
+        ${booking.serviceName ? `<tr><td style="padding: 8px 0; color: #666;">Услуга</td><td style="padding: 8px 0;">${esc(booking.serviceName)}</td></tr>` : ""}
+        ${booking.message ? `<tr><td style="padding: 8px 0; color: #666;">Запрос</td><td style="padding: 8px 0; font-style: italic;">${esc(booking.message)}</td></tr>` : ""}
       </table>
       <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e0d5cc; font-size: 12px; color: #999;">
         Сообщение отправлено автоматически с сайта marina-kovalevskaya.ru
@@ -118,13 +129,13 @@ export async function sendClientConfirmation(booking: {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; background: #fdf8f5; border-radius: 16px;">
       <h2 style="color: #7c3f2b; margin-bottom: 8px; font-size: 22px;">Вы записаны на сессию</h2>
-      <p style="color: #555; margin-bottom: 28px; font-size: 15px;">Здравствуйте, ${booking.name}! Ваша запись подтверждена.</p>
+      <p style="color: #555; margin-bottom: 28px; font-size: 15px;">Здравствуйте, ${esc(booking.name)}! Ваша запись подтверждена.</p>
 
       <div style="background: #fff8f4; border-left: 4px solid #a0522d; border-radius: 8px; padding: 20px 24px; margin-bottom: 28px;">
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
             <td style="padding: 8px 0; color: #888; font-size: 13px; width: 40%;">Дата и время</td>
-            <td style="padding: 8px 0; font-weight: bold; color: #7c3f2b; font-size: 15px;">${dateStr}</td>
+            <td style="padding: 8px 0; font-weight: bold; color: #7c3f2b; font-size: 15px;">${esc(dateStr)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #888; font-size: 13px;">Продолжительность</td>
@@ -132,9 +143,9 @@ export async function sendClientConfirmation(booking: {
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #888; font-size: 13px;">Формат</td>
-            <td style="padding: 8px 0; font-size: 14px;">${sessionLabel}</td>
+            <td style="padding: 8px 0; font-size: 14px;">${esc(sessionLabel)}</td>
           </tr>
-          ${booking.serviceName ? `<tr><td style="padding: 8px 0; color: #888; font-size: 13px;">Услуга</td><td style="padding: 8px 0; font-size: 14px;">${booking.serviceName}</td></tr>` : ""}
+          ${booking.serviceName ? `<tr><td style="padding: 8px 0; color: #888; font-size: 13px;">Услуга</td><td style="padding: 8px 0; font-size: 14px;">${esc(booking.serviceName)}</td></tr>` : ""}
         </table>
       </div>
 
@@ -169,7 +180,8 @@ export async function sendClientConfirmation(booking: {
     </div>
   `;
 
-  console.log(`[mailer] Sending client confirmation to ${booking.email}`);
+  const maskedEmail = booking.email.replace(/(.{2}).+(@.+)/, "$1***$2");
+  console.log(`[mailer] Sending client confirmation to ${maskedEmail}`);
   await transporter.sendMail({
     from: `"Марина Ковалевская" <${FROM}>`,
     to: booking.email,
@@ -183,5 +195,5 @@ export async function sendClientConfirmation(booking: {
       },
     ],
   });
-  console.log(`[mailer] Client confirmation sent OK to ${booking.email}`);
+  console.log(`[mailer] Client confirmation sent OK to ${maskedEmail}`);
 }

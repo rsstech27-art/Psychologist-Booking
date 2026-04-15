@@ -7,6 +7,9 @@ import helmet from "helmet";
 const app = express();
 const httpServer = createServer(app);
 
+// ── Trust reverse proxy — required for rate-limiter to use real client IP ────
+app.set("trust proxy", 1);
+
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
