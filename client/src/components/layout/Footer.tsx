@@ -62,13 +62,22 @@ export function Footer() {
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Марина Ковалевская
           </p>
-          <div className="flex gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-col md:flex-row gap-4 text-sm text-muted-foreground items-center">
             <Link href="/privacy" className="hover:text-primary transition-colors" data-testid="link-privacy">
               Политика конфиденциальности
             </Link>
             <Link href="/consent" className="hover:text-primary transition-colors" data-testid="link-consent">
               Согласие на обработку персональных данных
             </Link>
+            <a
+              href="https://www.ai-rss.ru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors"
+              data-testid="link-developer"
+            >
+              Разработка сайта: ai-rss.ru
+            </a>
           </div>
         </div>
       </div>
