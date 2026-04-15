@@ -115,7 +115,7 @@ export default function Book() {
       email: data.email || null,
       serviceId: data.serviceId,
       sessionType: data.sessionType,
-      date: bookingDateTime.toISOString(),
+      date: bookingDateTime,
       message: data.message || null,
       consent: data.consent,
       marketingConsent: data.marketingConsent ?? false,
