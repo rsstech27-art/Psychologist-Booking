@@ -58,3 +58,65 @@ export async function sendBookingNotification(booking: {
     html,
   });
 }
+
+export async function sendClientConfirmation(booking: {
+  name: string;
+  email: string;
+  date: Date | string;
+  sessionType: string;
+  serviceName?: string;
+}) {
+  const dateStr = new Date(booking.date).toLocaleString("ru-RU", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Moscow",
+  });
+
+  const sessionLabel = booking.sessionType === "online" ? "Онлайн" : "Очно (в кабинете)";
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; background: #fdf8f5; border-radius: 16px;">
+      <h2 style="color: #7c3f2b; margin-bottom: 8px; font-size: 22px;">Вы записаны на сессию</h2>
+      <p style="color: #555; margin-bottom: 28px; font-size: 15px;">Здравствуйте, ${booking.name}! Ваша запись подтверждена.</p>
+
+      <div style="background: #fff8f4; border-left: 4px solid #a0522d; border-radius: 8px; padding: 20px 24px; margin-bottom: 28px;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr>
+            <td style="padding: 8px 0; color: #888; font-size: 13px; width: 40%;">Дата и время</td>
+            <td style="padding: 8px 0; font-weight: bold; color: #7c3f2b; font-size: 15px;">${dateStr}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #888; font-size: 13px;">Формат</td>
+            <td style="padding: 8px 0; font-size: 14px;">${sessionLabel}</td>
+          </tr>
+          ${booking.serviceName ? `<tr><td style="padding: 8px 0; color: #888; font-size: 13px;">Услуга</td><td style="padding: 8px 0; font-size: 14px;">${booking.serviceName}</td></tr>` : ""}
+        </table>
+      </div>
+
+      <p style="color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+        Пожалуйста, приходите вовремя — это позволяет нам с уважением относиться к времени друг друга и провести сессию в полном объёме.
+      </p>
+      <p style="color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 28px;">
+        Если у вас возникли вопросы или вам необходимо перенести запись — пожалуйста, свяжитесь со мной заблаговременно.
+      </p>
+
+      <p style="color: #7c3f2b; font-size: 15px; margin-bottom: 4px; font-style: italic;">С теплом,</p>
+      <p style="color: #7c3f2b; font-size: 15px; font-weight: bold; margin-bottom: 0;">Марина Ковалевская</p>
+      <p style="color: #999; font-size: 12px; margin-top: 4px;">психолог · коуч</p>
+
+      <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #e0d5cc; font-size: 11px; color: #bbb;">
+        Это письмо отправлено автоматически. Пожалуйста, не отвечайте на него.
+      </div>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: `"Марина Ковалевская" <${FROM}>`,
+    to: booking.email,
+    subject: `Подтверждение записи — ${dateStr}`,
+    html,
+  });
+}

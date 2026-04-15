@@ -7,7 +7,7 @@ import { format, addMinutes, isBefore, parse } from "date-fns";
 import { therapistSettings, type WorkingHours } from "@shared/schema";
 import { db } from "./db";
 import { sanitizeText, sanitizeRichText, sanitizeObject, sanitizeUrl } from "./sanitize";
-import { sendBookingNotification } from "./mailer";
+import { sendBookingNotification, sendClientConfirmation } from "./mailer";
 import { requireAdmin, handleAdminLogin, safeTokenCompare } from "./adminAuth";
 import { loginLimiter, publicLimiter } from "./rateLimiter";
 
@@ -237,6 +237,16 @@ export async function registerRoutes(
         message: booking.message,
         serviceName: service?.name,
       }).catch(err => console.error("[mailer] Failed to send booking notification:", err));
+
+      if (booking.email) {
+        sendClientConfirmation({
+          name: booking.name,
+          email: booking.email,
+          date: booking.date,
+          sessionType: booking.sessionType,
+          serviceName: service?.name,
+        }).catch(err => console.error("[mailer] Failed to send client confirmation:", err));
+      }
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
