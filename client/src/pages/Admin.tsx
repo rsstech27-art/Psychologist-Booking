@@ -1,11 +1,9 @@
 import { useBookings, useUpdateBookingStatus } from "@/hooks/use-bookings";
-import { useServices } from "@/hooks/use-services";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
 import { Check, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -124,7 +122,6 @@ export default function Admin() {
   });
 
   const { data: bookings, isLoading: isLoadingBookings } = useBookings();
-  const { data: services } = useServices();
   const { mutate: updateBookingStatus } = useUpdateBookingStatus();
 
   if (!isAuthenticated) {
@@ -284,30 +281,13 @@ export default function Admin() {
   };
 
   const renderBookingCard = (booking: any) => {
-    const service = services?.find(s => s.id === booking.serviceId);
     return (
       <Card key={booking.id} className="glass-panel border-white/5 rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-xl group">
         <div className="p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div className="flex flex-col gap-5 flex-grow">
-            <div className="flex items-center gap-4">
-              <Badge className={cn(
-                "rounded-full px-4 py-1 text-[10px] uppercase tracking-[0.2em] font-bold",
-                booking.status === "confirmed" ? "bg-green-500/20 text-green-500 border-green-500/30" : 
-                booking.status === "rejected" ? "bg-red-500/20 text-red-500 border-red-500/30" : 
-                booking.status === "completed" ? "bg-blue-500/20 text-blue-500 border-blue-500/30" :
-                booking.status === "cancelled" ? "bg-gray-500/20 text-gray-500 border-gray-500/30" :
-                "bg-primary/20 text-primary border-primary/30"
-              )}>
-                {booking.status === "confirmed" ? "Подтверждено" : 
-                 booking.status === "rejected" ? "Отклонено" : 
-                 booking.status === "completed" ? "Выполнено" :
-                 booking.status === "cancelled" ? "Отменено" :
-                 "Ожидает"}
-              </Badge>
-              <span className="text-muted-foreground text-sm font-light flex items-center gap-2">
-                <CalendarIcon className="w-4 h-4 text-primary" /> {format(new Date(booking.date), "PPP p", { locale: ru })}
-              </span>
-            </div>
+            <span className="text-muted-foreground text-sm font-light flex items-center gap-2">
+              <CalendarIcon className="w-4 h-4 text-primary" /> {format(new Date(booking.date), "PPP p", { locale: ru })}
+            </span>
             <h3 className="text-3xl font-display font-semibold group-hover:text-primary transition-colors">{booking.name}</h3>
             <div className="flex flex-wrap gap-6 text-sm font-light text-muted-foreground">
               <span className="flex items-center gap-2 border-r border-white/10 pr-6 font-medium text-foreground"><Clock className="w-4 h-4 text-primary" /> {booking.phone}</span>
@@ -316,10 +296,6 @@ export default function Admin() {
               ) : (
                 <span className="flex items-center gap-2 text-orange-400/80"><MapPin className="w-4 h-4" /> В кабинете</span>
               )}
-            </div>
-            <div className="text-foreground/80 bg-white/5 p-6 rounded-2xl border border-white/5 text-lg font-light leading-relaxed italic relative">
-              <span className="absolute -top-3 left-4 bg-background px-2 text-[10px] uppercase tracking-widest text-primary font-bold">Услуга и запрос</span>
-              «{service?.name}» {booking.message ? `— ${booking.message}` : ""}
             </div>
           </div>
 
