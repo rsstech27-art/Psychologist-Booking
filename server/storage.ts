@@ -28,6 +28,7 @@ export interface IStorage {
   getBookings(): Promise<BookingResponse[]>;
   createBooking(booking: CreateBookingRequest): Promise<BookingResponse>;
   updateBooking(id: number, updates: UpdateBookingRequest): Promise<BookingResponse>;
+  deleteBooking(id: number): Promise<void>;
 
   getPosts(includeUnpublished?: boolean): Promise<Post[]>;
   getPost(id: number): Promise<Post | undefined>;
@@ -90,6 +91,10 @@ export class DatabaseStorage implements IStorage {
       .where(eq(bookings.id, id))
       .returning();
     return updatedBooking;
+  }
+
+  async deleteBooking(id: number): Promise<void> {
+    await db.delete(bookings).where(eq(bookings.id, id));
   }
 
   async getPosts(includeUnpublished = false): Promise<Post[]> {

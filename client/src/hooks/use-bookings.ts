@@ -66,6 +66,30 @@ export function useCreateBooking() {
   });
 }
 
+export function useDeleteBooking() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: number) => {
+      const url = buildUrl(api.bookings.delete.path, { id });
+      const res = await fetch(url, {
+        method: api.bookings.delete.method,
+        headers: authHeaders(),
+        credentials: "include",
+      });
+      if (!res.ok) throw new Error("Не удалось удалить запись");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.bookings.list.path] });
+      toast({ description: "Запись удалена" });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Ошибка", description: error.message, variant: "destructive" });
+    },
+  });
+}
+
 export function useUpdateBookingStatus() {
   const queryClient = useQueryClient();
   const { toast } = useToast();

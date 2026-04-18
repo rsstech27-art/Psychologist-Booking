@@ -278,6 +278,11 @@ export async function registerRoutes(
     }
   });
 
+  app.delete(api.bookings.delete.path, requireAdmin, async (req, res) => {
+    await storage.deleteBooking(Number(req.params.id));
+    res.status(204).send();
+  });
+
   // ─── Blog Posts ───────────────────────────────────────────────────────────
 
   app.get(api.posts.list.path, async (req, res) => {

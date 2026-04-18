@@ -1,11 +1,12 @@
-import { useBookings } from "@/hooks/use-bookings";
+import { useBookings, useDeleteBooking } from "@/hooks/use-bookings";
 import { useServices } from "@/hooks/use-services";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, addDays, subDays, addMonths, subMonths, addWeeks, subWeeks } from "date-fns";
 import { ru } from "date-fns/locale";
-import { Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase } from "lucide-react";
+import { Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, Globe, Clock, FileText, CalendarCheck, LogOut, KeyRound, Eye, EyeOff, ShieldCheck, Save, Briefcase, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { BlogManager } from "@/components/BlogManager";
@@ -94,7 +95,9 @@ export default function Admin() {
   const [viewDate, setViewDate] = useState(new Date());
   const [viewType, setViewType] = useState<ViewType>("week");
   const [activeTab, setActiveTab] = useState("bookings");
+  const [deleteBookingId, setDeleteBookingId] = useState<number | null>(null);
   const { toast } = useToast();
+  const deleteBooking = useDeleteBooking();
 
   const { data: privacyDoc } = useQuery<{ content: string }>({
     queryKey: ["/api/documents", "privacy"],
@@ -283,9 +286,21 @@ export default function Admin() {
     return (
       <Card key={booking.id} className="glass-panel border-white/5 rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-xl group">
         <div className="p-8 md:p-12 flex flex-col gap-5">
-          <span className="text-muted-foreground text-sm font-light flex items-center gap-2">
-            <CalendarIcon className="w-4 h-4 text-primary" /> {format(new Date(booking.date), "PPP p", { locale: ru })}
-          </span>
+          <div className="flex items-start justify-between gap-4">
+            <span className="text-muted-foreground text-sm font-light flex items-center gap-2">
+              <CalendarIcon className="w-4 h-4 text-primary" /> {format(new Date(booking.date), "PPP p", { locale: ru })}
+            </span>
+            <Button
+              variant="ghost"
+              size="icon"
+              data-testid={`button-delete-booking-${booking.id}`}
+              onClick={() => setDeleteBookingId(booking.id)}
+              className="rounded-xl text-muted-foreground/40 hover:text-red-400 hover:bg-red-500/10 transition-all flex-shrink-0 -mt-1 -mr-2"
+              title="Удалить запись"
+            >
+              <Trash2 className="w-4 h-4" />
+            </Button>
+          </div>
           <h3 className="text-3xl font-display font-semibold group-hover:text-primary transition-colors">{booking.name}</h3>
           <div className="flex flex-wrap gap-6 text-sm font-light text-muted-foreground">
             <span className="flex items-center gap-2 border-r border-white/10 pr-6 font-medium text-foreground">
@@ -313,6 +328,40 @@ export default function Admin() {
   };
 
   return (
+    <>
+    <AlertDialog open={deleteBookingId !== null} onOpenChange={(open) => { if (!open) setDeleteBookingId(null); }}>
+      <AlertDialogContent className="glass-panel border-white/10 rounded-[2rem]">
+        <AlertDialogHeader>
+          <AlertDialogTitle className="font-display">Удалить запись?</AlertDialogTitle>
+          <AlertDialogDescription className="text-muted-foreground font-light">
+            Запись будет удалена безвозвратно. Это действие нельзя отменить.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel
+            data-testid="button-delete-cancel"
+            className="rounded-xl"
+            onClick={() => setDeleteBookingId(null)}
+          >
+            Отмена
+          </AlertDialogCancel>
+          <AlertDialogAction
+            data-testid="button-delete-confirm"
+            className="rounded-xl bg-red-500 hover:bg-red-600 text-white"
+            onClick={() => {
+              if (deleteBookingId !== null) {
+                deleteBooking.mutate(deleteBookingId, {
+                  onSettled: () => setDeleteBookingId(null),
+                });
+              }
+            }}
+          >
+            {deleteBooking.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "Удалить"}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -419,5 +468,6 @@ export default function Admin() {
         </div>
       </div>
     </div>
+    </>
   );
 }
