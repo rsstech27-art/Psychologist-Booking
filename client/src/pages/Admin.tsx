@@ -330,10 +330,10 @@ export default function Admin() {
   return (
     <>
     <AlertDialog open={deleteBookingId !== null} onOpenChange={(open) => { if (!open) setDeleteBookingId(null); }}>
-      <AlertDialogContent className="glass-panel border-white/10 rounded-[2rem]">
+      <AlertDialogContent className="bg-[#fdf8f5] border border-[#e0d5cc] rounded-[2rem] shadow-2xl">
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-display">Удалить запись?</AlertDialogTitle>
-          <AlertDialogDescription className="text-muted-foreground font-light">
+          <AlertDialogTitle className="font-display text-[#3d2b1f]">Удалить запись?</AlertDialogTitle>
+          <AlertDialogDescription className="text-[#7c6b61] font-light">
             Запись будет удалена безвозвратно. Это действие нельзя отменить.
           </AlertDialogDescription>
         </AlertDialogHeader>
