@@ -11,7 +11,7 @@ function authHeaders(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
-export function useBookings() {
+export function useBookings(enabled = true) {
   return useQuery<z.infer<typeof api.bookings.list.responses[200]>>({
     queryKey: [api.bookings.list.path],
     queryFn: async () => {
@@ -22,6 +22,8 @@ export function useBookings() {
       if (!res.ok) throw new Error("Failed to fetch bookings");
       return res.json();
     },
+    enabled,
+    staleTime: 0,
   });
 }
 

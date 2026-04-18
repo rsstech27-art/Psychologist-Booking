@@ -122,7 +122,7 @@ export default function Admin() {
     },
   });
 
-  const { data: bookings, isLoading: isLoadingBookings } = useBookings();
+  const { data: bookings, isLoading: isLoadingBookings } = useBookings(isAuthenticated);
   const { data: services } = useServices();
 
   if (!isAuthenticated) {
