@@ -4,6 +4,16 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 import helmet from "helmet";
 
+// ── Catch unhandled errors so they always appear in deployment logs ───────────
+process.on("uncaughtException", (err) => {
+  console.error("[startup] uncaughtException:", err);
+  process.exit(1);
+});
+process.on("unhandledRejection", (reason) => {
+  console.error("[startup] unhandledRejection:", reason);
+  process.exit(1);
+});
+
 const app = express();
 const httpServer = createServer(app);
 
@@ -17,7 +27,6 @@ declare module "http" {
 }
 
 // ── Security headers (OWASP A05) ─────────────────────────────────────────────
-// FIX #5: tighten CSP in production — remove unsafe-eval; keep it only in dev
 const isProd = process.env.NODE_ENV === "production";
 app.use(
   helmet({
@@ -25,15 +34,14 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: isProd
-          ? ["'self'", "'unsafe-inline'"]              // no unsafe-eval in prod
-          : ["'self'", "'unsafe-inline'", "'unsafe-eval'"], // Vite HMR needs it in dev
+          ? ["'self'", "'unsafe-inline'"]
+          : ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
         imgSrc: ["'self'", "data:", "https:"],
         connectSrc: ["'self'"],
         fontSrc: ["'self'", "data:"],
         objectSrc: ["'none'"],
         frameSrc: ["'none'"],
-        // FIX #5: block mixed-content and upgrade to HTTPS in prod
         ...(isProd && { upgradeInsecureRequests: [] }),
       },
     },
@@ -79,43 +87,52 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  await registerRoutes(httpServer, app);
+  try {
+    console.log("[startup] NODE_ENV:", process.env.NODE_ENV);
+    console.log("[startup] PORT env:", process.env.PORT);
+    console.log("[startup] ADMIN_TOKEN set:", !!process.env.ADMIN_TOKEN);
+    console.log("[startup] MARINA_DB_URL set:", !!process.env.MARINA_DB_URL);
 
-  app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
-    const status = err.status || err.statusCode || 500;
+    console.log("[startup] registering routes...");
+    await registerRoutes(httpServer, app);
+    console.log("[startup] routes registered");
 
-    // FIX #6: never send internal error details to clients in production.
-    // Stack traces / DB error messages can leak schema and query structure (OWASP A09).
-    console.error("Unhandled error:", err);
+    app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
+      const status = err.status || err.statusCode || 500;
+      console.error("Unhandled error:", err);
+      if (res.headersSent) {
+        return next(err);
+      }
+      const message =
+        status < 500
+          ? (err.message || "Bad Request")
+          : "Внутренняя ошибка сервера";
+      return res.status(status).json({ message });
+    });
 
-    if (res.headersSent) {
-      return next(err);
+    if (process.env.NODE_ENV === "production") {
+      console.log("[startup] setting up static serving...");
+      serveStatic(app);
+      console.log("[startup] static serving ready");
+    } else {
+      const { setupVite } = await import("./vite");
+      await setupVite(httpServer, app);
     }
 
-    const message =
-      status < 500
-        ? (err.message || "Bad Request")     // 4xx: safe to echo client-caused errors
-        : "Внутренняя ошибка сервера";        // 5xx: always generic in prod & dev
-
-    return res.status(status).json({ message });
-  });
-
-  if (process.env.NODE_ENV === "production") {
-    serveStatic(app);
-  } else {
-    const { setupVite } = await import("./vite");
-    await setupVite(httpServer, app);
+    const port = parseInt(process.env.PORT || "5000", 10);
+    console.log("[startup] binding to port", port);
+    httpServer.listen(
+      {
+        port,
+        host: "0.0.0.0",
+        reusePort: true,
+      },
+      () => {
+        log(`serving on port ${port}`);
+      }
+    );
+  } catch (err) {
+    console.error("[startup] FATAL ERROR during startup:", err);
+    process.exit(1);
   }
-
-  const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    }
-  );
 })();

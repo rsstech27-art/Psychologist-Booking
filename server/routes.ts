@@ -409,7 +409,12 @@ export async function registerRoutes(
     res.json(doc);
   });
 
-  await seedDatabase();
+  // Run seeding in the background — do NOT await here.
+  // If the external DB is temporarily unreachable at startup the server must
+  // still open port 5000; seeding will retry on the next deploy/restart.
+  seedDatabase().catch((err) =>
+    console.error("[seed] seedDatabase failed (non-fatal):", err)
+  );
 
   return httpServer;
 }

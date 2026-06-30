@@ -12,6 +12,8 @@ if (!dbUrl) {
 export const pool = new Pool({
   connectionString: dbUrl,
   options: "-c search_path=marina_site,public",
+  connectionTimeoutMillis: 10_000,  // fail fast if DB unreachable
+  idleTimeoutMillis: 30_000,
 });
 
 export const db = drizzle(pool, { schema });
