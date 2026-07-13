@@ -23,7 +23,7 @@ const allowlist = [
   "openai",
   "passport",
   "passport-local",
-  "pg",
+  "mysql2",
   "stripe",
   "uuid",
   "ws",

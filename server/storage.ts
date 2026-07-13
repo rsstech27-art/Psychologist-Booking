@@ -14,7 +14,7 @@ import {
   type ReactionType,
   type ReactionCounts,
 } from "@shared/schema";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 export interface IStorage {
   getServices(): Promise<ServiceResponse[]>;
@@ -49,12 +49,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createService(service: InsertService): Promise<ServiceResponse> {
-    const [newService] = await db.insert(services).values(service).returning();
+    const [{ id }] = await db.insert(services).values(service).$returningId();
+    const [newService] = await db.select().from(services).where(eq(services.id, id));
     return newService;
   }
 
   async updateService(id: number, updates: Partial<InsertService>): Promise<ServiceResponse> {
-    const [updated] = await db.update(services).set(updates).where(eq(services.id, id)).returning();
+    await db.update(services).set(updates).where(eq(services.id, id));
+    const [updated] = await db.select().from(services).where(eq(services.id, id));
     return updated;
   }
 
@@ -69,10 +71,8 @@ export class DatabaseStorage implements IStorage {
 
   async updateSettings(updates: Partial<TherapistSettings>): Promise<TherapistSettings> {
     const [settings] = await db.select().from(therapistSettings);
-    const [updated] = await db.update(therapistSettings)
-      .set(updates)
-      .where(eq(therapistSettings.id, settings.id))
-      .returning();
+    await db.update(therapistSettings).set(updates).where(eq(therapistSettings.id, settings.id));
+    const [updated] = await db.select().from(therapistSettings).where(eq(therapistSettings.id, settings.id));
     return updated;
   }
 
@@ -81,16 +81,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createBooking(booking: CreateBookingRequest): Promise<BookingResponse> {
-    const [newBooking] = await db.insert(bookings).values(booking).returning();
+    const [{ id }] = await db.insert(bookings).values(booking).$returningId();
+    const [newBooking] = await db.select().from(bookings).where(eq(bookings.id, id));
     return newBooking;
   }
 
   async updateBooking(id: number, updates: UpdateBookingRequest): Promise<BookingResponse> {
-    const [updatedBooking] = await db.update(bookings)
-      .set(updates)
-      .where(eq(bookings.id, id))
-      .returning();
-    return updatedBooking;
+    await db.update(bookings).set(updates).where(eq(bookings.id, id));
+    const [updated] = await db.select().from(bookings).where(eq(bookings.id, id));
+    return updated;
   }
 
   async deleteBooking(id: number): Promise<void> {
@@ -110,15 +109,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createPost(post: InsertPost): Promise<Post> {
-    const [newPost] = await db.insert(posts).values(post).returning();
+    const [{ id }] = await db.insert(posts).values(post).$returningId();
+    const [newPost] = await db.select().from(posts).where(eq(posts.id, id));
     return newPost;
   }
 
   async updatePost(id: number, updates: Partial<InsertPost>): Promise<Post> {
-    const [updated] = await db.update(posts)
-      .set({ ...updates, updatedAt: new Date() })
-      .where(eq(posts.id, id))
-      .returning();
+    await db.update(posts).set({ ...updates, updatedAt: new Date() }).where(eq(posts.id, id));
+    const [updated] = await db.select().from(posts).where(eq(posts.id, id));
     return updated;
   }
 
@@ -132,11 +130,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertDocument(key: string, content: string): Promise<SiteDocument> {
-    const [doc] = await db
+    await db
       .insert(siteDocuments)
       .values({ key, content, updatedAt: new Date() })
-      .onConflictDoUpdate({ target: siteDocuments.key, set: { content, updatedAt: new Date() } })
-      .returning();
+      .onDuplicateKeyUpdate({ set: { content, updatedAt: new Date() } });
+    const [doc] = await db.select().from(siteDocuments).where(eq(siteDocuments.key, key));
     return doc;
   }
 
@@ -151,8 +149,7 @@ export class DatabaseStorage implements IStorage {
     await db
       .insert(postReactions)
       .values({ postId, type, count: 1 })
-      .onConflictDoUpdate({
-        target: [postReactions.postId, postReactions.type],
+      .onDuplicateKeyUpdate({
         set: { count: sql`${postReactions.count} + 1` },
       });
     return this.getReactions(postId);

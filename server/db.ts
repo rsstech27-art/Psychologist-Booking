@@ -1,19 +1,17 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import pg from "pg";
+import { drizzle } from "drizzle-orm/mysql2";
+import mysql from "mysql2/promise";
 import * as schema from "@shared/schema";
 
-const { Pool } = pg;
-
-const dbUrl = process.env.MARINA_DB_URL || process.env.DATABASE_URL;
+const dbUrl = process.env.MYSQL_URL;
 if (!dbUrl) {
-  throw new Error("MARINA_DB_URL must be set. Please configure the database connection.");
+  throw new Error("MYSQL_URL must be set. Please configure the MySQL database connection.");
 }
 
-export const pool = new Pool({
-  connectionString: dbUrl,
-  options: "-c search_path=marina_site,public",
-  connectionTimeoutMillis: 10_000,  // fail fast if DB unreachable
-  idleTimeoutMillis: 30_000,
+export const pool = mysql.createPool({
+  uri: dbUrl,
+  waitForConnections: true,
+  connectionLimit: 10,
+  connectTimeout: 10_000,
 });
 
-export const db = drizzle(pool, { schema });
+export const db = drizzle(pool, { schema, mode: "default" });

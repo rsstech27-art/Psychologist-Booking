@@ -1,46 +1,44 @@
-import { pgSchema, text, serial, integer, timestamp, jsonb, boolean, primaryKey } from "drizzle-orm/pg-core";
+import { mysqlTable, text, int, varchar, timestamp, json, boolean, primaryKey, mysqlEnum } from "drizzle-orm/mysql-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const marinaSchema = pgSchema("marina_site");
-
-export const services = marinaSchema.table("services", {
-  id: serial("id").primaryKey(),
+export const services = mysqlTable("services", {
+  id: int("id").autoincrement().primaryKey(),
   name: text("name").notNull(),
   description: text("description").notNull(),
-  durationMinutes: integer("duration_minutes").notNull(),
-  price: integer("price").notNull(),
-  type: text("type", { enum: ["online", "offline", "both"] }).default("both").notNull(),
+  durationMinutes: int("duration_minutes").notNull(),
+  price: int("price").notNull(),
+  type: mysqlEnum("type", ["online", "offline", "both"]).default("both").notNull(),
 });
 
-export const therapistSettings = marinaSchema.table("therapist_settings", {
-  id: serial("id").primaryKey(),
-  workingHours: jsonb("working_hours").notNull(),
-  sessionDuration: integer("session_duration").default(50).notNull(),
-  breakDuration: integer("break_duration").default(10).notNull(),
-  officeAddress: text("office_address").default("ул. Пушкина, д. 10, офис 42").notNull(),
-  contactEmail: text("contact_email"),
-  contactPhone: text("contact_phone"),
+export const therapistSettings = mysqlTable("therapist_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  workingHours: json("working_hours").notNull(),
+  sessionDuration: int("session_duration").default(50).notNull(),
+  breakDuration: int("break_duration").default(10).notNull(),
+  officeAddress: varchar("office_address", { length: 500 }).default("ул. Пушкина, д. 10, офис 42").notNull(),
+  contactEmail: varchar("contact_email", { length: 255 }),
+  contactPhone: varchar("contact_phone", { length: 50 }),
 });
 
-export const bookings = marinaSchema.table("bookings", {
-  id: serial("id").primaryKey(),
+export const bookings = mysqlTable("bookings", {
+  id: int("id").autoincrement().primaryKey(),
   name: text("name").notNull(),
-  phone: text("phone").notNull(),
-  email: text("email"),
-  serviceId: integer("service_id").references(() => services.id).notNull(),
+  phone: varchar("phone", { length: 50 }).notNull(),
+  email: varchar("email", { length: 255 }),
+  serviceId: int("service_id").references(() => services.id).notNull(),
   date: timestamp("date").notNull(),
   message: text("message"),
-  status: text("status", { enum: ["pending", "confirmed", "rejected", "completed", "cancelled"] }).default("pending").notNull(),
-  sessionType: text("session_type", { enum: ["online", "offline"] }).default("online").notNull(),
+  status: mysqlEnum("status", ["pending", "confirmed", "rejected", "completed", "cancelled"]).default("pending").notNull(),
+  sessionType: mysqlEnum("session_type", ["online", "offline"]).default("online").notNull(),
   consent: boolean("consent").default(false).notNull(),
   marketingConsent: boolean("marketing_consent").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const posts = marinaSchema.table("posts", {
-  id: serial("id").primaryKey(),
+export const posts = mysqlTable("posts", {
+  id: int("id").autoincrement().primaryKey(),
   title: text("title").notNull(),
   content: text("content").notNull(),
   excerpt: text("excerpt").notNull(),
@@ -53,18 +51,18 @@ export const posts = marinaSchema.table("posts", {
 export const REACTION_TYPES = ["happy", "fire", "sad", "angry"] as const;
 export type ReactionType = typeof REACTION_TYPES[number];
 
-export const postReactions = marinaSchema.table("post_reactions", {
-  postId: integer("post_id").references(() => posts.id, { onDelete: "cascade" }).notNull(),
-  type: text("type", { enum: REACTION_TYPES }).notNull(),
-  count: integer("count").default(0).notNull(),
+export const postReactions = mysqlTable("post_reactions", {
+  postId: int("post_id").references(() => posts.id, { onDelete: "cascade" }).notNull(),
+  type: mysqlEnum("type", REACTION_TYPES).notNull(),
+  count: int("count").default(0).notNull(),
 }, (t) => [primaryKey({ columns: [t.postId, t.type] })]);
 
 export type PostReaction = typeof postReactions.$inferSelect;
 export type ReactionCounts = Record<ReactionType, number>;
 
-export const siteDocuments = marinaSchema.table("site_documents", {
-  key: text("key").primaryKey(),
-  content: text("content").notNull().default(""),
+export const siteDocuments = mysqlTable("site_documents", {
+  key: varchar("key", { length: 255 }).primaryKey(),
+  content: text("content").notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
