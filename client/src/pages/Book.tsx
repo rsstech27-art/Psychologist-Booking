@@ -3,7 +3,7 @@ import { useLocation, useSearch } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format, set } from "date-fns";
+import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import { CalendarIcon, Loader2, CheckCircle2, Clock, MapPin, Globe, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -110,8 +110,11 @@ export default function Book() {
   });
 
   function onSubmit(data: BookingFormValues) {
-    const [hours, minutes] = data.time.split(":").map(Number);
-    const bookingDateTime = set(data.date, { hours, minutes, seconds: 0, milliseconds: 0 });
+    // Format the selected date as YYYY-MM-DD in Vladivostok TZ, then attach the
+    // chosen slot time with an explicit +10:00 offset so the resulting UTC timestamp
+    // is always correct regardless of the browser's local timezone.
+    const dateStrVlad = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Vladivostok" }).format(data.date);
+    const bookingDateTime = new Date(`${dateStrVlad}T${data.time}:00+10:00`);
 
     const apiData = {
       name: data.name,
