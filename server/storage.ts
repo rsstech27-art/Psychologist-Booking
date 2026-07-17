@@ -49,14 +49,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createService(service: InsertService): Promise<ServiceResponse> {
-    const [{ id }] = await db.insert(services).values(service).$returningId();
-    const [newService] = await db.select().from(services).where(eq(services.id, id));
+    const [newService] = await db.insert(services).values(service).returning();
     return newService;
   }
 
   async updateService(id: number, updates: Partial<InsertService>): Promise<ServiceResponse> {
-    await db.update(services).set(updates).where(eq(services.id, id));
-    const [updated] = await db.select().from(services).where(eq(services.id, id));
+    const [updated] = await db.update(services).set(updates).where(eq(services.id, id)).returning();
     return updated;
   }
 
@@ -71,8 +69,11 @@ export class DatabaseStorage implements IStorage {
 
   async updateSettings(updates: Partial<TherapistSettings>): Promise<TherapistSettings> {
     const [settings] = await db.select().from(therapistSettings);
-    await db.update(therapistSettings).set(updates).where(eq(therapistSettings.id, settings.id));
-    const [updated] = await db.select().from(therapistSettings).where(eq(therapistSettings.id, settings.id));
+    const [updated] = await db
+      .update(therapistSettings)
+      .set(updates)
+      .where(eq(therapistSettings.id, settings.id))
+      .returning();
     return updated;
   }
 
@@ -81,14 +82,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createBooking(booking: CreateBookingRequest): Promise<BookingResponse> {
-    const [{ id }] = await db.insert(bookings).values(booking).$returningId();
-    const [newBooking] = await db.select().from(bookings).where(eq(bookings.id, id));
+    const [newBooking] = await db.insert(bookings).values(booking).returning();
     return newBooking;
   }
 
   async updateBooking(id: number, updates: UpdateBookingRequest): Promise<BookingResponse> {
-    await db.update(bookings).set(updates).where(eq(bookings.id, id));
-    const [updated] = await db.select().from(bookings).where(eq(bookings.id, id));
+    const [updated] = await db.update(bookings).set(updates).where(eq(bookings.id, id)).returning();
     return updated;
   }
 
@@ -109,14 +108,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createPost(post: InsertPost): Promise<Post> {
-    const [{ id }] = await db.insert(posts).values(post).$returningId();
-    const [newPost] = await db.select().from(posts).where(eq(posts.id, id));
+    const [newPost] = await db.insert(posts).values(post).returning();
     return newPost;
   }
 
   async updatePost(id: number, updates: Partial<InsertPost>): Promise<Post> {
-    await db.update(posts).set({ ...updates, updatedAt: new Date() }).where(eq(posts.id, id));
-    const [updated] = await db.select().from(posts).where(eq(posts.id, id));
+    const [updated] = await db
+      .update(posts)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(posts.id, id))
+      .returning();
     return updated;
   }
 
@@ -130,11 +131,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertDocument(key: string, content: string): Promise<SiteDocument> {
-    await db
+    const [doc] = await db
       .insert(siteDocuments)
       .values({ key, content, updatedAt: new Date() })
-      .onDuplicateKeyUpdate({ set: { content, updatedAt: new Date() } });
-    const [doc] = await db.select().from(siteDocuments).where(eq(siteDocuments.key, key));
+      .onConflictDoUpdate({
+        target: siteDocuments.key,
+        set: { content, updatedAt: new Date() },
+      })
+      .returning();
     return doc;
   }
 
@@ -149,7 +153,8 @@ export class DatabaseStorage implements IStorage {
     await db
       .insert(postReactions)
       .values({ postId, type, count: 1 })
-      .onDuplicateKeyUpdate({
+      .onConflictDoUpdate({
+        target: [postReactions.postId, postReactions.type],
         set: { count: sql`${postReactions.count} + 1` },
       });
     return this.getReactions(postId);

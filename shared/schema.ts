@@ -1,44 +1,44 @@
-import { mysqlTable, text, int, varchar, timestamp, json, boolean, primaryKey, mysqlEnum } from "drizzle-orm/mysql-core";
+import { pgTable, text, integer, varchar, timestamp, json, boolean, primaryKey } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const services = mysqlTable("services", {
-  id: int("id").autoincrement().primaryKey(),
+export const services = pgTable("services", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: text("name").notNull(),
   description: text("description").notNull(),
-  durationMinutes: int("duration_minutes").notNull(),
-  price: int("price").notNull(),
-  type: mysqlEnum("type", ["online", "offline", "both"]).default("both").notNull(),
+  durationMinutes: integer("duration_minutes").notNull(),
+  price: integer("price").notNull(),
+  type: text("type").default("both").notNull(),
 });
 
-export const therapistSettings = mysqlTable("therapist_settings", {
-  id: int("id").autoincrement().primaryKey(),
+export const therapistSettings = pgTable("therapist_settings", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   workingHours: json("working_hours").notNull(),
-  sessionDuration: int("session_duration").default(50).notNull(),
-  breakDuration: int("break_duration").default(10).notNull(),
+  sessionDuration: integer("session_duration").default(50).notNull(),
+  breakDuration: integer("break_duration").default(10).notNull(),
   officeAddress: varchar("office_address", { length: 500 }).default("ул. Пушкина, д. 10, офис 42").notNull(),
   contactEmail: varchar("contact_email", { length: 255 }),
   contactPhone: varchar("contact_phone", { length: 50 }),
 });
 
-export const bookings = mysqlTable("bookings", {
-  id: int("id").autoincrement().primaryKey(),
+export const bookings = pgTable("bookings", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   name: text("name").notNull(),
   phone: varchar("phone", { length: 50 }).notNull(),
   email: varchar("email", { length: 255 }),
-  serviceId: int("service_id").references(() => services.id).notNull(),
+  serviceId: integer("service_id").references(() => services.id).notNull(),
   date: timestamp("date").notNull(),
   message: text("message"),
-  status: mysqlEnum("status", ["pending", "confirmed", "rejected", "completed", "cancelled"]).default("pending").notNull(),
-  sessionType: mysqlEnum("session_type", ["online", "offline"]).default("online").notNull(),
+  status: text("status").default("pending").notNull(),
+  sessionType: text("session_type").default("online").notNull(),
   consent: boolean("consent").default(false).notNull(),
   marketingConsent: boolean("marketing_consent").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const posts = mysqlTable("posts", {
-  id: int("id").autoincrement().primaryKey(),
+export const posts = pgTable("posts", {
+  id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
   title: text("title").notNull(),
   content: text("content").notNull(),
   excerpt: text("excerpt").notNull(),
@@ -51,16 +51,16 @@ export const posts = mysqlTable("posts", {
 export const REACTION_TYPES = ["happy", "fire", "sad", "angry"] as const;
 export type ReactionType = typeof REACTION_TYPES[number];
 
-export const postReactions = mysqlTable("post_reactions", {
-  postId: int("post_id").references(() => posts.id, { onDelete: "cascade" }).notNull(),
-  type: mysqlEnum("type", REACTION_TYPES).notNull(),
-  count: int("count").default(0).notNull(),
+export const postReactions = pgTable("post_reactions", {
+  postId: integer("post_id").references(() => posts.id, { onDelete: "cascade" }).notNull(),
+  type: text("type").notNull(),
+  count: integer("count").default(0).notNull(),
 }, (t) => [primaryKey({ columns: [t.postId, t.type] })]);
 
 export type PostReaction = typeof postReactions.$inferSelect;
 export type ReactionCounts = Record<ReactionType, number>;
 
-export const siteDocuments = mysqlTable("site_documents", {
+export const siteDocuments = pgTable("site_documents", {
   key: varchar("key", { length: 255 }).primaryKey(),
   content: text("content").notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

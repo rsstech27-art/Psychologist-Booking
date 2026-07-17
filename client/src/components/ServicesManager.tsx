@@ -41,7 +41,7 @@ export function ServicesManager() {
       setEditingId(null);
       toast({ description: "Услуга обновлена" });
     },
-    onError: () => toast({ description: "Ошибка при обновлении", variant: "destructive" }),
+    onError: (err) => toast({ description: `Ошибка при обновлении: ${err.message}`, variant: "destructive" }),
   });
 
   const createService = useMutation({
@@ -52,7 +52,7 @@ export function ServicesManager() {
       setNewData(emptyService);
       toast({ description: "Услуга добавлена" });
     },
-    onError: () => toast({ description: "Ошибка при создании", variant: "destructive" }),
+    onError: (err) => toast({ description: `Ошибка при создании: ${err.message}`, variant: "destructive" }),
   });
 
   const deleteService = useMutation({
@@ -204,7 +204,10 @@ function ServiceForm({
   onChange: (d: any) => void;
 }) {
   const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const val = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+    let val: string | number = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+    if (field === "price" || field === "durationMinutes") {
+      val = Math.round(val as number);
+    }
     onChange({ ...data, [field]: val });
   };
 
@@ -236,6 +239,7 @@ function ServiceForm({
         <Input
           type="number"
           min={0}
+          step={1}
           value={data.price}
           onChange={set("price")}
           className="rounded-xl h-12 bg-white/5 border-white/10"
