@@ -68,6 +68,12 @@ export async function registerRoutes(
     res.json(settings);
   });
 
+  // Accept "HH:mm" and legacy "HH:mm:ss" values (older data/manual DB edits),
+  // normalized down to "HH:mm" — one malformed day shouldn't block saving the rest of the settings.
+  const timeStr = z.string()
+    .regex(/^\d{2}:\d{2}(:\d{2})?$/, "Неверный формат времени, ожидается ЧЧ:ММ")
+    .transform((v) => v.slice(0, 5));
+
   // FIX #2: validate settings payload — prevents infinite-loop DoS via sessionDuration=0
   const settingsPatchSchema = z.object({
     officeAddress:   z.string().max(500).optional(),
@@ -77,16 +83,15 @@ export async function registerRoutes(
     sessionDuration: z.number().int().min(1).max(480).optional(),
     breakDuration:   z.number().int().min(0).max(120).optional(),
     workingHours:    z.record(z.object({
-      start:  z.string().regex(/^\d{2}:\d{2}$/),
-      end:    z.string().regex(/^\d{2}:\d{2}$/),
+      start:  timeStr,
+      end:    timeStr,
       active: z.boolean(),
       breaks: z.array(z.object({
-        start: z.string().regex(/^\d{2}:\d{2}$/),
-        end:   z.string().regex(/^\d{2}:\d{2}$/),
+        start: timeStr,
+        end:   timeStr,
       })).optional(),
     })).optional(),
   });
-
   app.patch(api.settings.get.path, requireAdmin, async (req, res) => {
     try {
       const body = settingsPatchSchema.parse(req.body);
