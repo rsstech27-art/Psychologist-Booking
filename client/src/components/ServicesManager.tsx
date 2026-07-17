@@ -236,9 +236,10 @@ function ServiceForm({
       </div>
       <div>
         <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2 block">Стоимость (₽)</label>
-        <Input
+               <Input
           type="number"
           min={0}
+          step={1}
           value={data.price}
           onChange={set("price")}
           className="rounded-xl h-12 bg-white/5 border-white/10"
