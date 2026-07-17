@@ -94,11 +94,13 @@ export default function Book() {
   const selectedServiceId = form.watch("serviceId");
   const selectedService = services?.find(s => s.id === selectedServiceId);
 
+  const selectedDateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : undefined;
+
   const { data: availableSlots, isLoading: isLoadingSlots } = useQuery({
-    queryKey: ["/api/bookings/available", selectedDate?.toISOString().split('T')[0]],
+    queryKey: ["/api/bookings/available", selectedDateStr],
     queryFn: async () => {
-      if (!selectedDate) return [];
-      const res = await fetch(`/api/bookings/available?date=${selectedDate.toISOString().split('T')[0]}`);
+      if (!selectedDateStr) return [];
+      const res = await fetch(`/api/bookings/available?date=${selectedDateStr}`);
       if (!res.ok) throw new Error("Failed to fetch slots");
       return res.json() as Promise<string[]>;
     },
