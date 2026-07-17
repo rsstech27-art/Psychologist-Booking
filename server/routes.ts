@@ -92,7 +92,6 @@ export async function registerRoutes(
       })).optional(),
     })).optional(),
   });
-
   app.patch(api.settings.get.path, requireAdmin, async (req, res) => {
     try {
       const body = settingsPatchSchema.parse(req.body);

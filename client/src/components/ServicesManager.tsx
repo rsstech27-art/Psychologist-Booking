@@ -52,6 +52,7 @@ export function ServicesManager() {
       setNewData(emptyService);
       toast({ description: "Услуга добавлена" });
     },
+
     onError: (err) => toast({ description: `Ошибка при создании: ${err.message}`, variant: "destructive" }),
   });
 
@@ -236,7 +237,7 @@ function ServiceForm({
       </div>
       <div>
         <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2 block">Стоимость (₽)</label>
-        <Input
+               <Input
           type="number"
           min={0}
           step={1}
