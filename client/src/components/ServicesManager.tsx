@@ -203,8 +203,11 @@ function ServiceForm({
   data: { name: string; description: string; price: number; durationMinutes: number; type: string };
   onChange: (d: any) => void;
 }) {
-  const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const val = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+   const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    let val: string | number = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+    if (field === "price" || field === "durationMinutes") {
+      val = Math.round(val as number);
+    }
     onChange({ ...data, [field]: val });
   };
 
