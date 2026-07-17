@@ -17,3 +17,16 @@ export const publicLimiter = rateLimit({
   legacyHeaders: false,
   message: { message: "Слишком много запросов. Подождите немного." },
 });
+
+/**
+ * Stricter limiter for booking creation — 5 submissions per 10 min per IP.
+ * Each accepted booking triggers at least one outbound email; this limits
+ * how fast a single IP can use the form as a mail-bomb primitive (OWASP A04).
+ */
+export const bookingLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Слишком много запросов на запись. Пожалуйста, подождите 10 минут." },
+});

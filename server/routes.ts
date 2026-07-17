@@ -9,7 +9,7 @@ import { db } from "./db";
 import { sanitizeText, sanitizeRichText, sanitizeObject, sanitizeUrl } from "./sanitize";
 import { sendBookingNotification, sendClientConfirmation } from "./mailer";
 import { requireAdmin, handleAdminLogin, safeTokenCompare } from "./adminAuth";
-import { loginLimiter, publicLimiter } from "./rateLimiter";
+import { loginLimiter, publicLimiter, bookingLimiter } from "./rateLimiter";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -177,7 +177,7 @@ export async function registerRoutes(
     res.json(bookingsList);
   });
 
-  app.post(api.bookings.create.path, publicLimiter, async (req, res) => {
+  app.post(api.bookings.create.path, bookingLimiter, async (req, res) => {
     try {
       const bodySchema = api.bookings.create.input.extend({
         serviceId: z.coerce.number(),
@@ -214,11 +214,48 @@ export async function registerRoutes(
         return res.status(400).json({ message: "Этот день не является рабочим" });
       }
 
+      // FIX #1: verify the submitted time matches a server-computed valid slot.
+      // Replicates the same logic used by GET /api/bookings/available so that a
+      // direct HTTP request cannot bypass working-hours or break restrictions.
+      const slotStart = parse(dayConfig.start, "HH:mm", bookingDate);
+      const slotEnd   = parse(dayConfig.end,   "HH:mm", bookingDate);
+
+      const isInBreak = (time: Date): boolean => {
+        if (!dayConfig.breaks) return false;
+        return dayConfig.breaks.some((bp) => {
+          const bStart = parse(bp.start, "HH:mm", bookingDate);
+          const bEnd   = parse(bp.end,   "HH:mm", bookingDate);
+          return !isBefore(time, bStart) && isBefore(time, bEnd);
+        });
+      };
+
+      let validSlot = false;
+      let cursor = slotStart;
+      while (isBefore(cursor, slotEnd)) {
+        if (format(cursor, "HH:mm") === format(bookingDate, "HH:mm")) {
+          if (!isInBreak(cursor)) validSlot = true;
+          break;
+        }
+        cursor = addMinutes(cursor, settings.sessionDuration + settings.breakDuration);
+      }
+
+      if (!validSlot) {
+        return res.status(400).json({ message: "Выбранное время не является доступным слотом" });
+      }
+
+      // Canonicalize to the exact slot start produced by the server (cursor has ss=0, ms=0
+      // from date-fns parse). This ensures every booking for the same slot stores an
+      // identical timestamp so the DB partial unique index reliably prevents duplicates
+      // even when two concurrent requests arrive with different sub-minute timestamps
+      // (e.g. 10:00:01 vs 10:00:59 — without this they would have distinct timestamps
+      // and both would pass the unique constraint check).
+      const canonicalInput = { ...input, date: cursor };
+
       const existingBookings = await storage.getBookings();
       const conflict = existingBookings.some(
         (b) =>
           format(new Date(b.date), "yyyy-MM-dd HH:mm") ===
-            format(bookingDate, "yyyy-MM-dd HH:mm") &&
+            format(cursor, "yyyy-MM-dd HH:mm") &&
           b.status !== "rejected" &&
           b.status !== "cancelled"
       );
@@ -227,7 +264,18 @@ export async function registerRoutes(
         return res.status(400).json({ message: "Это время уже занято" });
       }
 
-      const booking = await storage.createBooking(input);
+      // FIX #2: createBooking uses a DB-level partial unique constraint on date
+      // (for non-cancelled/rejected bookings) to prevent race-condition double-bookings.
+      // The storage layer catches the constraint violation and throws a typed error.
+      let booking;
+      try {
+        booking = await storage.createBooking(canonicalInput);
+      } catch (err: any) {
+        if (err?.code === "SLOT_TAKEN") {
+          return res.status(409).json({ message: "Это время уже занято" });
+        }
+        throw err;
+      }
       res.status(201).json(booking);
 
       // Send email notification (non-blocking — don't await)

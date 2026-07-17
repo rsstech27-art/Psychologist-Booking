@@ -82,8 +82,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createBooking(booking: CreateBookingRequest): Promise<BookingResponse> {
-    const [newBooking] = await db.insert(bookings).values(booking).returning();
-    return newBooking;
+    try {
+      const [newBooking] = await db.insert(bookings).values(booking).returning();
+      return newBooking;
+    } catch (err: any) {
+      // PostgreSQL unique_violation error code is '23505'.
+      // The partial unique index on date (for non-rejected/cancelled bookings)
+      // will raise this when two concurrent requests try to book the same slot.
+      if (err?.code === "23505" && err?.constraint === "bookings_date_active_unique") {
+        const slotErr = new Error("Slot already taken") as any;
+        slotErr.code = "SLOT_TAKEN";
+        throw slotErr;
+      }
+      throw err;
+    }
   }
 
   async updateBooking(id: number, updates: UpdateBookingRequest): Promise<BookingResponse> {

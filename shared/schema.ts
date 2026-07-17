@@ -1,5 +1,5 @@
-import { pgTable, text, integer, varchar, timestamp, json, boolean, primaryKey } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
+import { pgTable, text, integer, varchar, timestamp, json, boolean, primaryKey, uniqueIndex } from "drizzle-orm/pg-core";
+import { relations, sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -35,7 +35,11 @@ export const bookings = pgTable("bookings", {
   consent: boolean("consent").default(false).notNull(),
   marketingConsent: boolean("marketing_consent").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+}, (t) => [
+  uniqueIndex("bookings_date_active_unique")
+    .on(t.date)
+    .where(sql`status NOT IN ('rejected', 'cancelled')`),
+]);
 
 export const posts = pgTable("posts", {
   id: integer("id").generatedByDefaultAsIdentity().primaryKey(),
