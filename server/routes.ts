@@ -425,6 +425,8 @@ export async function registerRoutes(
   app.get("/api/posts/:id/reactions", async (req, res) => {
     const id = Number(req.params.id);
     if (isNaN(id)) return res.status(400).json({ message: "Неверный id" });
+    const post = await storage.getPost(id);
+    if (!post || !post.published) return res.status(404).json({ message: "Пост не найден" });
     const counts = await storage.getReactions(id);
     res.json(counts);
   });
@@ -437,6 +439,8 @@ export async function registerRoutes(
     if (!(REACTION_TYPES as readonly string[]).includes(type)) {
       return res.status(400).json({ message: "Неверный тип реакции" });
     }
+    const post = await storage.getPost(id);
+    if (!post || !post.published) return res.status(404).json({ message: "Пост не найден" });
     const counts = await storage.addReaction(id, type as any);
     res.json(counts);
   });
