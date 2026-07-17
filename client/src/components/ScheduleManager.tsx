@@ -78,7 +78,7 @@ export function ScheduleManager() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     updateSettings.mutate({
-      workingHours,
+      workingHours: workingHours ?? undefined,
       sessionDuration,
       breakDuration,
       officeAddress,
