@@ -267,10 +267,12 @@ export function ScheduleManager() {
         </CardContent>
       </Card>
 
-      {updateSettings.isError && (
+           {updateSettings.isError && (
         <div className="flex items-start gap-3 p-6 rounded-2xl bg-red-500/10 border border-red-500/30">
           <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-          <div className="text-red-500 text-sm">Ошибка при сохранении расписания. Попробуйте ещё раз.</div>
+          <div className="text-red-500 text-sm">
+            Ошибка при сохранении расписания: {updateSettings.error?.message ?? "неизвестная ошибка"}
+          </div>
         </div>
       )}
     </form>
