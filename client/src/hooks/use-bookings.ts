@@ -51,6 +51,7 @@ export function useCreateBooking() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.bookings.list.path] });
+      queryClient.invalidateQueries({ queryKey: ["/api/bookings/available"] });
       toast({
         title: "Заявка принята 🤍",
         description: "Спасибо, что доверились. Марина свяжется с вами в течение 24 часов.",
