@@ -41,7 +41,7 @@ export function ServicesManager() {
       setEditingId(null);
       toast({ description: "Услуга обновлена" });
     },
-    onError: () => toast({ description: "Ошибка при обновлении", variant: "destructive" }),
+     onError: (err) => toast({ description: `Ошибка при обновлении: ${err.message}`, variant: "destructive" }),,
   });
 
   const createService = useMutation({
