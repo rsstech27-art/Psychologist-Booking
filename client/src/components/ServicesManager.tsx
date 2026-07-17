@@ -52,7 +52,7 @@ export function ServicesManager() {
       setNewData(emptyService);
       toast({ description: "Услуга добавлена" });
     },
-    onError: () => toast({ description: "Ошибка при создании", variant: "destructive" }),
+        onError: (err) => toast({ description: `Ошибка при создании: ${err.message}`, variant: "destructive" }),
   });
 
   const deleteService = useMutation({
