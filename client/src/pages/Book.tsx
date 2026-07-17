@@ -94,7 +94,9 @@ export default function Book() {
   const selectedServiceId = form.watch("serviceId");
   const selectedService = services?.find(s => s.id === selectedServiceId);
 
-  const selectedDateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : undefined;
+  const selectedDateStr = selectedDate
+    ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Vladivostok" }).format(selectedDate)
+    : undefined;
 
   const { data: availableSlots, isLoading: isLoadingSlots } = useQuery({
     queryKey: ["/api/bookings/available", selectedDateStr],
